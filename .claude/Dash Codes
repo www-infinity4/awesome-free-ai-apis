@@ -1,0 +1,9 @@
+{"group": "smart", "members": ["smart", "intelligent"], "side": 17, "sizes": [53, 6, 2, 19, 74, 35, 3, 8, 41, 48], "total": 289, "sha256": "94d83a422d976508300d627e9cebc0c75be1fa7f9011b5e10e0f3d5d1302afd8"}
+{"group": "smart", "members": ["smart", "intelligent"], "side": 17, "sizes": [53, 6, 2, 19, 74, 35, 3, 8, 41, 48], "total": 289, "sha256": "94d83a422d976508300d627e9cebc0c75be1fa7f9011b5e10e0f3d5d1302afd8"}
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.009s
+
+OK
+Installed at /data/data/com.termux/files/home/omni289-WwAgVc
+~ $
