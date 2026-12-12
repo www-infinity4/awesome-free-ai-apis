@@ -1,0 +1,63 @@
+{
+  "id": "vortex-ai",
+  "name": "Vortex AI",
+  "schema_version": 1,
+  "kind": "offline-physics-model",
+  "tags": [
+    "water",
+    "pressure",
+    "vortex",
+    "compression",
+    "energy"
+  ],
+  "related_projects": [
+    "QuantaPhi",
+    "Bubbles"
+  ],
+  "entrypoint": "scripts/vortex_ai.py",
+  "runtime": "Python >=3.8, standard library",
+  "sha256": "bff0e9b6e83950c82c06554d403b01e74d8b254dfbd5354a2a9944b432502130",
+  "source_commit": "864d5adadbb89406e49df1ca35e7f49d714577ba",
+  "example": {
+    "id": "vortex-ai",
+    "inputs": {
+      "depth_m": 100,
+      "rim_m_s": 10,
+      "volume_m3": 1
+    },
+    "outputs": {
+      "axis_absolute_pa": 1032325,
+      "axis_compression_fraction": 0.0004231818181818182,
+      "axis_elastic_energy_j": 196.99113636363637,
+      "rim_absolute_pa": 1082325,
+      "surface_depression_m": 5.096839959225281
+    },
+    "source_sha256": "bff0e9b6e83950c82c06554d403b01e74d8b254dfbd5354a2a9944b432502130"
+  },
+  "assumptions": [
+    "Steady solid-body rotation in an open vessel. Depth measured below the rim water level.",
+    "Compare axis and rim at equal elevation. Pressure rises with depth and falls inward.",
+    "Constant freshwater density 1000 kg/m^3 and bulk modulus 2.2 GPa. Small-strain estimate only.",
+    "Energy refers to an ideal small sample at axis pressure relative to atmospheric pressure. It excludes rotational energy and is not net power generation.",
+    "No prediction of cavitation, phase changes, or arbitrary draining whirlpools."
+  ],
+  "sources": [
+    "https://weathertank.mit.edu/links/projects/balanced-vortex-introduction/balanced-vortex-theory",
+    "https://hyperphysics.phy-astr.gsu.edu/hbase/Tables/compress.html"
+  ],
+  "review_sequence": [
+    {
+      "symbol": "S",
+      "meaning": "Focus on QuantaPhi and Bubbles"
+    },
+    {
+      "symbol": "t",
+      "meaning": "Trace completed work and checks"
+    },
+    {
+      "symbol": "a",
+      "meaning": "Show evidence and unresolved issues"
+    }
+  ],
+  "review_only": true
+}
