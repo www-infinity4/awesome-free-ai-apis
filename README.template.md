@@ -57,6 +57,8 @@ The most complete, **hand-verified** list of AI APIs you can use **for free**, p
 
 ## 🧭 Pick your path
 
+[Omni 289](scripts/omni289/) groups **smart** and **intelligent** offline. Try `python scripts/omni289/omni.py smart`.
+
 | I want… | Start with | Then |
 |---|---|---|
 | 🚀 **A free key in 2 minutes** | [Quickstart](guides/quickstart.md) | [Choosing a provider](guides/choosing-a-provider.md) |
