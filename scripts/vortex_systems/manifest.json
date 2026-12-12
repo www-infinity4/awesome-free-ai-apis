@@ -1,0 +1,18 @@
+{
+  "id": "vortex-systems",
+  "related": [
+    "vortex-ai"
+  ],
+  "kind": "offline-energy-comparison",
+  "status": "synthetic-example-unbuilt",
+  "entrypoint": "compare.py",
+  "runtime": "Python >=3.8",
+  "input": "example.csv",
+  "output": "JSON",
+  "sha256": {
+    "README.md": "3dfbc3f621dda5a5e4482ec5287a577285efc4d16f651e3dd3ecc58797323091",
+    "compare.py": "7ecd5fefd8144ca8746d00ebfb0ba9b23861e0aa77e4d47e41b57798af58e599",
+    "example.csv": "fe56637c24c2baa776b0f2c5cc206397b38074cedf43080e8ad97fbfcb487c83",
+    "test_compare.py": "f495b2d39e3cabab6b1d02031bec4aebc75c2c0000238c5f7d4f1e0ab69fe097"
+  }
+}
