@@ -56,3 +56,46 @@ Net watts equal the three electrical outputs less auxiliaries and pump input. In
 The example gives 4.70 W baseline and 5.25 W combined. Of the 0.55 W increase, 0.35 W comes from recovery alone and 0.18 W from thermal alone. Shared auxiliary savings account for the remaining 0.02 W, below the 0.20 W interaction error bound. Never add the static compression estimate from vortex_ai.py to these steady watts.
 
 [DOE hydropower handbook](https://www1.eere.energy.gov/water/pdfs/doewater-10107-vol.1-pt1.pdf) · [DOE thermoelectric example](https://www.energy.gov/science/bes/articles/generating-light-darkness)
+
+## Does a deeper vortex recover more power?
+
+Run `python depth.py` for a synthetic example or `python depth.py my_pair.csv`
+for your own measurements. Run `python -m unittest discover` here for both suites.
+The [Continuity Doctor](https://github.com/www-infinity4/QuantaPhi/tree/main/continuity)
+offers the same comparison in the browser.
+
+Use depth.csv as the column template. Enter the shallower run first. Use the
+same hydraulic mode, supply type, total head, flow, load setting and water
+temperature. Compare steady averages. Alternate shallow and deep runs to
+expose drift. Record each pair separately. Estimate a conservative absolute
+error in net watts per run including drift and instrument uncertainty.
+The two error bounds add. A change inside that bound is unresolved.
+A gain identifies a better operating point. It cannot establish compression
+as the cause. Repeat with the same geometry where feasible and document
+any changes in inlet, outlet, rotor speed or load.
+
+| Reading | Meaning |
+|---|---|
+| core_depth_m | Vertical drop from the outer free surface to the tip of the air core |
+| tap_depth_m | Depth of a submerged pressure tap below the same outer level. Keep radial position fixed and record any change in tap elevation |
+| gauge_kpa | Local static pressure relative to atmosphere at that tap. Use a reading independent of the core depth |
+| head_m | Total head available between the two nearly still open reservoirs. Do not add basin or core depth |
+| primary_w, secondary_w | Simultaneous electrical outputs. Use zero secondary power in turbine-only mode |
+| pump_w, aux_w | Entire recirculation pump input, if present, and all other electrical costs |
+
+For fresh water the still-water reference is 9.81 kPa per metre. A rotating
+flow can depart from that reference. For a small pressure change p in Pa
+from atmospheric pressure, estimated fractional compression is p/K and
+elastic energy density is p²/(2K), using K ≈ 2.2 GPa. One J/m³ equals one
+mJ/L. Negative gauge pressure indicates expansion relative to the reference.
+These estimates describe a parcel of liquid water without entrained air.
+They do not represent a continuous power supply. The model accepts depths
+0–100 m and gauge readings −90 to 1000 kPa as numerical limits only.
+
+At 1 m total head and 1 L/s, hydraulic input remains 9.81 W for both
+example runs. Net output rises from 5.05 to 5.23 W because the secondary
+stage gains 0.30 W while the primary loses 0.10 W and overhead rises 0.02 W.
+This is a synthetic accounting example. No physical result is claimed.
+
+- [Harvard water bulk modulus demonstration](https://sciencedemonstrations.fas.harvard.edu/presentations/incompressibility-water)
+- [Hydraulic design of gravitational vortex turbines](https://www.jstage.jst.go.jp/article/ijfms/18/1/18_58/_article/-char/en)

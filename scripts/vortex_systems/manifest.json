@@ -10,9 +10,18 @@
   "input": "example.csv",
   "output": "JSON",
   "sha256": {
-    "README.md": "3dfbc3f621dda5a5e4482ec5287a577285efc4d16f651e3dd3ecc58797323091",
+    "README.md": "4e69a836e212748ba37f8c1efb8c826fbe69d9042aa5c8426a469d7759cce64b",
     "compare.py": "7ecd5fefd8144ca8746d00ebfb0ba9b23861e0aa77e4d47e41b57798af58e599",
     "example.csv": "fe56637c24c2baa776b0f2c5cc206397b38074cedf43080e8ad97fbfcb487c83",
-    "test_compare.py": "f495b2d39e3cabab6b1d02031bec4aebc75c2c0000238c5f7d4f1e0ab69fe097"
+    "test_compare.py": "f495b2d39e3cabab6b1d02031bec4aebc75c2c0000238c5f7d4f1e0ab69fe097",
+    "depth.py": "03fde1cd86204e0229dd5d0ed2aa1fcaf91fd80688f984ebedf57ea5b1fd9e92",
+    "depth.csv": "a80ecd74ea6c92cfe4975a1de7fae52d44aba8194fc0fe6fd068e4ce8927e044",
+    "test_depth.py": "c34fa07e91726a8daf255930ff62aeca442dcdf942ed0d12f068e3f0f6800498"
+  },
+  "depth_comparison": {
+    "entrypoint": "depth.py",
+    "input": "depth.csv",
+    "status": "synthetic",
+    "output": "JSON"
   }
 }
