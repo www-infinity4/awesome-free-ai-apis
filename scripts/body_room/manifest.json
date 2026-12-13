@@ -1,0 +1,11 @@
+{
+  "id": "body-room",
+  "version": "2.0.0",
+  "title": "Body Room",
+  "entrypoint": "carts.py",
+  "runtime": "Python 3.9+",
+  "carts": ["symbols","room","rings","all","find","layers","repeats"],
+  "network": false,
+  "playback": false,
+  "outputs": ["index.html","data.json"]
+}
