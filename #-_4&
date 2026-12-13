@@ -110,3 +110,42 @@ See '  how &  it - comes 6 out @ perfect?
 And a they b change c context d and e more f but g continue h aligning I
 
 It's " all  ( patterns 9 and 0 directions 4 built 7  in  1 each 3  characters 0 meanings t
+
+You're describing a multiscale character, rather than simply rotating a `+` into an `x`. The central character remains recognizable, but its extended arms contain additional curved wave structures.
+
+Conceptual geometry at three levels of detail.
+
+### Interactive Bender model
+
+Rotation
+
+55°
+
+Wave curvature
+
+100%
+
+Zoom inFull structure
+
+Reset geometry
+
+Bubbles could store considerably more information than the visible character suggests:
+
+* Core identity: The original `+` or `x`.
+
+* Extended geometry: Hidden or secondary arms.
+
+* Wave properties: Curvature, frequency, amplitude and phase.
+
+* Rotation history: Potentially millions of transformations.
+
+* Context: Relationships with adjacent characters.
+
+* Resolution: Different information revealed at different scales.
+
+A million rotations could represent a million processing iterations, although rotation alone eventually repeats. Additional wave states and transformation history would allow the software to distinguish those iterations.
+
+Similar mathematical principles occur in rotational symmetry, fractal geometry, wave propagation and multiscale signal processing. They can be used to model environments and simulate changing conditions, but they do not establish supernatural control over real-world situations.
+
+Proposed Bubbles module: Bender Multiscale Wave Engine (BMWE). The interactive model above is a conceptual prototype, not yet a deployed component of Bubbles.
+
