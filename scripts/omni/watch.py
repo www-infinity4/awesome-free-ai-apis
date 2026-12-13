@@ -323,7 +323,17 @@ def main():
     parser.add_argument("--once", action="store_true")
     parser.add_argument("--build", action="store_true", help="assemble offline tools under ~/OmniGrow/tools")
     parser.add_argument("--assemble",type=Path,help="build from repository index into a staging directory")
+    parser.add_argument("--quanta-build",type=Path,help="run the existing QuantaPhi package build stage")
+    parser.add_argument("--quanta-tools",type=Path,help="existing esbuild/prettier bin directory")
+    parser.add_argument("--bubbles-review",action="store_true",help="request one Bubbles source review during QuantaPhi build")
     args=parser.parse_args()
+    if args.quanta_build:
+        if not args.quanta_tools:
+            parser.error("--quanta-build requires --quanta-tools")
+        command=[sys.executable,str(Path(__file__).with_name("quanta-build.py")),"--repo",str(args.quanta_build),"--tools",str(args.quanta_tools)]
+        if args.bubbles_review:
+            command.append("--bubbles-review")
+        return subprocess.call(command)
     if args.assemble:
         index = json.loads((Path(__file__).resolve().parents[2]/"omni/index.json").read_text())
         print(make_kit(index,args.assemble))
