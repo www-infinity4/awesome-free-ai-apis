@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 336,
+      "files": 338,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -326,10 +326,12 @@
     "scripts/build.py": "a3f6cf7b9c2186d5245d1f6eb0b22f33960c223a5bd462d8ca9a5d5e8a8c661e",
     "scripts/check_endpoints.py": "659956b4a2e47dac6118c83cc9f37609a29d6653d6939759a569d896da223359",
     "scripts/omni/Omni flow": "5839d25fbd930b6a143e750ae871269f486cfae96a55f6382f6745b0b2b4ef0e",
-    "scripts/omni/README.md": "4e1b7d02f7034987257387194290dcb1c7bd4417388a16b39d206d37d6b7fb4d",
+    "scripts/omni/README.md": "f7f9f31a97a4da58c27eaf630d99f30dafea2801ed35a34d386babc282ce5aac",
     "scripts/omni/grow.py": "973ea9c5e7293874aaaf633cd78900a1e5ec6ba2ccd73917491578e5931c410e",
     "scripts/omni/test_grow.py": "fb97e943abc052121b13ea199bef98e3226092b947f22f1c05d39446b13b28b7",
+    "scripts/omni/test_watch.py": "0ecdde12096b3f7d37c61fd5a4b59c6294e77bff4db6b4450b9c8ecf5363abe1",
     "scripts/omni/test_work.py": "e612fdb506a262047cc94ee194b6a5af5169e98f8df29cebcafad898175d5369",
+    "scripts/omni/watch.py": "c0a4e39f995b22452801cb0d0f79a48f5c2fabb9a3b65aa96f4c008f5bca5c47",
     "scripts/omni/work.py": "fd9528cc9eaf2d2fb004eac1ab59ee67a8d0fd1424ba687519bbbf051ee9e7a1",
     "scripts/omni289/README.md": "16a89a0f0b3aae50cbd403d306d9bb1b400cc5540dd9e6b46c3f2caca584cf85",
     "scripts/omni289/groups.json": "ab5fe2b8428d2e95bf80bf4a960cb27ea656eb810c34b9c3a91e29ba7c4dfe5c",
