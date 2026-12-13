@@ -29,6 +29,9 @@ To move this from specification to implementation inside the QuantaPhi Android a
 1. Cryptographic Primitives & Key Hierarchy
 To ensure no single layer (Chat, Termux, GitHub, or Cloudflare) ever holds the raw Media Encryption Key (MEK), implement a three-tier key hierarchy:
 Media Encryption Key (MEK): A 256-bit symmetric key (AES-256-GCM) generated inside a hardware-backed execution environment. It never leaves volatile memory unencrypted and is zeroed out immediately after local playback (S6) ends.
+
+Pentagon says recent system outages related to ‘authorized’ upgrades https://search.app/duY9C
+
 Shamir's Secret Sharing (SSS) Split (k=2, n=3): Split the 256-bit MEK over GF(2⁸) into three 32-byte shares (Share_A, Share_B, Share_C).
 Share Wrapping Keys (SWKs): Each share is encrypted independently before storage so that even a raw dump of two storage locations requires breaking device/owner authentication:
 Share A (Android Local): Encrypted via Android Keystore (AES-256-GCM) bound to biometric authentication (setUserAuthenticationRequired(true)).
