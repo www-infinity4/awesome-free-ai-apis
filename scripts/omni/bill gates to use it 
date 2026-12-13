@@ -1,0 +1,7 @@
+mkdir -p ~/OmniGrow
+
+gh api \
+  repos/www-infinity4/awesome-free-ai-apis/contents/scripts/omni/watch.py \
+  -H "Accept: application/vnd.github.raw+json" \
+  > ~/OmniGrow/watch.py &&
+python ~/OmniGrow/watch.py --interval 3
