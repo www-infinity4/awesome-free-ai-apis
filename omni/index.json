@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 333,
+      "files": 335,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -90,7 +90,7 @@
     ".github/grok.ubad": "450f7545ab8e90cafa0ec12b22cdcfb45842a2e0caa57667ae1db18e66eb345d",
     ".github/image.io": "d25630619d1969c49cdeb8873f831e264e51a3f288321ac44d945cb2dd2a7bb2",
     ".github/workflows/checks.yml": "6617f332f5e32c69b30fb67107007f9ce618c81109b0b4c0c5414a5d546ab9a6",
-    ".github/workflows/omni-grow.yml": "6954b03b06c2066856ba68377575c3830d662508ff0a8bc1c65e407513032029",
+    ".github/workflows/omni-grow.yml": "f494f761bbdcadf1e864112bd0a326c8ffea79bb9861e5a9e322c60b1b4c959b",
     ".gitignore": "8aed0bddb794fdf0de050d82f244124848fce06f09cc4711113f3fae82043fb6",
     "6 kills": "20a89826640499b802964386a94b68da55e6516384e3687f07d7c0d5a43cee63",
     "Blind AI": "27f491c38f7c7b753e1333df0ac2dcb931266fa47668b3dc509df60ff59059d5",
@@ -325,9 +325,11 @@
     "scripts/banner.py": "a9c90864ea0362066d6c614cf40c90bad0cff10795b60e31bd59dc3294be1236",
     "scripts/build.py": "a3f6cf7b9c2186d5245d1f6eb0b22f33960c223a5bd462d8ca9a5d5e8a8c661e",
     "scripts/check_endpoints.py": "659956b4a2e47dac6118c83cc9f37609a29d6653d6939759a569d896da223359",
-    "scripts/omni/README.md": "e3df45ba2df7fac882df17ff09f5cb84400d07c890445ac7b29f85ff7f884892",
+    "scripts/omni/README.md": "4e1b7d02f7034987257387194290dcb1c7bd4417388a16b39d206d37d6b7fb4d",
     "scripts/omni/grow.py": "973ea9c5e7293874aaaf633cd78900a1e5ec6ba2ccd73917491578e5931c410e",
     "scripts/omni/test_grow.py": "fb97e943abc052121b13ea199bef98e3226092b947f22f1c05d39446b13b28b7",
+    "scripts/omni/test_work.py": "e612fdb506a262047cc94ee194b6a5af5169e98f8df29cebcafad898175d5369",
+    "scripts/omni/work.py": "fd9528cc9eaf2d2fb004eac1ab59ee67a8d0fd1424ba687519bbbf051ee9e7a1",
     "scripts/omni289/README.md": "16a89a0f0b3aae50cbd403d306d9bb1b400cc5540dd9e6b46c3f2caca584cf85",
     "scripts/omni289/groups.json": "ab5fe2b8428d2e95bf80bf4a960cb27ea656eb810c34b9c3a91e29ba7c4dfe5c",
     "scripts/omni289/he AI": "2fe6a8dbc45825cc35c3f5e5ae3f1b478bf673b989cfacec6ddb51fff3d1afef",
