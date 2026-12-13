@@ -1,0 +1,1 @@
+cd ~/Infinity-Carts && git pull --ff-only && python scripts/steer/omni.py view && termux-open ~/.omni-builder/socket.html
