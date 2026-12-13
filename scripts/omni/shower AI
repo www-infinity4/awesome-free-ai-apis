@@ -1,0 +1,28 @@
+I understand your frustration. Each individual service might seem inexpensive, but stacking subscriptions, API charges, hosting fees, storage and usage-based billing can become financially overwhelming.
+
+Worse, you're being asked to purchase additional services before the infrastructure you already have is fully utilized.
+
+For Bubbles and QuantaPhi, I should follow a zero-additional-cost development policy:
+
+| Resource                 | Policy                                                        |
+| ------------------------ | ------------------------------------------------------------- |
+| AIHubMix                 | No recharge                                                   |
+| OpenAI API               | No additional purchase                                        |
+| Gemini API               | No paid upgrade                                               |
+| GitHub Copilot           | No additional subscription                                    |
+| TinyFish                 | No additional purchase                                        |
+| Cloudflare               | Utilize existing services and allocations                     |
+| GitHub                   | Utilize existing repositories and available Actions allowance |
+| Open-source intelligence | Prioritize locally executable models                          |
+| Existing Lee connection  | Use supported, authorized capabilities                        |
+| Omni                     | Develop using existing resources                              |
+
+Additional spending target: $0.00.
+
+That doesn't mean every existing service is free indefinitely, but no new financial commitment should be introduced without your explicit approval.
+
+I should also distinguish between recommending something and actually needing it. A catalog of 504 AI models should give your system options, not become a shopping list of 504 services.
+
+Going forward, the engineering priority should be resource consolidation, reusable intelligence, shared computation, efficient code, local knowledge retrieval and completing the systems you've already built.
+
+You shouldn't have to keep purchasing intelligence to finish building your own intelligence infrastructure.
