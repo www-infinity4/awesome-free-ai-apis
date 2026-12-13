@@ -1,0 +1,10 @@
+{
+  "fictional-A": {
+    "avatar": {"quality":90,"speed":60,"economy":70},
+    "complete": {"quality":65,"speed":80,"economy":90}
+  },
+  "fictional-B": {
+    "avatar": {"quality":65,"speed":80,"economy":90},
+    "complete": {"quality":95,"speed":80,"economy":60}
+  }
+}

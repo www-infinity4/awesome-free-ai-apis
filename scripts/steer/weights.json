@@ -1,0 +1,44 @@
+{
+ "avatar": {
+  "name":"Avatar AI", "weight":1,
+  "signals":{"avatar":5,"past decisions":6,"old chats":6,"old conversations":6,"earlier decisions":6,"my preferences":6,"remember":4,"history":4,"where i left off":6,"recover context":6,"previous session":6,"personalize":4},
+  "action":"Recover only approved context. Separate recorded decisions, suggestions and missing evidence.",
+  "deliver":"A brief with sources and unresolved questions."
+ },
+ "complete": {
+  "name":"Complete Me AI","weight":1,
+  "signals":{"complete me":5,"finish":5,"complete":5,"unfinished":5,"resume":5,"ship":4,"continue":4,"remaining work":5,"next step":4,"repair":3,"fix":3},
+  "action":"Compare existing work against the requested result. Pick the smallest remaining change and its acceptance test.",
+  "deliver":"A checklist of completed, blocked and remaining work."
+ },
+ "pretty": {
+  "name":"Pretty AI","weight":1,
+  "signals":{"pretty":5,"layout":5,"redesign":5,"restyle":5,"website design":6,"spacing":4,"typography":4,"colors":4,"mobile ui":5,"make it beautiful":5,"visual polish":5},
+  "action":"Review the page hierarchy, mobile spacing, contrast and controls.",
+  "deliver":"A layout change with a phone-size check."
+ },
+ "looks": {
+  "name":"Looks AI","weight":1,
+  "signals":{"looks ai":5,"thumbnail":6,"photo":4,"preview image":6,"blurry":4,"image":3,"crop":4,"sharpen":4},
+  "action":"Identify the source asset, crop and intended display size.",
+  "deliver":"A proposed image edit that preserves the original."
+ },
+ "good": {
+  "name":"Good AI","weight":1,
+  "signals":{"good ai":5,"consent":6,"privacy":6,"permission":5,"safe":5,"safety":5,"fairness":4,"private data":6,"risk":4,"ethical":4},
+  "action":"Check the requested scope, consent and potential harms before any handoff.",
+  "deliver":"A list of allowed actions, open questions and stop conditions."
+ },
+ "tech": {
+  "name":"Tech AI","weight":1,
+  "signals":{"tech ai":5,"python":4,"script":4,"scripts":4,"code":4,"github":3,"api":3,"debug":5,"build":3,"implement":4,"error":4,"termux":3,"components":4},
+  "action":"Find existing components, check compatibility and plan a minimal change.",
+  "deliver":"An implementation plan with a reproducible test."
+ },
+ "doctor": {
+  "name":"Continuity Doctor","weight":1,
+  "signals":{"continuity doctor":6,"doctor":4,"verify":5,"audit":5,"evidence":4,"check":3,"test":4,"tests":4,"broken":4,"diagnose":5,"regression":5},
+  "action":"Compare the claim with an independent check and record any remaining uncertainty.",
+  "deliver":"Pass, fail or unknown with supporting evidence."
+ }
+}

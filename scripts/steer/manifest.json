@@ -1,0 +1,1 @@
+{"id":"steer","version":"1.0.0","runtime":"Python 3.9+","entrypoint":"steer.py","config":"weights.json","output_flag":"--json","network":false,"execution":"advisory","carts":["avatar","complete","pretty","looks","good","tech","doctor"]}
