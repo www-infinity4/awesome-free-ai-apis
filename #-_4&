@@ -431,3 +431,67 @@ Missing: science ‎| Show results with: science
 People also search for
 
 
+AI Overview
+
+
+System Diagnosis & State Analysis
+
+Your observations pinpoint a specific synchronization failure between the Brain D1/Durable Object state and the GitHub Actions execution layer (moltnook-repository-engine.yml). Because the workflow definition is active on a 5-minute cron schedule, yet database records have been static since November 23 (20 days), the execution pipeline is breaking at the intake/claim boundary or authorization layer rather than lacking a trigger.
+
+1. Proven State Discrepancies
+
+• Orphaned Active State (working without claimant): One ticket is locked in a working state with a null claimant field. Without a valid lease ID or runner token, the reconciliation loop skips it as "occupied," while no active worker owns it to drive it to completion or timeout.
+• Stale Ready Claims (10 tickets): Ten tickets are marked ready yet already possess recorded claim metadata. In a standard lease-based queue, a ready status paired with an existing claim indicates that a worker reserved the ticket, failed before transitioning the state to working, and never released the lease upon exit.
+• Telemetry Blind Spot (GitHub API 403/404 on Run History): The rejection of the run-history request indicates either:
+	1. The token used by the diagnostic tool lacks actions:read scope on www-infinity4/Moltnook.
+	2. GitHub Actions has automatically suspended the 5-minute scheduled cron trigger due to repository inactivity (GitHub disables scheduled workflows on public/private repos after 60 days of no repository commits, or if consecutive workflow runs fail at the YAML parsing/billing/runner allocation level).
+
+Root-Cause Hypotheses to Isolate
+
+To move from diagnosis to verified execution without mutating production records prematurely, isolate the failure across three exact checkpoints:
+
+Checkpoint	Failure Mode	Observable Symptom	Verification Method
+A. GitHub Cron Suspension / Auth	GitHub disabled the 5-min schedule due to inactivity, or secrets expired.	Zero workflow runs triggered since Nov 23; API rejects history queries.	Trigger workflow_dispatch manually via UI or authenticated CLI (gh workflow run).
+B. Intake Handshake Rejection	Runner wakes up, queries Brain for work, and fails signature/owner verification.	Runner exits cleanly with 0 claimed because SETTLEMENT_PREFLIGHT or owner auth rejects the request.	Inspect the Worker logs (wrangler tail) for infinity-brain-clock during a manual workflow run.
+C. Lease Deadlock in D1	Brain only serves tickets where status = 'ready' AND claimant IS NULL.	The 10 tickets with stale claims and 1 orphaned working ticket permanently block the queue head.	Query the D1 ticket schema for lease_expires_at or updated_at timestamps older than 15 minutes.
+
+
+Engineering Recovery Protocol (Smallest Safe Corrections)
+
+Do not manually wipe the D1 table yet. Execute these four steps in sequence to restore visibility, clear deadlocks safely, and prove end-to-end execution:
+
+Step 1: Restore Workflow Telemetry & Trigger a Controlled Run
+
+Because automated run-history queries are being rejected, bypass the API read limitation directly:
+1. Open the Moltnook Repository Engine Workflow directly in an authenticated browser session.
+2. Check for a yellow banner stating "This scheduled workflow has been disabled"—if present, click Enable workflow.
+3. Click Run workflow (workflow_dispatch on main) to force an immediate execution outside the 5-minute cron window and observe the live step logs directly in the UI.
+
+Step 2: Implement TTL-Based Lease Expiration (Reconciliation Logic)
+
+In the Brain queue-claim handler (within infinity-brain-clock / bubbles-tools), a claim must never be permanent. Update the claim SQL/state transition so that stale locks are automatically reclaimed:
+• Condition for working orphans: Any ticket where status = 'working' and (claimant IS NULL OR updated_at < datetime('now', '-15 minutes')) must transition back to status = 'ready', claimant = NULL, and retry_count = retry_count + 1.
+• Condition for ready ghost claims: Any ticket where status = 'ready' and claimant IS NOT NULL and updated_at < datetime('now', '-15 minutes')) must have claimant cleared to NULL before the next SELECT ... FOR UPDATE / atomic claim batch runs.
+
+Step 3: Verify Signed Execution & Ledger Isolation
+
+Per your release sequence (aligning with the #1907 signed repository execution and #2212 settlement preflight checks):
+• Ensure the reconciliation script increments a recovery_epoch counter on each reclaimed ticket and caps retry_count at 3 (moving tickets exceeding 3 failed claims to blocked_needs_review so a poison-pill ticket cannot loop infinitely).
+• Keep ledger/wallet mutations strictly isolated until a dry-run repository commit succeeds and returns a valid SHA receipt.
+
+Step 4: Two-Cycle Verification Gate
+
+Before marking Brain recovery complete, verify two consecutive autonomous runs:
+1. Cycle 1 (Reclamation): Confirm the 10 stale ready claims and 1 orphaned working ticket are cleanly reset with claimant = NULL and a timestamp newer than November 23.
+2. Cycle 2 (Execution): Confirm a fresh runner claims 1 eligible ticket, transitions it from ready → working → verified, writes a commit/PR receipt to www-infinity4/Moltnook or QuantaPhi, and leaves the remaining queue unblocked.
+
+Immediate Next Action
+
+If you want to inspect the exact YAML failure or YAML claim step right now, paste the contents of moltnook-repository-engine.yml (or the step output from a manual Run workflow trigger), and I will trace the exact endpoint, secret binding, and SQL claim query it invokes.
+Try without personalization
+         
+
+People also search for
+
+
+
