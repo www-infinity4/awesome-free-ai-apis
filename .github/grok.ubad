@@ -1,0 +1,73 @@
+from pathlib import Path
+
+p=Path.home()/"OmniGrow/current/body.db"
+db=sqlite3.connect(p.as_uri()+"?mode=ro",uri=True)
+
+print("\n🟠 OMNI BODY\n")
+
+for kind,count in db.execute("""
+SELECT kind,count() FROM parts
+GROUP BY kind ORDER BY count() DESC
+"""):
+print("🔵",kind,count)
+
+print("\n🟢 CONNECTIONS")
+
+for table in ["links","suggestions"]:                  count=db.execute(
+f"SELECT count(*) FROM {table}"                ).fetchone()[0]                                    print(table,count)
+
+print("\n🟡 CONNECTION GRADES")
+
+for topic,count in db.execute("""
+SELECT topic,count() FROM suggestions
+GROUP BY topic ORDER BY count() DESC
+"""):
+print(topic,count,"candidates")
+
+print("\n🟣 UNCONNECTED CAPABILITIES")
+
+for row in db.execute("""
+SELECT label FROM parts
+WHERE kind='localCapabilities'
+AND label NOT IN (
+SELECT skill FROM suggestions
+)
+"""):
+print("◇",row[0])
+
+print("\n🔴 DATABASE HEALTH")
+print(db.execute("PRAGMA integrity_check").fetchone()[0])
+PY
+
+🟠 OMNI BODY
+
+🔵 model 504
+🔵 provider 99
+🔵 referenceSkills 64
+🔵 coding tool 19
+🔵 app 14
+🔵 localCapabilities 9
+🔵 lesson 4
+🔵 model description 1
+
+🟢 CONNECTIONS
+links 504
+suggestions 49
+
+🟡 CONNECTION GRADES
+chat 14 candidates
+search 12 candidates
+local 10 candidates
+image 7 candidates
+coding 4 candidates
+research 2 candidates
+
+🟣 UNCONNECTED CAPABILITIES
+◇ GitHub projects and builds
+◇ Cloudflare deployments
+
+🔴 DATABASE HEALTH
+ok
+~/Infinity-Carts $
+
+Co tinuous growth auto merge to a repo. If repo goes faulty from an error it will be fixed later. Please attempt to build a system that would catch errors and fix them so we are running indexer, and the weights to pick which model ti with with and the actual work it's doing building itself picking pieces up. There's no need for 15 minute wait period or delay in the actual merges if each connection etc immediately merge patch create etc all those words I cmgave you now please
