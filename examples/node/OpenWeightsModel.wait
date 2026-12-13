@@ -613,4 +613,578 @@ I-078 · Hydrogen and time markers — Use hydrogen, time markers, unfolding and
 Oracle, music and media
 I-080 · Aware Carousel — Adapt featured content to user choices while preserving the original player and navigation. Related record
 I-091 · Story Writer Studio — Develop a writing workspace for continuing stories and chapters with Bubbles. Related record
-I-092 · Featured media mall — Combine featured listings, ads, music and video with a clear next-item transition. Related record
+I-092 · Featured media mall — Combine featured listings, ads, music and video with a clear next-item transition. Related recordWorked for 4m 59s
+
+∞ Kris Watson — I Positions
+
+I've assembled your first comprehensive inventor, creator and research portfolio, covering your Infinity4 projects, personal concepts, mathematical structures, software, hardware proposals and AI systems.
+
+Download everything
+
+ — GitHub-ready package.
+
+ — Private project references. Keep this separate from public GitHub uploads.
+
+Copy and paste directly
+
+-  — All 100 positions with descriptions and links.
+-  — 41 entries focused specifically on your design directions and numerical observations.
+
+Inventory findings
+
+Collection	Count
+
+Documented I Positions	100
+Personal directions and numerical observations	41
+AI-named source files indexed	74
+GitHub repositories located	538
+Public repositories	528
+Private repositories	10
+GitHub forks	164
+Non-fork repositories	374
+Numerical layers cataloged	45
+
+
+Major invention and development families
+
+Positions	Research and development
+
+I-001–015	Infinity OS, QuantaPhi, C13B0, Infinity E
+I-016–035	Bubbles, Robot Brain, Avatar AI, Memory and Continuity
+I-036–047	Personal intelligence, Genesis, Y-weights, specialized AI
+I-048–060	Omni Code, color intelligence, symbolic reconstruction
+I-061–068	Genesis 289, Rad.io 676, Sampson, elemental structures
+I-069–078	Vortex AI, energy, materials, physics and research
+I-079–092	Oracle Octaves, StarQuest, music and media
+I-093–100	Commerce, automated construction, interactive worlds
+
+
+Inside the GitHub package
+
+-  — Complete portfolio
+-  — Personal contributions
+- projects.json — Machine-readable project registry for Bubbles
+- projects.csv — Spreadsheet-compatible inventory
+- layers.csv — Numerical structures and cumulative calculations
+- AI-NOTES.md — 74 linked AI records
+- HISTORICAL-NAMES.md — Additional historical project identities
+- REPOSITORIES.md — 528 public repository links
+- repositories.csv — Repository and fork classifications
+
+I've assigned each position a permanent-style reference number beginning with I-001 so future additions can continue from I-101.
+
+This is a first edition based on accessible records. I've distinguished your personal creative directions, AI-assisted proposals, existing software and experimental hypotheses. Repository ownership alone doesn't establish original inventorship, and the collection may still have unpublished or inaccessible work missing.
+
+Kris Watson · I Positions
+100 projects, design decisions, research questions and numerical observations from the Infinity4 collection
+December 12, 2026 · Infinity4 · QuantaPhi · Bubbles · Avatar AI
+I use this index to trace an idea from its original purpose to the work someone else can inspect. Three questions connect much of the collection.
+How can a project survive a change of AI session? Avatar AI recovers the decisions, Nuance Discovery identifies the next improvement, and the Bubbles handoff carries approved work forward.
+How can different words point to the same structure? Omni 289 maps two words to one group. Rad.io explores a second representation using named layers.
+How can a system show what it actually achieved? Continuity Doctor asks for evidence. In the vortex study that means comparing measured inputs and outputs under the same conditions.
+How to read this index
+The I-numbers are editorial reference IDs assigned for this edition. A position may be a project, a component or a specific design decision. Related positions overlap. A title links to the closest available record, sometimes a parent project. Unlinked entries come from conversations with Kris.
+Label
+Evidence
+Direction
+A design, request or idea described by Kris. Implementation may include collaborators or AI assistance.
+Pattern
+Arithmetic checked from a supplied sequence. Physical interpretations remain hypotheses.
+Pilot
+A target in the five-project historical recovery plan. Full original threads remain unverified.
+Proposal
+An AI-assisted extension proposed during development.
+Repository
+A repository description or design document. Individual authorship and runtime behavior require separate checks.
+Record
+A project note or portfolio reference.
+Source
+Implementation files are present.
+Prototype
+Experimental code or an open development branch.
+Merged
+GitHub recorded a merge. Deployment and live operation require separate evidence.
+This collection documents creative direction and project history. It makes no claim of exclusive authorship, priority, patent status or experimental proof. Third-party projects and names remain attributable to their creators.
+Index by area
+I-001–I-015 · Origins and platforms
+I-016–I-035 · Bubbles, memory and handoffs
+I-036–I-047 · Personal intelligence and routing
+I-048–I-060 · Omni Code, symbols and information organization
+I-061–I-068 · Numerical structures and observations
+I-069–I-078 · Water, energy, materials and research
+I-079–I-092 · Oracle, music and media
+I-093–I-100 · Creation, commerce and interactive worlds
+
+Origins and platforms
+ID
+Project or contribution
+Evidence
+Purpose
+I-001
+Infinity Root Portal
+Repository
+One searchable directory connects projects while preserving their individual histories and deployments.
+I-002
+QuantaPhi
+Direction
+Bring search, conversation, creation, media and publishing into a shared site with Bubbles available across pages.
+I-003
+Infinity OS
+Direction
+Organize reusable tools as 41 main carts paired with 41 calculator counterparts.
+I-004
+Cart 003 · Computers
+Pilot
+Recover the original computer projects and the decisions behind each one.
+I-005
+Cart 004 · Nuances
+Pilot
+Identify the overlooked detail that makes an older project worth reopening.
+I-006
+Cart 005 · Code analyzer
+Pilot
+Recover a code review and repair cart that proposes changes against the original source.
+I-007
+Intent-to-Piece
+Pilot
+Turn a request into a live page assembled from reusable Quick Cards.
+I-008
+C13B0² repository spine
+Pilot
+Map dependencies and reuse opportunities between repositories.
+I-009
+C13b0 Indexer
+Repository
+Scan existing capabilities before a builder chooses what to reuse or implement.
+I-010
+Local knowledge carts
+Direction
+Crawl selected QuantaPhi pages, keep a local index and query it from Termux. The related repository covers indexing.
+I-011
+Infinity E
+Direction
+Build a modular browser environment in eight stages, from the page shell to expansion ports.
+I-012
+Infinity E constellation
+Direction
+Lay out related nodes by theme, density and semantic attraction.
+I-013
+Infinity Readout
+Direction
+Expand a selected orb into a reading panel without losing the surrounding constellation.
+I-014
+Listen · Think · Calculate
+Direction
+Let the user select how the E interface handles the next input.
+I-015
+Infinity site preview
+Direction
+Make a phone-friendly preview easy to launch from an authorized clone or fork.
+
+Bubbles, memory and handoffs
+ID
+Project or contribution
+Evidence
+Purpose
+I-016
+Bubbles
+Direction
+Keep an assistant close to the project, its sources and its unfinished work.
+I-017
+Robot Brain
+Source
+Coordinate work tickets, dependencies and runner requests.
+I-018
+Bubbles Nerves
+Direction
+Reconnect Bubbles to the tools and services its tasks depend on. The linked recovery issue gives the broader context.
+I-019
+Moltnook handoff
+Merged
+Pass an owner-approved work request to the existing Brain through a signed workflow.
+I-020
+Two-job continuation
+Merged
+Preserve job order so a dependent task can continue after review of the first result.
+I-021
+Bubbles Agent Workshop
+Repository
+Provide a small browser demonstration of the agent interface.
+I-022
+Bubbles Cognitive Automation
+Repository
+Catalog seven reusable configurations covering cards, media, radio, writing, physics, shopping and research.
+I-023
+Avatar AI
+Direction
+Use authorized history to recover decisions and select one unfinished project to advance.
+I-024
+Avatar prompt card
+Source
+Carry a user-editable starter prompt into a new ChatGPT conversation.
+I-025
+Avatar visual builder
+Prototype
+Replay a page build with eight markers and display actual job events separately from the demonstration.
+I-026
+Avatar physical input
+Prototype
+Let the user select a local Bluetooth button event for inclusion in an editable prompt.
+I-027
+Nuance Discovery
+Merged
+Present the original request, current evidence and one proposed improvement together.
+I-028
+Conversation work audit
+Source
+Find candidate tasks in authorized conversation records without automatically creating work tickets.
+I-029
+Continuity Builder
+Source
+Prepare a reusable project handoff from existing materials and decisions.
+I-030
+Complete Me AI
+Record
+Carry an unfinished idea toward a reviewable engineering delivery.
+I-031
+Continuity Doctor
+Direction
+Have the orange role diagnose gaps, record evidence and assign writing to the blue role.
+I-032
+Production readiness map
+Direction
+Track broken pages, functional checks and missing evidence separately for each feature.
+I-033
+Specialist trades
+Merged
+Pass a concrete artifact between specialists in sequence, like carpentry, drywall and painting.
+I-034
+Community perspectives
+Source
+Collect voluntary contributions for an advisory view with a withdrawal mechanism.
+I-035
+Historical intelligence register
+Direction
+Preserve unfinished objectives and link them to the original issue to prevent duplicate work.
+
+Personal intelligence and routing
+ID
+Project or contribution
+Evidence
+Purpose
+I-036
+Personal Bubbles model
+Direction
+Let a person name, correct and carry a model shaped by approved knowledge and preferences.
+I-037
+Bubbles Genesis
+Proposal
+Package a personal profile and retrieval configuration with a path toward optional trained adapters.
+I-038
+Y-weight intelligence
+Direction
+Vary how strongly different kinds of knowledge influence a response. The published formula is illustrative.
+I-039
+Eight intelligence bands
+Proposal
+Adjust logic, creativity, research, communication, engineering, personal knowledge, intuition and reflection independently.
+I-040
+Personal intelligence carts
+Proposal
+Organize history, taste, octave, yweight, genesis, train, evolve, vault, inference and portable operations.
+I-041
+AI routing catalog
+Direction
+Give each tool a stable ID, protocol, local endpoint flag and setup information.
+I-042
+Tech AI
+Direction
+Choose compatible GitHub components by weighted relevance and assemble an experience such as an immersive music player.
+I-043
+Looks AI
+Direction
+Repair weak preview images on request.
+I-044
+Pretty AI
+Direction
+Improve the visual presentation of an existing site.
+I-045
+Darn AI
+Direction
+Explore how conversational phrasing affects willingness to reconsider a choice.
+I-046
+Good AI
+Direction
+Define an assistant role around helpful behavior and good judgment.
+I-047
+Infinity Rogers AI
+Repository
+Compare how multiple models assess the same statement.
+
+Omni Code, symbols and information organization
+ID
+Project or contribution
+Evidence
+Purpose
+I-048
+Omni Code
+Direction
+Map individual characters to meanings and operations that depend on context.
+I-049
+Omni Codes notation
+Repository
+Maintain a second symbol vocabulary covering shapes, mathematical signs and associations.
+I-050
+Bubbles bracket states
+Direction
+Use ( for active Bubbles, [ for Bubbles inside a system and { for an additional condition.
+I-051
+Spoken character alignment
+Direction
+Pair spoken words with individual typed signs while allowing different words to share one sign.
+I-052
+Draw and paired bubbles
+Direction
+Use a dash as a drawing instruction and 0.0 as a paired-bubble representation of a stream.
+I-053
+X routing
+Direction
+Describe a diagonal choice through an X with a pull phase followed by a push phase.
+I-054
+Color Codes
+Repository
+Use cards to carry selected passages between tasks and conversations.
+I-055
+Color desk roles
+Direction
+Assign review, writing and other responsibilities to named colors while retaining the handoff record.
+I-056
+Growing project hash
+Direction
+Represent changes across the linked project collection with a continually updated integrity record.
+I-057
+Character reconstruction
+Direction
+Explore how distributed character fragments could be reassembled using color-coded references.
+I-058
+S · t · a work sequence
+Direction
+Switch to QuantaPhi and Bubbles, trace work already done, then show evidence and failures.
+I-059
+Omni Phi
+Repository
+Place strong relationships near a source concept and let cross-links draw related branches together in three dimensions.
+I-060
+Gitmap
+Repository
+Grade scripts, tools, games and workflows using metal and gemstone categories.
+
+Numerical structures and observations
+ID
+Project or contribution
+Evidence
+Purpose
+I-061
+Genesis 289
+Pattern
+Ten layer sizes total 289 positions, exactly 17 × 17.
+I-062
+Omni 289
+Source
+Resolve smart and intelligent to the same group and reconstruct its grid from a packet.
+I-063
+8290
+Record
+The note describes 20 layers with 53 at the center and 829 total positions. The filename differs from the stated total.
+I-064
+Rad.io · Radial AI
+Pattern
+Fifteen values total 676 positions, exactly 26 × 26. The first four total 198 and the rest total 478.
+I-065
+Named-element vortex
+Direction
+Display nested layers using element names in the order of the Rad.io sequence.
+I-066
+Sampson
+Direction
+Explore a distinct 15-layer sequence beginning with sodium, manganese and vanadium as a conceptual model.
+I-067
+Static Coherence
+Repository
+Map atomic structures, symbolic codes and resonance into a speculative interface design.
+I-068
+Resonance calculator
+Repository
+Display relationships between ratios in a single-file visual field calculator.
+
+Water, energy, materials and research
+ID
+Project or contribution
+Evidence
+Purpose
+I-069
+Vortex AI
+Source
+Model how water pressure and compression vary with depth and swirl under specified assumptions.
+I-070
+Combined vortex experiment
+Direction
+Compare turbine-only and combined configurations using the same input conditions and a complete energy balance.
+I-071
+Vortex model manifest
+Source
+Give a crawler the model inputs, example outputs, runtime and source fingerprint.
+I-072
+Memory Metal
+Repository
+Explore a programmable material concept involving embedded nodes in a gallium alloy.
+I-073
+Organic Computation
+Repository
+Study biological and molecular information processing through literature and software simulation.
+I-074
+Electric Phi
+Repository
+Organize transportation, infrastructure, materials and energy research in a dedicated channel.
+I-075
+Digital Signal Weed Control
+Repository
+Collect agricultural research questions about seeds, tillage, soil and weed management.
+I-076
+Infinity Physics Studio
+Repository
+Collect interactive physics and scientific tools in one workspace.
+I-077
+Planetary shell framework
+Direction
+Explore planetary shells, environmental conditions and changes over time as a speculative cosmological model.
+I-078
+Hydrogen and time markers
+Direction
+Use hydrogen, time markers, unfolding and electronic locking as elements of a proposed conceptual vocabulary.
+
+Oracle, music and media
+ID
+Project or contribution
+Evidence
+Purpose
+I-079
+Oracle Quick Cards
+Record
+Bring distinct product experiences into a shared movable carousel.
+I-080
+Aware Carousel
+Direction
+Adapt featured content to user choices while preserving the original player and navigation.
+I-081
+Oracle Octaves
+Repository
+Combine search, five-note piano phrases and listening records with a separate demo mode.
+I-082
+Astra Ring Sound Machine
+Repository
+Play notes through eight interactive musical rings in the browser.
+I-083
+Astrolyzer
+Repository
+Explore a keyboard with six preset tunings for every key.
+I-084
+Quanta Microphone
+Repository
+Present a speculative framework for frequency and phonon traces.
+I-085
+Infinity Hi-Fi
+Repository
+Connect reactive audio and multimodal production experiments to StarQuest.
+I-086
+StarQuest
+Repository
+Connect people, production credits, rights, recognition and audiences.
+I-087
+Cosmo
+Repository
+Give TV channels a common companion that changes with the current program.
+I-088
+TV Database
+Repository
+Organize television episode research and a connected multiplayer knowledge-game concept.
+I-089
+Media Star
+Record
+Give creators a program format with room for approved sponsorship.
+I-090
+Infinity Radio
+Repository
+Preserve a reusable radio-player configuration for the Oracle interface.
+I-091
+Story Writer Studio
+Direction
+Develop a writing workspace for continuing stories and chapters with Bubbles.
+I-092
+Featured media mall
+Direction
+Combine featured listings, ads, music and video with a clear next-item transition.
+
+Creation, commerce and interactive worlds
+ID
+Project or contribution
+Evidence
+Purpose
+I-093
+Quant AI
+Record
+Combine seller research, product listings and merchant tools in a business presentation.
+I-094
+Creator Quick Cards
+Record
+Offer starting layouts for author chapters, podcasts, storefronts and websites.
+I-095
+Code Phi / Create Phi
+Record
+Turn website templates into reviewable software projects.
+I-096
+Shop Phi
+Repository
+Represent a product as a configurable card within the shared interface.
+I-097
+Zeus Coliseum
+Record
+Organize idea discussions and opt-in contributions in a shared space.
+I-098
+Infinity Phi
+Repository
+Explore psychological worldbuilding through the Midas Touch Conundrum simulation.
+I-099
+Infinity Flow
+Repository
+Model collectible physical coins with linked digital records.
+I-100
+Auto-Assembler
+Repository
+Outline a common assembly platform for websites, robotics and materials organization.
+Numerical notebook
+These are reproducible properties of the supplied sequences. The numbers are layer counts. When read as atomic numbers, they also provide labels for a visualization.
+Genesis 289 · 10 layers · total 289 · 53 6 2 19 74 35 3 8 41 48
+Rad.io 676 · 15 layers · total 676 · 20 74 27 77 12 92 13 31 94 23 41 11 16 83 62
+8290 source note · 20 layers · total 829 · 53 4 85 41 23 21 22 74 62 39 92 57 5 40 66 16 70 15 36 8
+The first four Rad.io values add to 198 and the remaining eleven to 478. The resulting 676 positions fit a 26 × 26 grid. Genesis fits a 17 × 17 grid. In the 8290 note the first layer is 53 and the last is 8. Re-adding all 20 values gives 829.
+Rad.io from the center outward — Calcium → Tungsten → Cobalt → Iridium → Magnesium → Uranium → Aluminium → Gallium → Plutonium → Vanadium → Niobium → Sodium → Sulfur → Bismuth → Samarium.
+Sampson uses a different order — Na, Mn, V, H, Al, Es, I, Hf, Ni, Ag, Se, Tc, U, Xe, Nb. Keeping these two 15-layer records distinct preserves the original sequences.
+Evidence still needed
+Historical recovery — Locate the five original threads with dates and message references. Compare each with the pilot.
+Signed continuation — Preserve receipts for two consecutive approved jobs and a verified result. Brain changes and Moltnook changes were merged.
+Personal intelligence — Compare a configurable retrieval profile with a trained adapter using the same tasks before making claims about learning.
+Vortex AI — Record flow, head, external power, uncertainty and usable output across matched bench trials. Pressure at depth alone does not establish an extra energy supply.
+Inventorship — Link a dated original note, first implementation, collaborators and independent evidence to each candidate before claiming priority.
+Supporting catalogs
+The accompanying GitHub package includes MY-DESIGNS.md, projects.csv, projects.json, layers.csv, AI-NOTES.md, HISTORICAL-NAMES.md and REPOSITORIES.md. This README also works on its own.
+
+Kris Watson · Design and observation index
+These 41 entries focus on directions Kris described and numerical patterns in the supplied sequences. ID numbers match the full README. A link can be supporting context for a design brief. It does not establish priority.
+Origins and platforms
+I-002 · QuantaPhi — Bring search, conversation, creation, media and publishing into a shared site with Bubbles available across pages. Related record
+I-003 · Infinity OS — Organize reusable tools as 41 main carts paired with 41 calculator counterparts. Related record
+I-010 · Local knowledge carts — Crawl selected QuantaPhi pages, keep a local index and query it from Termux. The related re
+
+Source: Hackaday
+ https://search.app/dS8tS
