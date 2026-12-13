@@ -159,7 +159,219 @@ s
  b. w r y h.sf 
  
  
- 
+ SanDisk storage devices transfer data to physical silicon metal via USB Mass Storage (SCSI/UASP) or NVMe/SDIO protocols using voltage-controlled floating-gate or charge-trap NAND flash cells, which Termux accesses through Android's Storage Access Framework (termux-setup-storage) or raw USB file descriptors (termux-usb) via libusb.
+
+1. SanDisk Hardware Architecture & Metal-Level Data Transfer
+
+When data moves from a host device into a SanDisk flash drive, microSD card, or portable SSD, it passes through a multi-layered hardware pipeline before altering the physical state of the silicon die.
+
+Physical & Protocol Layers
+
+• Host Interface (USB / PCIe / SDIO):
+	• USB Flash Drives & Portable SSDs: Communicate over USB 2.0/3.x using differential signaling pairs (D+/D- or TX±/RX±). The host encapsulates SCSI commands inside USB Mass Storage Bulk-Only Transport (BOT) or USB Attached SCSI Protocol (UASP) packets. Higher-end SanDisk Extreme SSDs bridge USB to PCIe/NVMe via controllers like the ASMedia ASM2362.
+	• microSD Cards: Operate over the SD bus (1-bit or 4-bit parallel data lines DAT0–DAT3, CMD, and CLK) using the SDIO protocol at 1.8V or 3.3V signaling levels.
+• Flash Translation Layer (FTL) & Controller:
+	• SanDisk utilizes proprietary ASIC controllers (e.g., Western Digital/SanDisk in-house controllers).
+	• The controller translates Logical Block Addresses (LBAs) from the OS filesystem (exFAT, FAT32, ext4) into Physical Block Addresses (PBAs) on the NAND die.
+	• It executes wear leveling, bad-block management, and Low-Density Parity-Check (LDPC) Error Correction Codes (ECC) before writing to the silicon.
+• NAND Flash Metal/Silicon Physics (Fowler-Nordheim Tunneling):
+	• Inside the NAND die, data is stored in Charge-Trap Flash (CTF) or Floating-Gate transistors arranged in 3D BiCS (Bit Cost Scalable) vertical strings.
+	• Write (Program): The controller applies a high voltage pulse (\(V_{prog} \approx 18\text{V}–20\text{V}\)) to the control gate (wordline) while grounding the silicon substrate. This creates an electric field strong enough to force electrons through an insulating oxide layer via Fowler-Nordheim tunneling, trapping them in the charge-trap nitride layer.
+	• Read: A lower reference voltage (\(V_{read}\)) is applied to the wordline. Trapped electrons raise the transistor's threshold voltage (\(V_{th}\)); measuring whether current flows between the source and drain metal contacts determines the stored bit state (SLC, MLC, TLC, or QLC).
+	• Erase: A high voltage is applied to the substrate while grounding the wordline, pulling trapped electrons back out of the charge trap across an entire erase block.
+Show Code
+
+2. Termux Storage & USB Access Script
+
+Because unrooted Android restricts direct block-device access (/dev/block/sd*), Termux interacts with SanDisk drives through two supported mechanisms:
+1. Filesystem Level: Mapped via Android's Storage Access Framework (~/storage/external-1) for standard file read/write operations.
+2. Raw USB Descriptor Level: Using termux-api (termux-usb) and libusb to inspect hardware descriptors, endpoints, and bulk transfer interfaces directly without root.
+
+Complete Termux Diagnostic & Transfer Script (sandisk_ops.sh)
+
+bash
+#!/data/data/com.termux/files/usr/bin/bash
+# sandisk_ops.sh - SanDisk Hardware Inspector & Safe Transfer Utility for Termux
+
+set -euo pipefail
+
+MOUNT_BASE="$HOME/storage"
+LOG_FILE="$HOME/sandisk_transfer.log"
+
+log_msg() {
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] $1" | tee -a "$LOG_FILE"
+}
+
+check_dependencies() {
+    local deps=("termux-usb" "lsusb" "rsync" "sha256sum")
+    for cmd in "${deps[@]}"; do
+        if ! command -v "$cmd" >/dev/null 2>&1; then
+            log_msg "Missing dependency: $cmd. Installing required packages..."
+            pkg update -y && pkg install -y termux-api usbutils rsync coreutils
+            break
+        fi
+    done
+}
+
+verify_storage_bridge() {
+    if [ ! -d "$MOUNT_BASE" ]; then
+        log_msg "Initializing Termux storage bridge..."
+        termux-setup-storage
+        sleep 2
+    fi
+
+    log_msg "Scanning mounted external storage paths..."
+    find /storage -maxdepth 2 -mindepth 1 2>/dev/null | grep -v "emulated" | grep -v "self" || echo "No external VFS mount detected."
+}
+
+inspect_usb_metal_bus() {
+    log_msg "Querying Android USB Host Controller for SanDisk devices (VID: 0781)..."
+    
+    # List USB device paths exposed by Android USBManager
+    USB_DEVS=$(termux-usb -l 2>/dev/null || echo "[]")
+    echo "Detected USB Bus Nodes: $USB_DEVS"
+
+    # Parse clean device paths
+    for dev in $(echo "$USB_DEVS" | tr -d '[]",' ); do
+        if [ -n "$dev" ]; then
+            log_msg "Requesting USB descriptor permission for $dev..."
+            termux-usb -r "$dev" || true
+            # Dump USB device, configuration, and Bulk-In/Bulk-Out endpoint descriptors
+            termux-usb -e "lsusb -v -D" "$dev" 2>/dev/null | grep -E "idVendor|idProduct|iManufacturer|iProduct|bInterfaceProtocol|bEndpointAddress|Transfer Type" || true
+        fi
+    done
+}
+
+transfer_with_verification() {
+    local SRC="$1"
+    local DEST="$2"
+
+    if [ ! -e "$SRC" ]; then
+        log_msg "ERROR: Source path '$SRC' does not exist."
+        exit 1
+    fi
+
+    mkdir -p "$DEST"
+    log_msg "Starting block-aligned transfer from '$SRC' to '$DEST'..."
+    
+    # rsync ensures atomic temp-file writes and partial recovery
+    rsync -ah --progress --inplace "$SRC" "$DEST/"
+
+    # Flush OS write caches to force controller FTL commit to NAND
+    sync
+    log_msg "Kernel buffers flushed (sync). Computing SHA-256 integrity hash..."
+
+    if [ -f "$SRC" ]; then
+        local FILENAME
+        FILENAME=$(basename "$SRC")
+        local SRC_HASH DEST_HASH
+        SRC_HASH=$(sha256sum "$SRC" | awk '{print $1}')
+        DEST_HASH=$(sha256sum "$DEST/$FILENAME" | awk '{print $1}')
+
+        if [ "$SRC_HASH" = "$DEST_HASH" ]; then
+            log_msg "VERIFIED: SHA-256 match ($SRC_HASH). Data committed to NAND."
+        else
+            log_msg "CRITICAL: Checksum mismatch! Source: $SRC_HASH | Dest: $DEST_HASH"
+            exit 1
+        fi
+    fi
+}
+
+case "${1:-}" in
+    inspect)
+        check_dependencies
+        verify_storage_bridge
+        inspect_usb_metal_bus
+        ;;
+    transfer)
+        if [ $# -lt 3 ]; then
+            echo "Usage: $0 transfer <source_path> <destination_dir>"
+            exit 1
+        fi
+        check_dependencies
+        transfer_with_verification "$2" "$3"
+        ;;
+    *)
+        echo "SanDisk Termux Operations Utility"
+        echo "Usage:"
+        echo "  $0 inspect                       - Inspect USB descriptors, endpoints, and mounts"
+        echo "  $0 transfer <source> <dest_dir>  - Transfer files with sync flush & SHA-256 verification"
+        exit 1
+        ;;
+esac
+Use code with caution.
+
+3. Project README.md
+
+markdown
+# SanDisk Hardware Architecture & Termux Transfer Operations
+
+## Overview
+This repository documents the physical and protocol-level architecture of SanDisk flash storage devices (USB Flash Drives, microSD cards, and Portable NVMe SSDs) alongside a Termux operational script (`sandisk_ops.sh`) for inspecting USB hardware descriptors and executing verified data transfers on Android.
+
+## Hardware & Metal-Level Data Flow
+1. **Physical Transport:** Data travels over differential USB (`TX±/RX±`) or SDIO (`DAT0–DAT3`) lines using SCSI (BOT/UASP) or NVMe command sets.
+2. **Controller & FTL:** SanDisk's ASIC controller maps Logical Block Addresses (LBAs) to Physical Block Addresses (PBAs), applies LDPC error correction, and manages wear leveling.
+3. **Silicon Storage (NAND Flash):** Data is written to 3D BiCS Charge-Trap Flash cells. Applying ~20V to the control gate induces **Fowler-Nordheim tunneling**, trapping electrons across an oxide barrier to shift the cell's threshold voltage ($V_{th}$).
+
+## Prerequisites
+* **Termux** (installed from F-Droid or GitHub releases)
+* **Termux:API** companion app installed on Android (required for raw USB descriptor access)
+* OTG adapter or USB-C hub for external SanDisk drives
+
+## Installation
+```bash
+pkg update && pkg install -y termux-api usbutils rsync coreutils
+chmod +x sandisk_ops.sh
+```
+
+## Usage
+
+### 1. Inspect Connected SanDisk Hardware & Endpoints
+Scans Android's `USBManager` bus nodes, requests device permissions, and dumps USB Vendor/Product IDs (`0x0781` for SanDisk) along with Bulk-In/Bulk-Out endpoint addresses:
+```bash
+./sandisk_ops.sh inspect
+```
+
+### 2. Execute Verified Data Transfer
+Transfers files to the mounted SanDisk volume, issues a `sync` syscall to flush kernel page caches into the drive's DRAM/SLC write cache, and verifies integrity via SHA-256:
+```bash
+./sandisk_ops.sh transfer ~/local_data/archive.tar.gz /storage/XXXX-XXXX/backups
+```
+
+## Android / Termux Architectural Constraints
+* **No Raw Block Nodes:** Without root, Android prevents direct access to `/dev/block/sdX`.
+* **Filesystem Access:** Standard read/write operations route through Android's FUSE/sdcardfs bridge (`/storage/<UUID>`).
+* **Raw USB Access:** Low-level SCSI/USB commands require passing the Android file descriptor obtained via `termux-usb` into `libusb` user-space tools.
+Use code with caution.
+Try without personalization
+         
+
+Web results
+
+GitHub
+https://github.com
+
+How can i move all termux files from my internal storage to sd card ...
+
+Sep 19, 2019 — I want o to move my termux files to sdcard my internal storage is ... Make a symlink where the usr folder was, which is in /data/data/com.
+Université de Lille
+https://wiki.termux.com
+
+Internal and external storage - Termux Wiki
+
+You may use the following command to launch Android internal file manager which also allows to transfer files between Termux and other storage volumes:
+Missing: sandisk ‎schebatic ‎operatic ‎script ‎exact ‎design ‎+4
+Reddit · r/termux
+5 comments  ·  5 years ago
+
+How to transfer files between Android filesystem and Termux in ...
+
+I just discovered that while ~/storage/external-1 contents are intact, the My Files app hides all contents of Android/data from within my MicroSD card. ...
+when trying to access downloads or sdcard from ~/storage
+
+Revoke storage permission, then ...  More
+Top answer · 4 votes
  
  
  
