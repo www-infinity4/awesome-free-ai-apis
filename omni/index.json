@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 339,
+      "files": 341,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -90,7 +90,7 @@
     ".github/grok.ubad": "450f7545ab8e90cafa0ec12b22cdcfb45842a2e0caa57667ae1db18e66eb345d",
     ".github/image.io": "d25630619d1969c49cdeb8873f831e264e51a3f288321ac44d945cb2dd2a7bb2",
     ".github/workflows/checks.yml": "6617f332f5e32c69b30fb67107007f9ce618c81109b0b4c0c5414a5d546ab9a6",
-    ".github/workflows/omni-grow.yml": "08a81e9dd6eab40c9c34bcb0634c2d15818da8aa7ff5a3f90a8936b80eb6e7f8",
+    ".github/workflows/omni-grow.yml": "13ed15f893b0f3a9ea9a894083ff022413997807fd90a766905b3143fe34b5ea",
     ".gitignore": "8aed0bddb794fdf0de050d82f244124848fce06f09cc4711113f3fae82043fb6",
     "6 kills": "20a89826640499b802964386a94b68da55e6516384e3687f07d7c0d5a43cee63",
     "Blind AI": "27f491c38f7c7b753e1333df0ac2dcb931266fa47668b3dc509df60ff59059d5",
@@ -326,10 +326,12 @@
     "scripts/build.py": "a3f6cf7b9c2186d5245d1f6eb0b22f33960c223a5bd462d8ca9a5d5e8a8c661e",
     "scripts/check_endpoints.py": "659956b4a2e47dac6118c83cc9f37609a29d6653d6939759a569d896da223359",
     "scripts/omni/Omni flow": "5839d25fbd930b6a143e750ae871269f486cfae96a55f6382f6745b0b2b4ef0e",
-    "scripts/omni/README.md": "fec635dd66b7f267b67fca97f383388fc9c66412abcbaddc49f4c4c1e818ac88",
+    "scripts/omni/README.md": "6f2df9a0d6a2ce196ecd4f0a5df6f4846060da1a55972d4ca209abdf4cc19c4a",
     "scripts/omni/bill gates to use it ": "7c3ba1b73b3c53655b8739d4e3d380d3c63686524e2c5f1bfa27bfe368143bd3",
     "scripts/omni/grow.py": "973ea9c5e7293874aaaf633cd78900a1e5ec6ba2ccd73917491578e5931c410e",
+    "scripts/omni/phi.py": "dff21f71236d7a488ec38fb4c051cee036f00c3659e717986fc83c691009a563",
     "scripts/omni/test_grow.py": "fb97e943abc052121b13ea199bef98e3226092b947f22f1c05d39446b13b28b7",
+    "scripts/omni/test_phi.py": "2dd763f1773526d0c0dc67685c8822c4f3de3a000d3d5bdf4e6e0329405a73e0",
     "scripts/omni/test_watch.py": "d99ef5ede6a8c252961e23a48747e63a2b7a74cdf6968e90cadeb4483428d34d",
     "scripts/omni/test_work.py": "e612fdb506a262047cc94ee194b6a5af5169e98f8df29cebcafad898175d5369",
     "scripts/omni/watch.py": "37b1836aa59032608349cedaf6c311d2fcbce02df0d02a6a9552b1539b87385c",
@@ -361,7 +363,7 @@
   },
   "models": 504,
   "providers": 99,
-  "quantaphi": "ba57aed68f53a4b3c1e5ffb1d8c7cef9cf8f40bd",
+  "quantaphi": "b5996624f88b30a07509f933b4c1d32f27c8b10c",
   "routes": {
     "build": [
       {
