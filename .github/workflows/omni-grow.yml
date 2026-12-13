@@ -41,6 +41,7 @@ jobs:
           python scripts/build.py --check
           python -m py_compile examples/python/*.py scripts/*.py
           python scripts/omni/test_grow.py
+          python scripts/omni/test_work.py
           python scripts/omni/grow.py .omni-input
           python scripts/omni/grow.py .omni-input --check
       - name: Merge only the tested index if main has not moved

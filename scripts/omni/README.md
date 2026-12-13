@@ -14,3 +14,12 @@ To reproduce, check out QuantaPhi as a sibling directory and run from the reposi
     python scripts/omni/grow.py ../QuantaPhi --check
 
 The output hashes tracked regular files except itself, joins the two Bubbles capability IDs to read-only checks, and ranks three candidates per task. Model type is mandatory (45 points). Task keywords in name or ID contribute 30, context contributes up to 15 at 128k, and renewable, permanent or local availability contributes 10. Ties use provider and model IDs. Scores are heuristics, not provider health, benchmark results or consent to spend. Change the constants in grow.py to tune weighting. Cloudflare checks inspect the Bubbles Tools manifest and entry file only. The phone's separate SQLite watcher is unchanged.
+
+## Local work orders
+
+From a checkout, select up to four current files by goal words and show matching excerpts and weighted candidates.
+
+    python scripts/omni/work.py repair "failover cooldown retry"
+    python scripts/omni/work.py build "vortex pressure" --draft
+
+The optional draft flag requires a locally installed Ollama model matching a catalog ID. It ranks only installed matches, sends selected excerpts to the loopback server, and prints a JSON proposal for review. Without the flag, no server is contacted. The GitHub job never runs generated text. Stale file hashes are skipped. Run the adapter tests with python scripts/omni/test_work.py.
