@@ -23,7 +23,7 @@ DEFAULT = 'Recover my old chats and finish the unfinished layout then verify'
 LIMIT = 2_000_000
 STAGES = ['Avatar','Complete Me','Pretty','Continuity Doctor']
 BUILDER = hashlib.sha256(b''.join((Path(__file__).parent/n).read_bytes()
-    for n in ['omni.py','steer.py','weights.json'])).hexdigest()
+    for n in ['omni.py','steer.py','weights.json','socket_view.html'])).hexdigest()
 
 def git(*args):
     return subprocess.check_output(['git','-C',str(ROOT),*args],timeout=45)
@@ -127,6 +127,7 @@ h1{line-height:1.1}h2{font-size:19px;color:#9dded4}small{color:#aabbcd}article,d
 <small>INFINITY / LOCAL BUILD</small><h1>Omni Socket Builder</h1>''']
     lead=ctx['route']['lead']
     out.append(f"<b>{len(rows)} paths · {len(jobs)} proposed items</b><br>Git {ctx['head'][:12]} · Lead {esc(lead or ctx['route']['status'])}")
+    out.append(Path(__file__).with_name('socket_view.html').read_text(encoding='utf8'))
     out.append('<h2>Avatar · candidate references</h2>')
     out.append('Notes matched at lines '+str(ctx['note_lines']) if ctx['notes_supplied'] else 'Repository only. No chat notes supplied.')
     out.append('<ul>')
@@ -135,10 +136,10 @@ h1{line-height:1.1}h2{font-size:19px;color:#9dded4}small{color:#aabbcd}article,d
     out.append('</ul><h2>Complete Me · review queue</h2><small>Suggestions only. Source markers may be examples.</small>')
     for job in jobs:
         out.append('<article><b>'+esc(job['cart'])+'</b> · '+esc(job['source'])+(' #'+str(job['line']) if 'line' in job else '')+'<br>'+esc(job['action'])+'<br><small>'+esc(job.get('deliver',''))+'</small></article>')
-    out.append('<h2>Repository index</h2><input type="search" aria-label="Filter files" placeholder="Find a file or check"><div id="files">')
+    out.append('<h2>Repository index</h2><input type="search" id="fileFilter" aria-label="Filter files" placeholder="Find a file or check"><div id="files">')
     for r in rows:
         out.append('<details><summary>'+esc(r['path'])+'</summary>'+esc(r['check'])+' · '+esc(str(r.get('records','')))+'<br><small>'+esc(r['git'])+'</small></details>')
-    out.append('''</div><script>document.querySelector('input').oninput=function(){for(const row of document.querySelectorAll('details'))row.hidden=!row.textContent.toLowerCase().includes(this.value.toLowerCase())}</script></html>''')
+    out.append('''</div><script>document.getElementById('fileFilter').oninput=function(){for(const row of document.querySelectorAll('details'))row.hidden=!row.textContent.toLowerCase().includes(this.value.toLowerCase())}</script></html>''')
     return ''.join(out).encode()
 
 def doctor(ctx,jobs,page):
@@ -279,7 +280,7 @@ def command(cmd):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('command',nargs='?',default='run',choices=['run','status','stop','rebuild'])
+    p.add_argument('command',nargs='?',default='run',choices=['run','status','stop','rebuild','view'])
     p.add_argument('--hours',type=float,default=0)
     p.add_argument('--interval',type=int,default=300)
     p.add_argument('--notes',type=Path)
@@ -292,6 +293,18 @@ def main():
     HOME.mkdir(mode=0o700,exist_ok=True)
     if HOME.is_symlink(): p.error('Expected a private directory')
     HOME.chmod(0o700)
+    if args.command=='view':
+        try:
+            path=HOME/'context.json'
+            if not path.is_file():
+                p.error('Run omni.py once to create the local index.')
+            ctx=read(path)
+            view=HOME/'socket.html'
+            write(view,board(ctx,queue(ctx)))
+            print(view)
+        except (OSError,ValueError) as e:
+            p.error(str(e))
+        return
     if args.command=='run':
         try: serve(args)
         except KeyboardInterrupt: print('Paused. Run again to resume.')

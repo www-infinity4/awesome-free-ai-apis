@@ -1,0 +1,100 @@
+<style>
+#socket{margin:20px 0;background:#152232;border:1px solid #405269;border-radius:20px;padding:14px}
+#socket .rail{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:center}
+#socket button{color:#d8ebf6;background:#203349;border:1px solid #425873;min-height:46px;font:inherit;cursor:pointer;border-radius:10px}
+#socket button[aria-pressed=true],#socket .center{background:#93e6d3;color:#102230;border-color:#93e6d3;font-weight:bold}
+#socket button:disabled{opacity:.38;cursor:default}
+#socket .rail button{font:14px monospace;border-radius:50%;padding:0;min-height:0;aspect-ratio:1;width:94%;max-width:56px;justify-self:center}
+#socket .modes,#socket .nav{display:flex;gap:6px;margin:12px 0}
+#socket .modes button{flex:1;font-size:14px;padding:4px}
+#socket .nav{align-items:center;justify-content:space-between}
+#socket .nav button{width:52px;font-size:22px}
+#socket input{position:static}
+#socket #selected{display:block;text-align:center;font-size:18px;margin:10px 0}
+#socket #map{display:grid;gap:3px;grid-template-columns:repeat(7,1fr);margin:12px 0}
+#socket #map button{border-radius:5px;padding:0;font-size:12px;background:#284660;color:#c8eee9}
+#socket #map .here{border:2px solid #f5c88a}
+#socket #result{font-size:14px;text-align:center}
+@media(max-width:400px){body{padding:12px}#socket{padding:10px}}
+</style>
+<section id="socket" aria-label="Omni Socket">
+<small>OMNI / CENTER 0</small>
+<div class="modes">
+<button id="sMode" aria-pressed="true">S · Socket</button>
+<button id="eMode" aria-pressed="false">E · Far view</button>
+<button id="tMode" aria-pressed="false">T · Trace</button>
+</div>
+<div id="rail" class="rail" aria-label="Relative positions"></div>
+<b id="selected" aria-live="polite"></b>
+<div id="overview" hidden><small>Whole index · seven sections · tap to jump</small><div id="map"></div></div>
+<div id="trace" hidden><label for="query">Search every indexed path, check or Git ID</label>
+<input type="search" id="query" placeholder="Try vortex or avatar" autocomplete="off"></div>
+<div class="nav"><button id="prev" aria-label="Previous">←</button><span id="result" role="status"></span><button id="next" aria-label="Next">→</button></div>
+<small id="hint"></small>
+</section>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const el=id=>document.getElementById(id);
+ const rows=Array.from(el('files').querySelectorAll('details'));
+ const paths=rows.map(r=>r.querySelector('summary').textContent);
+ const all=rows.map((_,i)=>i);
+ const fields=rows.map(r=>r.textContent.toLowerCase());
+ let mode='s',cursor=Math.max(0,paths.indexOf('scripts/steer/omni.py')),hits=all;
+ const jump=i=>{cursor=i;render()};
+ function button(label,desc,index){
+   const b=document.createElement('button');
+   b.textContent=label;b.title=desc;b.setAttribute('aria-label',desc);
+   b.disabled=index<0||index>=rows.length;
+   b.onclick=()=>jump(index);return b;
+ }
+ function render(){
+   const valid=hits.length>0;
+   const pos=hits.indexOf(cursor);
+   el('selected').textContent=valid?paths[cursor]:'No match';
+   el('result').textContent=valid?(pos+1)+' / '+hits.length+(mode==='t'?' matches':' paths'):'0 matches';
+   el('prev').disabled=pos<=0;
+   el('next').disabled=!valid||pos===hits.length-1;
+   const rail=el('rail');rail.replaceChildren();
+   for(let d=-3;d<=3;d++){
+     const label=d===0?mode.toUpperCase()+'0':(d>0?'+':'')+d;
+     const i=valid?cursor+d:-1;
+     const b=button(label,label+' · '+(paths[i]||'outside index'),i);
+     if(d===0){b.className='center';b.onclick=()=>switchTo('s')}
+     else if(mode==='t') b.onclick=()=>{cursor=i;switchTo('s')};
+     rail.append(b);
+   }
+   if(mode==='e'){
+     const map=el('map');map.replaceChildren();
+     for(let n=0;n<7;n++){
+       const a=Math.floor(rows.length*n/7),z=Math.floor(rows.length*(n+1)/7);
+       const b=button(String(z-a),'Paths '+(a+1)+' through '+z,z>a?Math.floor((a+z-1)/2):-1);
+       if(cursor>=a&&cursor<z)b.className='here';
+       map.append(b);
+     }
+   }
+ }
+ function search(){
+   const q=el('query').value.trim().toLowerCase();
+   hits=mode==='t'&&q?all.filter(i=>fields[i].includes(q)):all;
+   if(hits.length&&!hits.includes(cursor))cursor=hits[0];
+   render();
+ }
+ function switchTo(key){
+   mode=key;
+   for(const k of ['s','e','t'])el(k+'Mode').setAttribute('aria-pressed',String(k===mode));
+   el('overview').hidden=mode!=='e'; el('trace').hidden=mode!=='t';
+   el('hint').textContent=mode==='t'?'Arrows step through matches. Tap a neighbor to inspect it in S.':mode==='e'?'Counts cover the whole stream. Tap E0 to return to S.':'Tap an offset to move that file to zero. Arrows move one file.';
+   search();
+   if(mode==='t')el('query').focus();
+ }
+ for(const k of ['s','e','t'])el(k+'Mode').onclick=()=>switchTo(k);
+ el('query').oninput=search;
+ el('prev').onclick=()=>jump(hits[hits.indexOf(cursor)-1]);
+ el('next').onclick=()=>jump(hits[hits.indexOf(cursor)+1]);
+ document.addEventListener('keydown',e=>{
+   if(e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='INPUT')return;
+   if(['s','e','t'].includes(e.key.toLowerCase()))switchTo(e.key.toLowerCase());
+ });
+ switchTo('s');
+});
+</script>

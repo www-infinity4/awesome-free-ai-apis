@@ -43,3 +43,9 @@ class Builder(unittest.TestCase):
                 self.assertEqual(scan.call_count,1)
                 run('finish layout')
                 self.assertEqual(scan.call_count,2)
+
+    def test_switch(self):
+        with patch.object(omni,'index',return_value=[]):
+            page=omni.board(omni.context('head',omni.DEFAULT,''),[]).decode()
+        for key in ['sMode','eMode','tMode','fileFilter','query','rail']:
+            self.assertEqual(page.count('id="'+key+'"'),1)

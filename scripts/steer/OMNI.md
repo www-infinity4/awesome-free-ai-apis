@@ -32,3 +32,13 @@ The four stages write private local files under ~/.omni-builder. A different tas
 The checkpoint records a SHA-256 digest per completed stage. A changed input invalidates the pipeline. Damaged outputs rebuild from the first mismatch. Check for phase ready before opening files. An offline status shows the last completed checks even if a newer build was interrupted.
 
 Run tests with python -B -m unittest discover -s scripts/steer.
+
+## S · E · T
+
+Open a standalone view from the most recent local index, even while the builder is running.
+
+    python scripts/steer/omni.py view && termux-open ~/.omni-builder/socket.html
+
+S centers a file at zero. Tap −3 through +3 to recenter, or use the arrows. The initial target is scripts/steer/omni.py when available. E shows counts in seven equal-range sections across the whole path list. Tap a section to jump to its middle. T searches the entire indexed path, check label and Git blob ID list. Match arrows skip unrelated entries. Relative offsets still refer to the original list. Tap the center to return to S. Keyboard shortcuts work with the search field unfocused.
+
+This is an offline snapshot. No browser control starts a server or sends data. Rerun view to pick up a newer index. Restart the builder after an update to use the new code for future builds.
