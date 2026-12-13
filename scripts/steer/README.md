@@ -21,3 +21,5 @@ This English phrase matcher can miss paraphrases, negation or context. Use --ski
 ## Optional model comparison
 
 Copy models.example.json outside the repository and replace its fictional ratings with your own results for each task. Score each dimension from 0 to 100 with higher always better. Use the same task examples, timing conditions and cost scale across candidates. Model score = 70% quality + 20% speed + 10% economy. A missing cart evaluation stays unranked. This ranks supplied data offline and does not change model parameters.
+
+At the interactive prompt, type only your task. If you paste the Python launcher with a trailing backslash, Steer reads the following line as task text. Run options such as --weight at the shell prompt.

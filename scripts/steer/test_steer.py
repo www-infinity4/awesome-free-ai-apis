@@ -36,3 +36,22 @@ class Routing(unittest.TestCase):
         self.assertEqual(s.models('good',d),[])
     def test_cap(self):
         self.assertEqual(s.route('avatar remember history old chats')['ranking'][0]['score'],12)
+
+class PasteTests(unittest.TestCase):
+    def read(self,*lines):
+        from unittest.mock import patch
+        with patch('builtins.input',side_effect=lines):
+            return s.read_task()
+    def test_split_command(self):
+        request='Recover my old chats and finish the unfinished layout then verify'
+        task=self.read('python scripts/steer/steer.py \\','"'+request+'"')
+        self.assertEqual(task,request)
+        result=s.route(task)
+        self.assertEqual(result['lead'],'complete')
+        self.assertEqual([x['cart'] for x in result['plan']],['avatar','complete','pretty','doctor'])
+    def test_single(self):
+        self.assertEqual(self.read('python3 scripts/steer/steer.py "finish"'),'finish')
+    def test_literal(self):
+        self.assertEqual(self.read('python scripts need tests'), 'python scripts need tests')
+    def test_bare(self):
+        self.assertEqual(self.read('python steer.py','finish'), 'finish')

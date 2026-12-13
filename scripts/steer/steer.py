@@ -69,6 +69,20 @@ def models(cart,data):
         rows.append({'model':name,'score':round(.7*q+.2*s+.1*e,2)})
     return sorted(rows,key=lambda r:(-r['score'],r['model']))
 
+def read_task():
+    """Treat a pasted launcher as a text prefix, never as a shell command."""
+    line=input('Task (type your request only) > ').strip()
+    prefix=r'^(?:\$\s*)?python(?:3)?\s+(?:\./)?(?:scripts/steer/)?steer\.py(?:\s+|$)'
+    if re.match(prefix,line):
+        line=re.sub(prefix,'',line,count=1).strip()
+        while not line or line.endswith('\\'):
+            line=(line.rstrip('\\')+' '+input('Task text > ')).strip()
+            if len(line)>4000:
+                raise ValueError('Supply 1–4000 characters.')
+    if len(line)>=2 and line[0]==line[-1] and line[0] in ('"',"'"):
+        line=line[1:-1]
+    return line
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('task',nargs='*')
@@ -82,7 +96,7 @@ def main():
         for entry in args.weight:
             key,value=entry.split('=',1)
             weights[key]=float(value)
-        task=' '.join(args.task) or input('Task > ')
+        task=' '.join(args.task) or read_task()
         r=route(task,weights,args.skip)
         if args.models:
             data=json.loads(args.models.read_text(encoding='utf-8'))
