@@ -563,3 +563,54 @@ Vortex AI — Record flow, head, external power, uncertainty and usable output a
 Inventorship — Link a dated original note, first implementation, collaborators and independent evidence to each candidate before claiming priority.
 Supporting catalogs
 The accompanying GitHub package includes MY-DESIGNS.md, projects.csv, projects.json, layers.csv, AI-NOTES.md, HISTORICAL-NAMES.md and REPOSITORIES.md. This README also works on its own.
+
+Kris Watson · Design and observation index
+These 41 entries focus on directions Kris described and numerical patterns in the supplied sequences. ID numbers match the full README. A link can be supporting context for a design brief. It does not establish priority.
+Origins and platforms
+I-002 · QuantaPhi — Bring search, conversation, creation, media and publishing into a shared site with Bubbles available across pages. Related record
+I-003 · Infinity OS — Organize reusable tools as 41 main carts paired with 41 calculator counterparts. Related record
+I-010 · Local knowledge carts — Crawl selected QuantaPhi pages, keep a local index and query it from Termux. The related repository covers indexing. Related record
+I-011 · Infinity E — Build a modular browser environment in eight stages, from the page shell to expansion ports.
+I-012 · Infinity E constellation — Lay out related nodes by theme, density and semantic attraction.
+I-013 · Infinity Readout — Expand a selected orb into a reading panel without losing the surrounding constellation.
+I-014 · Listen · Think · Calculate — Let the user select how the E interface handles the next input.
+I-015 · Infinity site preview — Make a phone-friendly preview easy to launch from an authorized clone or fork. Related record
+Bubbles, memory and handoffs
+I-016 · Bubbles — Keep an assistant close to the project, its sources and its unfinished work. Related record
+I-018 · Bubbles Nerves — Reconnect Bubbles to the tools and services its tasks depend on. The linked recovery issue gives the broader context. Related record
+I-023 · Avatar AI — Use authorized history to recover decisions and select one unfinished project to advance. Related record
+I-031 · Continuity Doctor — Have the orange role diagnose gaps, record evidence and assign writing to the blue role. Related record
+I-032 · Production readiness map — Track broken pages, functional checks and missing evidence separately for each feature.
+I-035 · Historical intelligence register — Preserve unfinished objectives and link them to the original issue to prevent duplicate work. Related record
+Personal intelligence and routing
+I-036 · Personal Bubbles model — Let a person name, correct and carry a model shaped by approved knowledge and preferences. Related record
+I-038 · Y-weight intelligence — Vary how strongly different kinds of knowledge influence a response. The published formula is illustrative. Related record
+I-041 · AI routing catalog — Give each tool a stable ID, protocol, local endpoint flag and setup information. Related record
+I-042 · Tech AI — Choose compatible GitHub components by weighted relevance and assemble an experience such as an immersive music player. Related record
+I-043 · Looks AI — Repair weak preview images on request.
+I-044 · Pretty AI — Improve the visual presentation of an existing site. Related record
+I-045 · Darn AI — Explore how conversational phrasing affects willingness to reconsider a choice.
+I-046 · Good AI — Define an assistant role around helpful behavior and good judgment. Related record
+Omni Code, symbols and information organization
+I-048 · Omni Code — Map individual characters to meanings and operations that depend on context. Related record
+I-050 · Bubbles bracket states — Use ( for active Bubbles, [ for Bubbles inside a system and { for an additional condition. Related record
+I-051 · Spoken character alignment — Pair spoken words with individual typed signs while allowing different words to share one sign.
+I-052 · Draw and paired bubbles — Use a dash as a drawing instruction and 0.0 as a paired-bubble representation of a stream.
+I-053 · X routing — Describe a diagonal choice through an X with a pull phase followed by a push phase.
+I-055 · Color desk roles — Assign review, writing and other responsibilities to named colors while retaining the handoff record. Related record
+I-056 · Growing project hash — Represent changes across the linked project collection with a continually updated integrity record.
+I-057 · Character reconstruction — Explore how distributed character fragments could be reassembled using color-coded references.
+I-058 · S · t · a work sequence — Switch to QuantaPhi and Bubbles, trace work already done, then show evidence and failures.
+Numerical structures and observations
+I-061 · Genesis 289 — Ten layer sizes total 289 positions, exactly 17 × 17. Related record
+I-064 · Rad.io · Radial AI — Fifteen values total 676 positions, exactly 26 × 26. The first four total 198 and the rest total 478.
+I-065 · Named-element vortex — Display nested layers using element names in the order of the Rad.io sequence.
+I-066 · Sampson — Explore a distinct 15-layer sequence beginning with sodium, manganese and vanadium as a conceptual model.
+Water, energy, materials and research
+I-070 · Combined vortex experiment — Compare turbine-only and combined configurations using the same input conditions and a complete energy balance. Related record
+I-077 · Planetary shell framework — Explore planetary shells, environmental conditions and changes over time as a speculative cosmological model.
+I-078 · Hydrogen and time markers — Use hydrogen, time markers, unfolding and electronic locking as elements of a proposed conceptual vocabulary.
+Oracle, music and media
+I-080 · Aware Carousel — Adapt featured content to user choices while preserving the original player and navigation. Related record
+I-091 · Story Writer Studio — Develop a writing workspace for continuing stories and chapters with Bubbles. Related record
+I-092 · Featured media mall — Combine featured listings, ads, music and video with a clear next-item transition. Related record
