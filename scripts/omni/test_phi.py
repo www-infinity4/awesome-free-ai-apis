@@ -8,6 +8,14 @@ PATH=phi.ASSETS[0]
 
 
 class TestPhi(unittest.TestCase):
+    def test_stale_work_is_separate(self):
+        b=phi.Board()
+        b.auth='verified'
+        b.jobs=[dict(status='working',phase='stale_working'),dict(status='queued'),dict(status='working')]
+        self.assertIn('1 working  1 stale', b.brain_label())
+        self.assertEqual([phi.display_state(x) for x in sorted(b.jobs,key=phi.job_priority)],['working','queued','stale'])
+        self.assertEqual(b.jobs[0]['status'],'working')
+
     def test_deploy_lag(self):
         b=phi.Board()
         b.accept('tree',(SHA,{PATH:phi.blob(b'old')}),0)

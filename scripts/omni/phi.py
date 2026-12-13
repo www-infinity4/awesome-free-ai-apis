@@ -133,6 +133,16 @@ def project(data):
     return rows, data['hasMore']
 
 
+def display_state(row):
+    if row.get('phase') == 'stale_working':
+        return 'stale'
+    return row['status']
+
+
+def job_priority(row):
+    return {'working': 0, 'ready': 1, 'queued': 2, 'stale': 4}.get(display_state(row), 3)
+
+
 def pair(code):
     # Redeem only with the official Brain. This is a device pairing, not a
     # browser session import. Never put codes in argv, logs or the filesystem.
@@ -294,8 +304,8 @@ class Board:
     def brain_label(self):
         if self.auth!='verified':
             return self.auth
-        c = Counter(r['status'] for r in self.jobs)
-        return f"{len(self.jobs)} jobs  {c['queued']+c['ready']} ready/queued  {c['working']} running  {c['blocked']} held" + ('  partial' if self.more else '')
+        c = Counter(display_state(r) for r in self.jobs)
+        return f"{len(self.jobs)} jobs  {c['queued']+c['ready']} ready/queued  {c['working']} working  {c['stale']} stale  {c['blocked']} held" + ('  partial' if self.more else '')
 
     def detail(self,width):
         out=[]
@@ -327,14 +337,14 @@ class Board:
             if self.auth!='verified':
                 add('yellow','Private directions unavailable. Press o for signed Continuity or restart with --pair.')
             else:
-                add('dim','Newest 100 owner tickets · filtered here to QuantaPhi')
+                add('dim','Up to 100 tickets · QuantaPhi · working and ready first')
                 found=0
-                for r in self.jobs:
+                for r in sorted(self.jobs, key=job_priority):
                     if avatar and not re.search(r'avatar|complete me|#192[137]\b',
                                                 r['title']+' '+r['instructions'],re.I):
                         continue
                     found+=1
-                    add('purple',r['ticket']+' / '+r['job']+' / '+r['status'])
+                    add('purple',r['ticket']+' / '+r['job']+' / '+display_state(r))
                     add('white',r['title'])
                     for label,field in [('Phase','phase'),('Step','step'),('Hold','blocker'),('Next','next')]:
                         if r[field]:
