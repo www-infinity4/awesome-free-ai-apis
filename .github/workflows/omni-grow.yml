@@ -44,6 +44,20 @@ jobs:
           python scripts/omni/test_work.py
           python scripts/omni/grow.py .omni-input
           python scripts/omni/grow.py .omni-input --check
+          python scripts/omni/test_watch.py
+          python scripts/omni/watch.py --assemble "$RUNNER_TEMP/kit"
+          mkdir "$RUNNER_TEMP/omni-tools"
+          cp "$RUNNER_TEMP/kit/current/"*.py "$RUNNER_TEMP/omni-tools/"
+          python "$RUNNER_TEMP/omni-tools/route.py" repair
+          python "$RUNNER_TEMP/omni-tools/find.py" vortex
+          python "$RUNNER_TEMP/omni-tools/ticket.py" repair vortex
+      - name: Package tested offline programs
+        uses: actions/upload-artifact@v4
+        with:
+          name: omni-tools
+          path: ${{ runner.temp }}/omni-tools/*.py
+          if-no-files-found: error
+          retention-days: 7
       - name: Merge only the tested index if main has not moved
         env:
           GH_TOKEN: ${{ github.token }}

@@ -4,6 +4,25 @@ import watch
 
 
 class WatchTest(unittest.TestCase):
+    def test_tools(self):
+        import tempfile, subprocess, json, sys
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            index={"files":{"vortex.py":"abc"}, "bindings":[{"task":"repair"}],
+                   "routes":{"repair":[dict(score=50,provider="demo",model="test",points={})]}}
+            tag, changed=watch.make_kit(index, root)
+            self.assertEqual(len(changed),3)
+            self.assertEqual(watch.make_kit(index,root),(tag,[]))
+            index["files"]["test.py"]="new"
+            self.assertEqual(set(watch.make_kit(index,root)[1]),{"find.py","ticket.py"})
+            for name,args,expected in [("route",["repair"],"demo"),("find",["vortex"],"vortex.py"),
+                                      ("ticket",["repair","vortex"],"review")]:
+                out=subprocess.check_output([sys.executable,str(root/"current"/(name+".py")),*args],text=True)
+                self.assertIn(expected,out)
+                if name=="ticket":
+                    self.assertEqual(json.loads(out)["sources"],["vortex.py"])
+
     def test_delta_and_baseline(self):
         m = watch.Monitor(5)
         m.accept('index', ('a', {'x':'1','z':'0'}, [], 0, 0), 1)

@@ -37,3 +37,14 @@ Events are observed changes. Browse rotates saved rows independently of GitHub a
 - f files, m model picks, b builds, l local database, d last delta
 - Space pauses row movement, j and k step, + and - adjust speed
 - r requests an early check subject to cooldown, q quits
+
+## Build offline programs
+
+Run the watcher with --build to also create versioned tools from the published index. The dashboard reports source changes separately from changed tool contents. The first build writes three tools and unchanged runs reuse the existing version. This mode writes under ~/OmniGrow/tools only. It uses fixed program templates. Source names and catalog records are JSON data.
+
+    python scripts/omni/watch.py --build --interval 3
+    python ~/OmniGrow/tools/current/find.py vortex
+    python ~/OmniGrow/tools/current/route.py repair
+    python ~/OmniGrow/tools/current/ticket.py repair vortex > vortex-ticket.json
+
+The finder searches paths, the router reports ranked options, and the ticket combines path hits, adapters and candidates as a local review proposal. It does not open a GitHub issue, run model calls or edit the matched files. Each successful build also uploads the three tested programs as the omni-tools Actions artifact for seven days.
