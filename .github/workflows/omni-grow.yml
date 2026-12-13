@@ -1,0 +1,62 @@
+name: Omni Grow
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [omni-refresh]
+concurrency:
+  group: omni-grow-main
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  assemble:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read public QuantaPhi sources
+        uses: actions/checkout@v4
+        with:
+          repository: www-infinity4/QuantaPhi
+          path: .omni-input
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /bubbles-skill-catalog.json
+            /workers/bubbles-tools/wrangler.toml
+            /workers/bubbles-tools/worker.mjs
+      - name: Validate, rebuild and independently check output
+        run: |
+          set -eu
+          python scripts/validate.py
+          python scripts/build.py --check
+          python -m py_compile examples/python/*.py scripts/*.py
+          python scripts/omni/test_grow.py
+          python scripts/omni/grow.py .omni-input
+          python scripts/omni/grow.py .omni-input --check
+      - name: Merge only the tested index if main has not moved
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          git add -- omni/index.json
+          if git diff --cached --quiet; then echo "Already current"; exit 0; fi
+          test "$(git diff --cached --name-only)" = "omni/index.json"
+          test "$(git ls-files -s omni/index.json | cut -d' ' -f1)" = 100644
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c omni-candidate
+          git commit -m "Omni: refresh verified routing index"
+          git switch main
+          git merge --ff-only omni-candidate
+          gh auth setup-git
+          git push origin HEAD:refs/heads/main

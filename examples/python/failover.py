@@ -63,15 +63,3 @@ if __name__ == "__main__":
     prompt = " ".join(sys.argv[1:]) or "Say hello in five words."
     provider, text = chat([{"role": "user", "content": prompt}])
     print(f"[{provider}]\n{text}")
-
-
-
-Darxvyde8bohoy
-
-
-mi07707
-
-
-1
-
-"Kris" "zero evidence" ({[finish bubbles and quahtaphi upgrades ]}) "purple" "
