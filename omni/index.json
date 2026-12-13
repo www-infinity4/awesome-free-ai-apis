@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 332,
+      "files": 333,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -86,6 +86,7 @@
     ".github/ISSUE_TEMPLATE/suggest-a-provider.md": "bf60d2008e78e0b57aa62ac755448051ebe7d24f2581552cdebce5c5f7083dd6",
     ".github/Omni carts²": "8e9e7207c7412abad624d24c51f733745fa3caaeeac5cda3668d54b6abd1c43b",
     ".github/PULL_REQUEST_TEMPLATE.md": "1bc444d7292503a8d56fcefa042b27daac208e4a7d5af2cd0799c9f27c98a89d",
+    ".github/charts": "9bb5f3927ffa9359119b79fa9d4c15e4dc2257d81a56037dc7659be0409d7205",
     ".github/grok.ubad": "450f7545ab8e90cafa0ec12b22cdcfb45842a2e0caa57667ae1db18e66eb345d",
     ".github/image.io": "d25630619d1969c49cdeb8873f831e264e51a3f288321ac44d945cb2dd2a7bb2",
     ".github/workflows/checks.yml": "6617f332f5e32c69b30fb67107007f9ce618c81109b0b4c0c5414a5d546ab9a6",
