@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 342,
+      "files": 346,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -89,7 +89,7 @@
     ".github/charts": "9bb5f3927ffa9359119b79fa9d4c15e4dc2257d81a56037dc7659be0409d7205",
     ".github/grok.ubad": "450f7545ab8e90cafa0ec12b22cdcfb45842a2e0caa57667ae1db18e66eb345d",
     ".github/image.io": "d25630619d1969c49cdeb8873f831e264e51a3f288321ac44d945cb2dd2a7bb2",
-    ".github/workflows/checks.yml": "6617f332f5e32c69b30fb67107007f9ce618c81109b0b4c0c5414a5d546ab9a6",
+    ".github/workflows/checks.yml": "00eec0b48b6c477957297cd2c519cc23fb6b5ae3991909c50175874dbdd8d32f",
     ".github/workflows/omni-grow.yml": "13ed15f893b0f3a9ea9a894083ff022413997807fd90a766905b3143fe34b5ea",
     ".gitignore": "8aed0bddb794fdf0de050d82f244124848fce06f09cc4711113f3fae82043fb6",
     "6 kills": "20a89826640499b802964386a94b68da55e6516384e3687f07d7c0d5a43cee63",
@@ -346,10 +346,14 @@
     "scripts/validate.py": "6e64272f496dcb7fc098320a1f8a6eca206af828acbfac3b0b3436baf08ecba8",
     "scripts/vortex_ai.json": "9af15d7d6a35780f539c39c733333ca1af04c77732fab1df5684e4a9ad87c73e",
     "scripts/vortex_ai.py": "bff0e9b6e83950c82c06554d403b01e74d8b254dfbd5354a2a9944b432502130",
-    "scripts/vortex_systems/README.md": "4e69a836e212748ba37f8c1efb8c826fbe69d9042aa5c8426a469d7759cce64b",
+    "scripts/vortex_systems/README.md": "31090ff0c44c7214fad6a60a0134a75a355d5b3569e7ea8a9615c2ffebc073e3",
     "scripts/vortex_systems/compare.py": "7ecd5fefd8144ca8746d00ebfb0ba9b23861e0aa77e4d47e41b57798af58e599",
     "scripts/vortex_systems/depth.csv": "a80ecd74ea6c92cfe4975a1de7fae52d44aba8194fc0fe6fd068e4ce8927e044",
     "scripts/vortex_systems/depth.py": "03fde1cd86204e0229dd5d0ed2aa1fcaf91fd80688f984ebedf57ea5b1fd9e92",
+    "scripts/vortex_systems/energy_bench/README.md": "8a9adac0b44d19fed1431bc2ed0b9c0c38afc0ef945030e17c4873807c5f3328",
+    "scripts/vortex_systems/energy_bench/example.csv": "1114ffe6da9f842142d514a6ea7845221b78015cba310036ea76962de5ef74b6",
+    "scripts/vortex_systems/energy_bench/test_vortex.py": "51cf0b4efe3661aab230efd589966fad2f92715fb11a4bff19f78305303cf4c2",
+    "scripts/vortex_systems/energy_bench/vortex.py": "f6cc2869166493c1e751f540f7e7c34791e2069d53b52bfce7eb643c2d3dbffe",
     "scripts/vortex_systems/example.csv": "fe56637c24c2baa776b0f2c5cc206397b38074cedf43080e8ad97fbfcb487c83",
     "scripts/vortex_systems/manifest.json": "91ae100fd2214b56826b8b651798f971b5cba42049d21ef707d4b7f0fa3f9826",
     "scripts/vortex_systems/test_compare.py": "f495b2d39e3cabab6b1d02031bec4aebc75c2c0000238c5f7d4f1e0ab69fe097",
@@ -364,7 +368,7 @@
   },
   "models": 504,
   "providers": 99,
-  "quantaphi": "368e0dd7c4524c34283ee13f7663c52f26e31a1f",
+  "quantaphi": "6049b779e3d8654d35c2a4e23f7687121a1f79eb",
   "routes": {
     "build": [
       {
