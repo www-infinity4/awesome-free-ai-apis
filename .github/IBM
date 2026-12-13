@@ -1,0 +1,45 @@
+python - <<'PY'
+import sqlite3
+from pathlib import Path
+
+p=Path.home()/"OmniGrow/current/body.db"
+db=sqlite3.connect(p.as_uri()+"?mode=ro",uri=True)
+
+print("\n🟠 OMNI BODY\n")
+
+for kind,count in db.execute("""
+SELECT kind,count(*) FROM parts
+GROUP BY kind ORDER BY count(*) DESC
+"""):
+    print("🔵",kind,count)
+
+print("\n🟢 CONNECTIONS")
+
+for table in ["links","suggestions"]:
+    count=db.execute(
+        f"SELECT count(*) FROM {table}"
+    ).fetchone()[0]
+    print(table,count)
+
+print("\n🟡 CONNECTION GRADES")
+
+for topic,count in db.execute("""
+SELECT topic,count(*) FROM suggestions
+GROUP BY topic ORDER BY count(*) DESC
+"""):
+    print(topic,count,"candidates")
+
+print("\n🟣 UNCONNECTED CAPABILITIES")
+
+for row in db.execute("""
+SELECT label FROM parts
+WHERE kind='localCapabilities'
+AND label NOT IN (
+SELECT skill FROM suggestions
+)
+"""):
+    print("◇",row[0])
+
+print("\n🔴 DATABASE HEALTH")
+print(db.execute("PRAGMA integrity_check").fetchone()[0])
+PY
