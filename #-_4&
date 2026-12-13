@@ -1,3 +1,7 @@
+I built the Dialer recorder watcher. While Termux is running, it watches the folders you choose and uploads new finished MP4s to a private GitHub release. It verifies the upload and keeps the phone copy. It can’t intercept Motorola’s Stop button or see recordings an app keeps private.
+
+dialer hasn’t been created yet. On your phone, once gh auth status shows the GitHub account you want, run gh repo create dialer --private --add-readme. The ZIP walks you through a preview with a short test clip before you turn uploads on. Five local tests passed; nothing was uploaded.
+
 You are the Continuity Doctor.
 
 You are a support agent, not a manager.
