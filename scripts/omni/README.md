@@ -48,3 +48,19 @@ Run the watcher with --build to also create versioned tools from the published i
     python ~/OmniGrow/tools/current/ticket.py repair vortex > vortex-ticket.json
 
 The finder searches paths, the router reports ranked options, and the ticket combines path hits, adapters and candidates as a local review proposal. It does not open a GitHub issue, run model calls or edit the matched files. Each successful build also uploads the three tested programs as the omni-tools Actions artifact for seven days.
+
+## QuantaPhi and Bubbles in Termux
+
+Run phi.py in a second Termux session with Python and an authenticated GitHub CLI. The original watch.py stays independent. Public mode needs no Brain access.
+
+    python scripts/omni/phi.py --interval 5
+    python scripts/omni/phi.py --once
+
+Use --pair on a trusted owner device to connect directly to Brain. In the already verified Bubbles website request “pairing code”. Enter that one-time code at the hidden local prompt within two minutes. Never put the code in chat, a command line, a screenshot or a file. Pairing authorizes a Brain owner device. The device credential has broader owner privileges than the monitor uses and may be valid server-side for up to 30 days. This program keeps it in memory, reads only /work/continuity after pairing, and never submits, approves or runs a job. The x key drops local access without server-side revocation. Restarting requires a new pairing. This is one configured owner workspace, not multi-user discovery.
+
+- t lists QuantaPhi jobs from the newest 100 owner tickets. a filters Avatar and Complete Me directions and shows related public GitHub issues. A draft is not in the queue until saved.
+- s compares seven public URLs byte for byte to the indexed main tree. Changes are observed while the monitor runs. A match does not verify signed chat, Worker deployment, or the cause of a change.
+- r shows recent GitHub runs and d shows file changes since the previous indexed revision. e shows observed events. Press j/k to scroll and q to quit.
+- o opens signed Continuity. v opens Avatar. b opens Bubbles. No private data is passed in those links.
+
+The main check defaults to 5 seconds with a 3 second minimum. Brain checks every 15 seconds. Asset checks use conditional HTTP requests at 20–45 second intervals. GitHub and site requests are independent. Interrupted access clears private rows. Errors back off. Older tickets may need the owner page. Only an exact matching job commit and tree are correlated. A successful writer workflow alone proves no ticket completion.
