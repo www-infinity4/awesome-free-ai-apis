@@ -1,0 +1,9 @@
+I checked the live setup. Regular Bubbles chat is still hitting a rate limit, and I haven’t verified a signed-in reply. I found why the error hasn’t been useful: it shows the same message whether Bubbles hits its own daily cap or Cloudflare throttles it. That’s the distinction to fix before changing what you pay.
+
+The separate Free AI panel is live on Bubbles (https://quantaphi.org/bubbles.html) if you need a plain-text answer now. It can hit limits too and doesn’t use your signed-in history.
+
+I also checked Cloudflare directly: Marva still lists 41 databases and Watson lists seven. The move isn’t complete.
+
+
+
+d
