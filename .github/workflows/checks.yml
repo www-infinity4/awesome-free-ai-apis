@@ -26,6 +26,11 @@ jobs:
       - name: Examples compile
         run: python -m py_compile examples/python/*.py scripts/*.py
 
+      - name: Vortex tests
+        run: |
+          python -m unittest discover -s scripts/vortex_systems
+          python -m unittest discover -s scripts/vortex_systems/energy_bench
+
   links:
     runs-on: ubuntu-latest
     steps:

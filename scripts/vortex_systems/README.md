@@ -4,6 +4,12 @@ Can a second hydraulic stage and a separate waste-heat generator improve usable 
 
 Run `python compare.py` for the example, `python compare.py readings.csv` for a matched experiment and `python test_compare.py` for checks. Python 3.8+ needs no extra packages.
 
+## Quick Termux estimate
+
+Use [Vortex Energy Bench](energy_bench/README.md) to compare a single runner
+and two stages from assumed efficiencies and shared head. No dependencies
+beyond Python. Use the measurement tools below for physical results.
+
 ## Hardware layout
 
 ```mermaid

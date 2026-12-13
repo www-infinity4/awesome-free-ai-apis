@@ -1,0 +1,3 @@
+trial,flow_l_s,gross_head_m,other_loss_m,aux_w,stage1_head_m,stage1_eff,stage2_head_m,stage2_eff
+Single turbine,10,1.2,0.15,1,1.05,0.55,0,0
+Staged recovery,10,1.2,0.20,2,0.65,0.60,0.35,0.65
