@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 335,
+      "files": 336,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -325,6 +325,7 @@
     "scripts/banner.py": "a9c90864ea0362066d6c614cf40c90bad0cff10795b60e31bd59dc3294be1236",
     "scripts/build.py": "a3f6cf7b9c2186d5245d1f6eb0b22f33960c223a5bd462d8ca9a5d5e8a8c661e",
     "scripts/check_endpoints.py": "659956b4a2e47dac6118c83cc9f37609a29d6653d6939759a569d896da223359",
+    "scripts/omni/Omni flow": "5839d25fbd930b6a143e750ae871269f486cfae96a55f6382f6745b0b2b4ef0e",
     "scripts/omni/README.md": "4e1b7d02f7034987257387194290dcb1c7bd4417388a16b39d206d37d6b7fb4d",
     "scripts/omni/grow.py": "973ea9c5e7293874aaaf633cd78900a1e5ec6ba2ccd73917491578e5931c410e",
     "scripts/omni/test_grow.py": "fb97e943abc052121b13ea199bef98e3226092b947f22f1c05d39446b13b28b7",
