@@ -23,3 +23,17 @@ From a checkout, select up to four current files by goal words and show matching
     python scripts/omni/work.py build "vortex pressure" --draft
 
 The optional draft flag requires a locally installed Ollama model matching a catalog ID. It ranks only installed matches, sends selected excerpts to the loopback server, and prints a JSON proposal for review. Without the flag, no server is contacted. The GitHub job never runs generated text. Stale file hashes are skipped. Run the adapter tests with python scripts/omni/test_work.py.
+
+## Live Termux monitor
+
+Run in a second session with Python 3 and an authenticated GitHub CLI.
+
+    python scripts/omni/watch.py --interval 3
+
+This read-only monitor checks main every 5 seconds by default (minimum 3), checks Actions every 15 seconds when idle or at the selected interval when busy, and reads ~/OmniGrow/current/body.db when it changes. It backs off on errors. Use --once for a snapshot. Stop with q or Ctrl+C. Running continuously consumes mobile data and battery.
+
+Events are observed changes. Browse rotates saved rows independently of GitHub activity. The first index read establishes a baseline. The delta view shows additions (+), edits (~) and removals (-) since the preceding changed index. Fast pushes may be grouped. Picks are catalog scores, not inference calls. This monitor never writes to the phone database or triggers builds.
+
+- f files, m model picks, b builds, l local database, d last delta
+- Space pauses row movement, j and k step, + and - adjust speed
+- r requests an early check subject to cooldown, q quits
