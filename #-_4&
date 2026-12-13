@@ -247,3 +247,187 @@ I can work with these meanings as a symbolic programming system. I cannot verify
 
 You also mentioned torture, anger and making people leave Earth. Are you describing symbolic operations within Omni Code, or are you considering taking real-world action against anyone?
 
+To build a forensic computer science toolkit in Termux, combine standard open-source digital forensics packages with mobile-specific inspection frameworks and custom Python scripting.
+Below is a modular setup for data acquisition, disk/file analysis, APK reverse engineering, and automated reporting—using free, open-source tools directly on Android without requiring root access for most tasks.
+
+1. Core Foundation & Acquisition Packages
+
+Install the base environment, cryptographic hashing utilities, and Android API bridges to pull device logs and verify evidence integrity.
+bash
+pkg update && pkg upgrade -y
+pkg install -y python git openssh termux-api sqlite exiftool binutils coreutils
+Use code with caution.
+• termux-api. Extracts local device state, call logs (termux-call-log), SMS (termux-sms-list), contacts, and Wi-Fi connection info directly into JSON format.
+• coreutils & binutils. Provides sha256sum, strings, objdump, and hexdump for binary inspection and cryptographic chain-of-custody verification.
+• exiftool & sqlite. Extracts embedded file metadata (timestamps, GPS, device models) and parses local application databases.
+
+2. Disk, File System & Mobile Forensic Frameworks
+
+Use dedicated forensic suites to analyze disk images, recover deleted records, and inspect Android subsystems.
+• The Sleuth Kit (sleuthkit). A command-line collection of forensic tools (fls, icat, mmls, fsstat) used to analyze volume systems and file systems (ext4, FAT, NTFS), inspect unallocated blocks, and generate chronological timelines from disk images. Install via pkg install sleuthkit.
+• GenesisBeast. An open-source, Python-based mobile forensic suite built specifically for Termux. It features 27+ modules for non-root device intelligence, app permission auditing, deleted/modified file scanning, DNS cache inspection, and automated HTML/JSON/TXT report generation. Available on GitHub (tawfique02/GenesisBeast).
+• PocketSOC-Termux. A lightweight, local-first defensive triage toolkit for running system security checks, monitoring active processes, and exporting structured incident reports. Available on GitHub (SonFire03/pocketsoc-termux).
+• Mobile Verification Toolkit (MVT). A Python utility (pip install mvt) designed to parse and decrypt Android and iOS backups to detect indicators of compromise (IoCs) and spyware traces.
+
+3. Binary & APK Reverse Engineering
+
+For inspecting compiled Android packages, decompiling manifests, and auditing network endpoints:
+• apktool & jadx. Decompiles Android APK resources, AndroidManifest.xml, and Dalvik bytecode into readable Smali or Java source code.
+• radare2. A complete, terminal-native reverse-engineering framework (pkg install radare2) for disassembling binaries, debugging, and analyzing firmware or native .so libraries.
+• ivam3/termux-packages. A repository of pre-adapted Termux security and reverse-engineering utilities, including apktool, adbfastboot, and xml2axml, documented on GitHub (ivam3/termux-packages).
+• Termux Cybersecurity Command Index. A reference directory of CLI syntax and setup steps for Termux encryption, hashing, and reconnaissance utilities available at Termux Commands.
+
+4. Starter Forensic Triage & Hashing Script (triage.py)
+
+Save this Python script to hash target files (establishing chain-of-custody integrity), extract string artifacts, and output a structured JSON forensic record.
+python
+import hashlib
+import json
+import os
+import subprocess
+import sys
+from datetime import datetime, timezone
+
+
+def hash_file(filepath):
+  sha256 = hashlib.sha256()
+  sha512 = hashlib.sha512()
+  with open(filepath, "rb") as f:
+    for chunk in iter(lambda: f.read(65536), b""):
+      sha256.update(chunk)
+      sha512.update(chunk)
+  return sha256.hexdigest(), sha512.hexdigest()
+
+
+def inspect_target(filepath):
+  if not os.path.isfile(filepath):
+    print(f"Error: {filepath} not found.")
+    sys.exit(1)
+
+  stat = os.stat(filepath)
+  h256, h512 = hash_file(filepath)
+
+  # Extract ASCII strings >= 6 chars
+  strings_out = subprocess.run(
+      ["strings", "-n", "6", filepath], capture_output=True, text=True
+  ).stdout.splitlines()
+
+  report = {
+      "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+      "target_file": os.path.abspath(filepath),
+      "size_bytes": stat.st_size,
+      "mac_times": {
+          "modified": datetime.fromtimestamp(
+              stat.st_mtime, timezone.utc
+          ).isoformat(),
+          "accessed": datetime.fromtimestamp(
+              stat.st_atime, timezone.utc
+          ).isoformat(),
+          "changed": datetime.fromtimestamp(
+              stat.st_ctime, timezone.utc
+          ).isoformat(),
+      },
+      "hashes": {"sha256": h256, "sha512": h512},
+      "extracted_strings_count": len(strings_out),
+      "sample_strings": strings_out[:50],
+  }
+
+  out_name = f"forensic_report_{h256[:12]}.json"
+  with open(out_name, "w") as out:
+    json.dump(report, out, indent=2)
+
+  print(f"Report written to {out_name}")
+
+
+if __name__ == "__main__":
+  if len(sys.argv) < 2:
+    print("Usage: python triage.py <path_to_file_or_apk>")
+    sys.exit(1)
+  inspect_target(sys.argv[1])
+Use code with caution.
+
+Recommended Workflow
+
+1. Isolate & Hash. Always copy target files or disk images into a dedicated working directory (mkdir -p ~/forensics/case_01) and generate SHA-256 hashes immediately before running parsers.
+2. Remote Processing via SSH. Run sshd in Termux to connect from a desktop terminal (ssh -p 8022 <device-ip>), allowing faster log inspection, file transfers via scp, and side-by-side timeline analysis.
+Try without personalization
+Scribd
+Digital and Mobile Forensics: Laboratory Experiments - Scribd
+The document outlines a series of laboratory experiments for Digital and Mobile Forensics, focusing on the installation and usage of Sleuth Kit and Termux for d...
+GitHub
+ivam3/termux-packages: Set of open source tools adapted to ... - GitHub
+# Video tutorial Available tools and frameworks Each tool links to its own README with installation, usage, dependencies and upstream attribution. The table is ...
+GitHub
+tawfique02/GenesisBeast: Mobile Forensic Tool
+GitHub - tawfique02/GenesisBeast: 🔍 Mobile Forensic Tool - Advanced Android Forensics for Termux · GitHub # Folders and files | Name | Name | Name | Last commi...
+Reddit·r/coolgithubprojects
+I built a tiny local SOC-style toolkit that runs inside Android Termux
+May 17, 2026 — I built a tiny local SOC-style toolkit that runs inside Android Termux. It's called PocketSOC-Termux, and the idea is simple: turn a phone running Termux into a...
+tools.termuxcommands.com
+Cybersecurity - Termux Tools
+Cybersecurity - Termux Tools: Guides, commands, and tutorials for Linux and Termux cybersecurity tools and basic concepts. Reconnaissance & OSINT: GRIM (PHP web...
+         
+
+Web results
+
+GitHub
+https://github.com
+
+ivam3/termux-packages: Set of open source tools adapted to the ...
+
+This repository provides easy and fast access to tools and frameworks from the i-HakLab cybersecurity and pentesting laboratory for Android under Termux.
+Missing: computer ‎science
+
+Videos
+
+
+25 Best Termux Tools Every Ethical Hacker Must Know (2026)
+
+YouTube · Cyber GuardJul 5, 2026
+28:46
+
+7 New Termux Hacking Tools Found on GitHub in 2026
+
+YouTube · Mr Ethical HackerAug 16, 2026
+9:57
+Explore 7 new Termux hacking tools: DFOX for XSS, Katana for web crawling, Uncover for multi-engine searches, GAU for URLs, Interact for blind vulns, Trufflehog for secrets, and HTTPX for host probing.
+
+7 Open-Source Termux Hacking Tools on GitHub You Need to Try in ...
+
+YouTube · Droid FlowOct 2, 2026
+8:29
+Explore 7 Termux hacking tools: Recon Dog, Red Hawk, Photon, XS Strike, Sherlock, Sublist3r, and Osmedeus for ethical hacking.
+
+Learn Termux In One Video | Termux Full Course English
+
+YouTube · Vector M:Sep 27, 2024
+49:02
+Termux is a terminal emulator for Android that lets you run a Linux environment, code, and use tools for hacking and web development.
+More videos
+
+Web results
+
+GitHub
+https://github.com
+
+tawfique02/GenesisBeast: 🔍 Mobile Forensic Tool
+
+GenesisBeast v5.0 is the world's first complete mobile forensic analysis tool built specifically for Termux. It provides deep system inspection, data ...
+Missing: computer ‎science ‎kit
+tools.termuxcommands.com
+https://tools.termuxcommands.com
+
+Cybersecurity - Termux Tools
+
+Find useful cybersecurity tools, commands, tutorials for Linux and Termux. Learn basic cybersecurity concepts through simple, easy-to-follow guides.
+Scribd
+https://www.scribd.com
+
+Digital and Mobile Forensics: Laboratory Experiments | PDF
+
+The document outlines a series of laboratory experiments for Digital and Mobile Forensics, focusing on the installation and usage of Sleuth Kit and Termux ...
+Missing: science ‎| Show results with: science
+
+People also search for
+
+
