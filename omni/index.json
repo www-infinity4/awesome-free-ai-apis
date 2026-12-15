@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 353,
+      "files": 354,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -75,6 +75,7 @@
     ".claude/commands/verify-provider.md": "b1d3bbc09097a4a406f5e5aaf0a60a973009f18bc874074ca921f3c42514b2ef",
     ".claude/cops AI": "d227c4a6c55856e86260ffa9ec87cf36763735fa6e65417d93db9b1586e449e1",
     ".claude/covid threat AI": "864aa1c9c41d328ed3dcc8f238f901632b6f4ce578bd7adc5a102246fee3b9e9",
+    ".claude/decision maker AI": "2d106aac196973fade615d24c88aa0e5ef3f3f0d140ccc3334d68f7a089c1a56",
     ".claude/excellent AI": "dad5cb0ca229db5c55021cc7784525541a716352a6c2f53f9857e6f8d291dc63",
     ".claude/isn't it ironic?": "869859a6c765f856a753079f315e2b736096b04123513caeac4aee03b13106f2",
     ".claude/rose AI": "618313935a2ec2ef61573dd90e10822dff3c8f18990de5d3a6ba996cfb21eae5",
