@@ -1,0 +1,48 @@
+Know whether Bubbles is production-ready
+
+I can prepare a daily deployment health report covering Bubbles and its QuantaPhi integration, separating verified production improvements from unfinished repairs. You'll have a clearer picture of what works, what's broken, and what needs attention next.
+
+Worked for 8s
+
+Daily deployment review scheduled
+
+Bubbles Deployment Review
+
+Daily · Morning
+
+Open
+
+The first report is scheduled for December 14, around 8:00 AM Central Time, and will repeat daily.
+
+### Daily review coverage
+
+| Component        | Verification                                            |
+| ---------------- | ------------------------------------------------------- |
+| Bubbles Brain    | Production version, staged releases, traffic allocation |
+| Brain runner     | Heartbeat, execution failures, acceptance tests         |
+| Signed-in chat   | Pass/fail counts, authentication, rate limits           |
+| Cloudflare       | Workers, bindings, D1 connectivity and migration        |
+| GitHub           | Commits, merged repairs, deployment evidence            |
+| QuantaPhi        | Website functionality and Bubbles integration           |
+| Android APK      | Sign-in, synchronization and available test results     |
+| Website features | Story writer, featured content and media                |
+
+### Reporting classifications
+
+Verified production — deployed and confirmed working.
+
+Staged — prepared but not serving production traffic.
+
+Merged — code accepted but functionality not necessarily verified.
+
+Broken — confirmed failure.
+
+Unverified — insufficient evidence or unavailable access.
+
+Each report will include changes since the previous review, supporting evidence, remaining blockers and prioritized next steps.
+
+Strictly read-only — Continuity Doctor protocol. No deployments, code changes, database migrations, permission changes or billing modifications.
+
+I selected a morning schedule because you didn't specify a time. Source access will be checked during each review; expired authorization or inaccessible resources will be explicitly flagged rather than treated as successful checks.
+
+The objective is to establish whether Bubbles is genuinely production-ready, not simply whether its latest code has been merged.
