@@ -1,0 +1,126 @@
+-$+/#&
+
+
+*;-/('!*@+5_8*0*1*2*9*8*3*7*4*6*5*
+
+wtw55e6f
+
+
+lkpj07dl770gj&$697-8';';+'+(
+
+
+and worried
+
+authorization_required (healthy).
+## Deliverables (complete code + tests, one document)
+1. Fix finding 1: atomic receipt+outbox (single D1 batch/transaction
+   or reconciliation sweep) with tests reproducing orphan-pending.
+2. Fix finding 2: criteria proof bound to canonical turn hash;
+   supplemental untrusted context boundary; reuse-rejection tests
+
+after retry-queue write
+  failure; (2) criteria proof bound to canonical submitted turn/request,
+  same-session proof reuse must not claim old provenance.
+  Source: QuantaPhi/docs/BUBBLES-ITERATION-CREDIT.md, TICKET-1192.
+- Live wallet endpoint answers 401 authorization_required (healthy).
+## Deliverables (complete code + tests, one document)
+1. Fix finding 1: atomic receipt+outbox (single D1 batch/transaction
+   or reconciliation sweep) with tests reproducing orphan-pending.
+2. Fix finding 2: criteria proof bound to canonical turn hash;
+   supplemental untrusted context boundary; reuse-rejection tests.
+3. Enablement runbook: exact config changes both workers, staging
+   verify, real authenticated receipt, replay no second credit,
+   second wallet isolation, rollback. Preserve bindings/secrets/grants.
+4. Task-complete notification system: web push service worker +
+   brain outbox event on job completion + Termux fallback; owner-only
+   first, then users; tests.
+5. Install intro widget: beforeinstallprompt, new-user only,
+   localStorage never-again, APK link; tests.
+6. Self-audit, max 5 open questions.
+
+
+authorization_required (healthy).
+## Deliverables (complete code + tests, one document)
+1. Fix finding 1: atomic receipt+outbox (single D1 batch/transaction
+   or reconciliation sweep) with tests reproducing orphan-pending.
+2. Fix finding 2: criteria proof bound to canonical turn hash;
+   supplemental untrusted context boundary; reuse-rejection tests.
+3. Enablement runbook: exact config changes both workers, staging
+   verify, real authenticated receipt, replay no second credit,
+   second wallet isolation, rollback. Preserve bindings/secrets/grants.
+4. Task-complete notification system: web push service worker +
+   brain outbox event on job completion + Termux fallback; owner-only
+   first, then users; tests.
+5. Install intro widget: beforeinstallprompt, new-user only,
+   localStorage never-again, APK link; tests.
+6. Self-audit, max 5 open questions.
+
+
+verdicts, receipts.
+## Facts
+- creditBubbleBit refuses unless BUBBLE_BITS_ENABLED=1 on BOTH Brain
+  and Unified Wallet; GITS_ENABLED=1 for GITs on github.commit.
+- Flags deliberately OFF: activation held on (1) atomic receipt/outbox
+  persistence or orphan-pending reconciliation after retry-queue write
+  failure; (2) criteria proof bound to canonical submitted turn/request,
+  same-session proof reuse must not claim old provenance.
+  Source: QuantaPhi/docs/BUBBLES-ITERATION-CREDIT.md, TICKET-1192.
+- Live wallet endpoint answers 401 authorization_required (healthy).
+## Deliverables (complete code + tests, one document)
+1. Fix finding 1: atomic receipt+outbox (single D1 batch/transaction
+   or reconciliation sweep) with tests reproducing orphan-pending.
+2. Fix finding 2: criteria proof bound to canonical turn hash;
+   supplemental untrusted context boundary; reuse-rejection tests.
+3. Enablement runbook: exact config changes both workers, staging
+   verify, real authenticated receipt, replay no second credit,
+   second wallet isolation, rollback. Preserve bindings/secrets/grants.
+4. Task-complete notification system: web push service worker +
+   brain outbox event on job completion + Termux fallback; owner-only
+   first, then users; tests.
+5. Install intro widget: beforeinstallprompt, new-user only,
+   localStorage never-again, APK link; tests.
+6. Self-audit, max 5 open questions.
+
+
+Worked for 9m 51s
+
+BubblesOS Session 3 — Complete staging document
+
+
+
+[Record] 35 tests passed, zero failures. I extracted the code from the finished document and reran the tests successfully.
+
+Deliverable	Status
+
+Atomic receipt and retry persistence	✅ Tested
+Canonical request proof and reuse rejection	✅ Tested
+Bubble Bits and GITs replay isolation	✅ Tested
+Enablement and rollback runbook	✅ Included
+Web push and Termux fallback	✅ Prototype tested
+Installation widget	✅ Prototype tested
+Self-audit	✅ Four open questions
+
+
+[Direction] Keep both credit flags OFF until authenticated staging verification passes.
+
+The exact handoff file was unavailable, so I used the available handoff excerpt and your current instructions. No production services, credentials, repositories or phone settings were changed.
+
+SHA-256 f4a0c90177ab2770b878f9be6622b887e672a6a0c444c27f5b492dae27fa6940
+
+To reach the 16 protons required for sulfur using only carbon and hydrogen, the nuclear arithmetic works out cleanly with two carbon atoms and four hydrogen atoms.
+
+Proton and Mass Accounting
+
+In nuclear reactions, the identity of an element is determined strictly by its proton count (atomic number):
+• Sulfur (\(\text{S}\)): Requires 16 protons. The most common stable isotope is Sulfur-32 (\(^{32}\text{S}\)), which also contains 16 neutrons (total atomic mass = 32).
+• Carbon (\(\text{C}\)): Has 6 protons per atom. Using two Carbon-12 (\(^{12}\text{C}\)) atoms provides 12 protons and 12 neutrons (total mass = 24).
+• Hydrogen (\(\text{H}\)): Has 1 proton per atom. Using four standard Hydrogen-1 (\(^{1}\text{H}\)) atoms provides 4 protons and 0 neutrons (total mass = 4).
+\(\begin{aligned}\text{Total\ Protons}&=(2\times 6)+(4\times 1)=12+4=16\text{\ (Sulfur)}\\ \text{Total\ Starting\ Mass}&=(2\times 12)+(4\times 1)=24+4=28\end{aligned}\)
+
+Key Nuclear Constraints
+
+While the proton count matches sulfur, fusing two \(^{12}\text{C}\) nuclei and four \(^{1}\text{H}\) nuclei directly presents specific physics hurdles:
+1. The Neutron Deficit: Combining two \(^{12}\text{C}\) and four \(^{1}\text{H}\) yields a nucleus with 16 protons and only 12 neutrons (\(^{28}\text{S}\)). Sulfur-28 is an extremely unstable, proton-rich isotope with a half-life of roughly 125 milliseconds, decaying rapidly via beta-plus (\(\beta ^{+}\)) emission or proton emission rather than remaining stable sulfur. To form stable \(^{32}\text{S}\), four of those protons would need to convert into neutrons via weak-interaction beta-plus decay during the fusion process, or heavier isotopes like Deuterium (\(^{2}\text{H}\)) would need to be substituted for regular hydrogen.
+2. Coulomb Barrier: Positively charged nuclei strongly repel each other. Overcoming the electrostatic repulsion between two carbon nuclei (each with a \(+6\) charge) requires extreme temperatures (on the order of hundreds of millions to a billion Kelvin) and immense pressure—conditions typically found in the cores of massive stars during carbon-burning phases rather than standard laboratory setups.
+3. Multi-Body Collision Probability: Fusing six separate nuclei simultaneously is statistically near zero. In stellar nucleosynthesis, elements build up stepwise—such as two \(^{12}\text{C}\) nuclei fusing first into Magnesium-24 (\(^{24}\text{Mg}\)), followed by sequential alpha-particle (\(^{4}\text{He}\)) or proton captures—rather than all six combining in a single event.
+
