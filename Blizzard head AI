@@ -1,0 +1,15 @@
+Worked for 15m 11s
+
+Bubbles 0.69.0 is finished and published.
+
+Download the updated APK
+
+- Cleaner chat with activity receipts tucked inside the menu.
+- Simple greetings work without GPT.
+- Errors no longer appear twice above the keyboard.
+- Android 12 and 15 launch tests passed.
+- Website deployment completed.
+
+Install over your existing version without uninstalling.
+
+Remaining blocker: The general GPT service still returns HTTP 429. I verified the interface improvements, but full AI availability remains unresolved.
