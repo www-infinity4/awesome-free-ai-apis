@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 350,
+      "files": 351,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -58,6 +58,7 @@
     ".claude/Secret Shopper AI": "913126782c5bea52da510fdecd34dcd2319e8292cc80a16a171acac3e65cc5c7",
     ".claude/Space book AI": "910db37b6e4527a80f171dd901b343cf8b91b101bcf6f8e37dee736466f2ac61",
     ".claude/Spot AI": "3dd2dbd9d4657e4691c0f81ff86a1624a4793b7f17c142e1cae48838e94dc535",
+    ".claude/StarQiest Redemption Pods": "e1b0464c318d36c23e67d0b3a37921d59ccfdb60f4fdf4468316fe421efe9593",
     ".claude/Story Writer AI": "e1c24b367355bf1e4d85e904ccc4bf98fc257c9222c889889a49fe1a5b6d4ff7",
     ".claude/Systems AI": "7f04bd6bfed59df5533de8122ea7dfd557fa251c27618a3c454bee877eb2ad06",
     ".claude/Taters AI": "3f83e6deac8c904fe4b88a2a2994df16acbc926480dc72a7a6eebaf5f3600816",
@@ -372,7 +373,7 @@
   },
   "models": 504,
   "providers": 99,
-  "quantaphi": "eb2ed6d4d792fe6d7079d574dacb971ec4f81aeb",
+  "quantaphi": "1ef1559e05e0445f92814a266eddc49b65a332ea",
   "routes": {
     "build": [
       {
