@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 364,
+      "files": 365,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -150,6 +150,7 @@
     "assets/sponsors/oneclickaeo-supported-light.png": "f0aec4752cdaa7a1e93dcf3cb8cd644df994c06fa0b83151e17a28453827be11",
     "avatar AI": "bf76043896831ea77cbb2461dc1122b4a8e7491cccf39808fd2ea3823a2b454c",
     "belief AI": "5af98a16c31e5076f949468c9ce26e6f39278f29f90ece329915e65ae0df9b2f",
+    "big ? token box Japan made Mario brus": "fb82a3d7388cb2f9e521d8acafc3ba4d1b74328af05d25260087a755a4c3a7ad",
     "changelog/Existential AI": "4e9893cfec038cc6b9e07d9aedd13510395c88e1e946b451c81ae7558a797bb9",
     "changelog/Privacy Tool AI": "ccd6497a584baf452f2341b52eedcb7da9d1d88890c6d9f31ac720e7acd4991e",
     "changelog/Super Trooper AI": "1a8949c7f47874edd00786a974f60f91a63f2b27e6254c249d664691e36c10f1",
