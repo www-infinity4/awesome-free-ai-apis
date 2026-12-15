@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 372,
+      "files": 373,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -139,6 +139,7 @@
     "Primus Rhymes": "e285697c5f88640c68bbd5d82e0d4ab331ef15979f2c1ae87b53fa560d6efd3d",
     "README.md": "c414160dae0d16a4c3be1e481fe9bb3ac6819644bba4fb81e335e30a528891be",
     "README.template.md": "2051f1051d9160f5b31494f64ac2c8293321054bd42de0bccbbb2c2045f47620",
+    "Repo Builder AI": "7dbc03824b1e9eaf7754401278bb873e33d357427f7578e996599e1c68443244",
     "Seven AI": "b7ca667b125437832b23c19415b94e04f45064bb66e440dda849af4f80ebfeab",
     "Shooting Star AI": "5834f25adfc17761147b4caf80c494c447bd80ee4373a928b4ae398f67c86513",
     "Singer AI": "5ddb51b6286e7d71aabcb738d4336d96bb68fd97483fb241b46b3b0389e4e1a5",
