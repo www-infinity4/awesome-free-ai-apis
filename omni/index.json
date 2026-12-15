@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 359,
+      "files": 360,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -42,6 +42,7 @@
     ".claude/COMMAND LINE AI": "2b531ed06d65bf6fdd1ef43abd5790597fea67b7a9b7557d609606ef234f1a1f",
     ".claude/Chaty GPT": "b383eeb3ae8338079ff3f1561d8f63afc860ccc1d745e8b1e700a4ec3c3f2514",
     ".claude/Cognition AI": "d98ee0948d8a96cd633df57de7e92ff6fd27b30b6021bc8a6e467153e30973a0",
+    ".claude/Complaints AI": "2366c9ab41689281515777d5c20f58f7b1725d4a26e7c9fb0fa5a74376d0cb43",
     ".claude/Crunchy AI": "4cd8f47669cc313ac5617a2943695925391de65ec6409306b298ee5b279cf886",
     ".claude/Dash Codes": "10e8cf6eb821f76e5aa801dc3b0ac0c607f4cfc1b5279104046f3f3bdf0e854a",
     ".claude/Dash Super Agent AI": "339c4462521fe4ac6c632f0bbdbc5957ce1fa26e98873a70337501b94f373d47",
