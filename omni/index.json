@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 377,
+      "files": 378,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -137,6 +137,7 @@
     "Moving Along AI": "c742609f5fd8288dc911939fb65206179152bdb1c9728e596dda5882e3990308",
     "Never AI": "32c1f1946e676e4d26464161f7041051bacea9de5ddcd8e77787a51474490d37",
     "OpemAI": "ad82c762d633c80d355fdee543865cbc9aa74756ae7bb68193fb24dd2b8d141e",
+    "Paradise City AI": "b165ac6af3b98ab3def82fad962fa089c448b08270fac625c1ff27660a6311ff",
     "Plan AI": "1676d1c705661997ac2dc243236feb318501fdbd424f783b5c7f78aa347fbbe8",
     "Pretty AI": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
     "Primus Rhymes": "e285697c5f88640c68bbd5d82e0d4ab331ef15979f2c1ae87b53fa560d6efd3d",
