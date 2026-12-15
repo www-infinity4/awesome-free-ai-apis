@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 365,
+      "files": 366,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -123,6 +123,7 @@
     "Elon AI": "6fd62dae5effd919d36194eda828c37a866f81d7ac789104c3007b4f9d7a6f07",
     "Expectorant AI": "477764c3b4f40bad8741fcc1446c82c25c6be83bfa713a7901ccfb40c5701ebc",
     "Fear AI": "a946e935e98405e2bfd702b413a4c26e78cf104a1b10ecaf17b72d19668f15fc",
+    "Gemini Neon": "274f44b7007feef65c4ade35fdeaf73a684227f005c714a95070d85e154d755a",
     "Good AI": "05aa6bed496e73619a7c91f53ff3f9b82637f378e2045b777f2230c5f8cb888a",
     "Home AI": "38aa4422a2ce4fabd4703205c987fb08716abc60dc4ab72de152376a60a09bfa",
     "LICENSE": "520a9a972d9d653788f06570b0dba8ef2245582f346b1100dbfb0e732397e311",
