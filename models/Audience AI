@@ -1,0 +1,209 @@
+~/BubblesOS $
+cd ~/BubblesOS                                     umask 077
+                                                   cat > kernel/preserve.py <<'PY'
+import hashlib                                     import json
+import sqlite3
+import subprocess
+import os
+from pathlib import Path
+from datetime import datetime
+
+home = Path.home()                                 root = home / "BubblesOS"
+stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+backup = root / "backups" / stamp
+backup.mkdir(parents=True, exist_ok=False)         
+print("===== BUBBLES PRESERVATION =====")          
+# Create a consistent SQLite backup.
+source = root / "memory" / "bubbles.db"            target = backup / "bubbles.db"
+
+with sqlite3.connect(source.as_uri() + "?mode=ro", uri=True) as src:
+    with sqlite3.connect(target) as dst:
+        src.backup(dst)
+
+db = sqlite3.connect(target)
+
+assert db.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
+print("PASS: SQLite integrity")
+
+# Verify the existing journal format.
+previous = "0" * 64
+count = 0
+
+for seq, kind, payload, prev, digest in db.execute(
+    "SELECT seq,kind,payload_json,prev_hash,hash "
+    "FROM journal ORDER BY seq"
+):
+    body = {
+        "seq": seq,
+        "kind": kind,
+        "payload": json.loads(payload),
+        "prev": prev
+    }
+    expected = hashlib.sha256(
+        json.dumps(body, sort_keys=True).encode()
+    ).hexdigest()
+
+    if seq != count or prev != previous or digest != expected:
+        raise RuntimeError(f"Journal mismatch at {seq}")
+
+    previous = digest
+    count += 1
+
+if count == 0:
+    raise RuntimeError("Journal is empty")
+
+db.close()
+
+print("PASS: Journal chain")
+print("Entries:", count)
+print("HEAD:", previous)
+print("Backup:", target)
+
+# Inventory existing local repositories.
+names = [
+    "Bubbles-Agent-Workshop",
+    "Bubbles-Cognitive-Automation",
+    "Bubbles-Memory-Conversations",
+    "Bubbles-Memory-Index",
+    "Bubbles-Memory-People",
+    "Bubbles-Memory-Scripts",
+    "BubblesVault",
+    "Builder-Reserve",
+    "C13B0",
+    "QuantaPhi",
+    "c13b0-knowledge"
+]
+
+def git(path, *args):
+    return subprocess.run(
+        ["git", "-C", str(path), *args],
+        capture_output=True,
+        text=True,
+        env={**os.environ, "GIT_OPTIONAL_LOCKS": "0"}
+    )
+
+inventory = []
+
+print("===== EXISTING COMPONENTS =====")
+
+for name in names:
+    path = home / name
+
+    if not path.is_dir():
+        continue
+
+    record = {"name": name, "present": True}
+
+    result = git(path, "rev-parse", "--show-toplevel")
+
+    if result.returncode == 0 and Path(result.stdout.strip()).resolve() == path.resolve():
+        head = git(path, "rev-parse", "HEAD")
+        status = git(path, "status", "--porcelain")
+        record["commit"] = head.stdout.strip() if head.returncode == 0 else None
+        record["changed_items"] = len(status.stdout.splitlines()) if status.returncode == 0 else None
+        print("FOUND:", name, record["commit"])
+    else:
+        record["type"] = "directory"
+        print("FOUND:", name, "(directory)")
+
+    inventory.append(record)
+
+(backup / "inventory.json").write_text(
+    json.dumps(inventory, indent=2)
+)
+
+digest = hashlib.sha256()
+with target.open("rb") as f:
+    for chunk in iter(lambda: f.read(1048576), b""):
+        digest.update(chunk)
+
+print("===== RECOVERY RECEIPT =====")
+print("Database SHA256:", digest.hexdigest())
+print("Components found:", len(inventory))
+print("Backup directory:", backup)
+print("External services changed: NONE")
+print("===== PRESERVATION COMPLETE =====")
+PY
+
+set -o pipefail
+python kernel/preserve.py | tee logs/preserve.txt
+===== BUBBLES PRESERVATION =====
+PASS: SQLite integrity
+PASS: Journal chain
+Entries: 1
+HEAD: 1ab73b5d18b3c606b1944f9d1206938dcc662c8744c97e3a7da4b901def2cf60
+Backup: /data/data/com.termux/files/home/BubblesOS/backups/20261214-230406-571196/bubbles.db
+===== EXISTING COMPONENTS =====
+FOUND: Bubbles-Agent-Workshop 4433c525ea87a673d262698874bb9e42b2ef2499
+FOUND: Bubbles-Cognitive-Automation 124559038c92362a0c481249fbd8eded34a15e9b
+FOUND: Bubbles-Memory-Conversations d0675a99c85897cfa5c68c359e8b46c6c76e0a87
+FOUND: Bubbles-Memory-Index aca163957e7bbab7fc234414ba4159839b4b9d5d
+FOUND: Bubbles-Memory-People 1681960ac2421c889ec2699326569d62beafd811
+FOUND: Bubbles-Memory-Scripts a68bfca77cc918c526bc9484dbabd2414ebd5b7c
+FOUND: BubblesVault (directory)
+FOUND: Builder-Reserve b43e9317f9ef1e626b5e34d94dff666355c702bf
+FOUND: C13B0 a8bceecd9dab758a15b107e84f82f45c484638fe
+FOUND: QuantaPhi 00002c1a5b0057f465676e3b9d37bd0830c51cc8
+FOUND: c13b0-knowledge (directory)
+===== RECOVERY RECEIPT =====
+Database SHA256: 73dec37a6047c341b30bfea48fd683856a681c5f7a48fc91209018598e6cff52
+Components found: 11
+Backup directory: /data/data/com.termux/files/home/BubblesOS/backups/20261214-230406-571196
+External services changed: NONE
+===== PRESERVATION COMPLETE =====
+~/BubblesOS $ cp ~/storage/downloads/preserve.py ~/BubblesOS/kernel/preserve.py
+cd ~/BubblesOS
+umask 077
+python3 kernel/preserve.py | tee logs/preserve.txt
+===== BUBBLES PRESERVATION =====
+free space: 702 MiB
+PASS: SQLite integrity
+PASS: Journal chain (v1; timestamps not yet hashed)
+Entries: 1
+HEAD: 1ab73b5d18b3c606b1944f9d1206938dcc662c8744c97e3a7da4b901def2cf60
+===== EXISTING COMPONENTS =====
+FOUND: Bubbles-Agent-Workshop git 4433c525ea87a673d262698874bb9e42b2ef2499 changed=0 size=36 KiB bundle=yes
+FOUND: Bubbles-Cognitive-Automation git 124559038c92362a0c481249fbd8eded34a15e9b changed=0 size=177 KiB bundle=yes
+FOUND: Bubbles-Memory-Conversations git d0675a99c85897cfa5c68c359e8b46c6c76e0a87 changed=0 size=35 KiB bundle=yes
+FOUND: Bubbles-Memory-Index git aca163957e7bbab7fc234414ba4159839b4b9d5d changed=0 size=44 KiB bundle=yes
+FOUND: Bubbles-Memory-People git 1681960ac2421c889ec2699326569d62beafd811 changed=0 size=35 KiB bundle=yes
+FOUND: Bubbles-Memory-Scripts git a68bfca77cc918c526bc9484dbabd2414ebd5b7c changed=0 size=40 KiB bundle=yes
+FOUND: BubblesOS git None changed=2 size=164 KiB bundle=no
+FOUND: BubblesVault (directory) size=40 KiB
+FOUND: Builder-Reserve git b43e9317f9ef1e626b5e34d94dff666355c702bf changed=0 size=51 KiB bundle=yes
+FOUND: C13B0 git a8bceecd9dab758a15b107e84f82f45c484638fe changed=0 size=12123 KiB bundle=yes
+FOUND: C13b0-Indexer git 04fa26841850d8d05bfc7ba0af9209177c6f92ac changed=0 size=61 KiB bundle=yes
+FOUND: Control-Phi git ab85d3432d7a3e55751b0e00ce1fca5791ef87a3 changed=0 size=220 KiB bundle=yes
+FOUND: Infinity-Carts git fc4f53b9fb77faa3ee1202a6fd0f0e131fa852e0 changed=0 size=2913 KiB bundle=yes
+FOUND: Infinity-Rogers-AI git 870907251051ad265f453d27031c560eecb0cc3c changed=0 size=34 KiB bundle=yes
+FOUND: Infinity-Synapses git b1ff42d24b30ab38905ab992a69920e8d206e3ab changed=0 size=640 KiB bundle=yes
+FOUND: Memory-Control git 2749a0186394cdb25dbf99437f9dd9aaed5011ad changed=0 size=184 KiB bundle=yes
+FOUND: Moltnook git bead42b8ef42a26299141dfd7be9e7cf7883afcf changed=0 size=3065 KiB bundle=yes
+FOUND: Monitor-Phi git d1329784fd7d2d084d907320e8b3775052d2076a changed=0 size=205 KiB bundle=yes
+FOUND: Omni-Phi git 985aa6360a5073c42c8168adf0356fa26a7e6a2c changed=0 size=3629 KiB bundle=yes
+FOUND: Omni-Traffic-Recovery git 83e1aefcbf65692d7ff86cff955534df33c6ff44 changed=0 size=97776 KiB bundle=yes
+FOUND: Oracle-Octaves git 390ac5e5358e08aecd487bea81741b8e82b8176a changed=0 size=156 KiB bundle=yes
+FOUND: Owner-phi git 4c08d13f8f9dee54d3fcad1962986f6cd66f3494 changed=0 size=32 KiB bundle=yes
+FOUND: Quant-AI git 61168d767139164d28d0174fa822022f5245a0f3 changed=0 size=155 KiB bundle=yes
+FOUND: QuantaPhi git 00002c1a5b0057f465676e3b9d37bd0830c51cc8 changed=1 size=66342 KiB bundle=yes
+FOUND: Sampson git 91797f59e724fcf8032fbcf0f7e1762795f327cf changed=0 size=40 KiB bundle=yes
+FOUND: TV-Database git efbe34f2a5afd5aaaf5bf52f9c062747c1a60359 changed=0 size=2462 KiB bundle=yes
+FOUND: WidgetPhi git d5dfb013933fef2ea6ff2c8748d762a4476a7083 changed=0 size=723 KiB bundle=yes
+FOUND: c13b0-knowledge (directory) size=926 KiB
+FOUND: continuity git b274cbc3bd8f790f8b43d1cfed3f92753b1ba817 changed=0 size=32 KiB bundle=yes
+FOUND: omni289-WwAgVc git e0d7e19b87615931b2a61e320113b7117e938f17 changed=0 size=2387 KiB bundle=yes
+===== RECOVERY RECEIPT =====
+Database SHA256: 73dec37a6047c341b30bfea48fd683856a681c5f7a48fc91209018598e6cff52
+Components found: 30
+Git bundles created: 27
+Backup directory: /data/data/com.termux/files/home/BubblesOS/backups/20261214-230615-405039
+External services changed: NONE
+===== PRESERVATION COMPLETE =====
+~/BubblesOS $
+
+(*($(';&($+'syef
+
+
+(*(
+
+please God protect my stuff I don't know what I'm doing here or what info is in there so protect it. 
