@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 362,
+      "files": 363,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -51,6 +51,7 @@
     ".claude/Gemini AI": "8deb1834f233d4b5334d0c3e635cf3820fc32bac99fa8d40a138e25e857c7313",
     ".claude/Heart AI": "90db8e2a0e9a8682d07472c6a31d756bf25f3fb3e28e5e814a6982ddb0da4110",
     ".claude/Hedged Bets AI": "03528b64f3810d2a62bd134918fc2ca3a93cded7f8777af623e844adfb59ced8",
+    ".claude/High Score AI": "665d33c89f04776a21a685d655fde571ed27175a69a024c8df0c765ff78c832a",
     ".claude/Microsoft AI Upgrades": "a4a63e53ce3449143155cfae60df3527e26539307482f21db427c3f7b1b3a8b7",
     ".claude/Monero AI Miner l": "bcbba14ebc672d1bc5972b1ec2260ea7b0c2fed4fd744edaa4e95a2eb6e096ac",
     ".claude/Nested Russian Dolls": "b85af21cafd5c359e8e28426f3c0be930a5cae5189d6d43a639f64ec6588ee6a",
