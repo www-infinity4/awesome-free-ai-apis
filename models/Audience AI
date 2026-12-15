@@ -207,3 +207,65 @@ External services changed: NONE
 (*(
 
 please God protect my stuff I don't know what I'm doing here or what info is in there so protect it. 
+
+flowchart TD
+    A[Bubbles] --> B[Omni S0]
+    B --> C[Decision Maker]
+    C --> D[Clef 2]
+    C --> E[Available AI providers]
+    E --> F[Complete Me]
+    F --> G[Avatar]
+    F --> H[Brain repair queue]
+    H --> I[Continuity Doctor]
+    I --> C
+flowchart: command not found
+A[Bubbles]: command not found
+No command B found, did you mean:
+ Command [ in package coreutils
+ Command k in package kona
+ Command o in package orbiton
+ Command q in package q-dns-client
+ Command X in package xorg-server from the x11-repo repository
+No command C found, did you mean:
+ Command [ in package coreutils
+ Command k in package kona
+ Command o in package orbiton
+ Command q in package q-dns-client
+ Command X in package xorg-server from the x11-repo repository
+No command C found, did you mean:
+ Command [ in package coreutils
+ Command k in package kona
+ Command o in package orbiton
+ Command q in package q-dns-client
+ Command X in package xorg-server from the x11-repo repository
+No command E found, did you mean:
+ Command [ in package coreutils
+ Command k in package kona
+ Command o in package orbiton
+ Command q in package q-dns-client
+ Command X in package xorg-server from the x11-repo repository
+No command F found, did you mean:
+ Command [ in package coreutils
+ Command k in package kona
+ Command o in package orbiton
+ Command q in package q-dns-client
+ Command X in package xorg-server from the x11-repo repository
+No command F found, did you mean:
+ Command [ in package coreutils
+ Command k in package kona
+ Command o in package orbiton
+ Command q in package q-dns-client
+ Command X in package xorg-server from the x11-repo repository
+No command H found, did you mean:
+ Command [ in package coreutils
+ Command k in package kona
+ Command o in package orbiton
+ Command q in package q-dns-client
+ Command X in package xorg-server from the x11-repo repository
+No command I found, did you mean:
+ Command [ in package coreutils
+ Command k in package kona
+ Command o in package orbiton
+ Command q in package q-dns-client
+ Command X in package xorg-server from the x11-repo repository
+~/BubblesOS/session2-stage $
