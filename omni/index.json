@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 352,
+      "files": 353,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -27,6 +27,7 @@
     "* options": "6c3cab5a30a99a3abced4e6a6b2865ae81cefa185f1500ab720ddd92fc57ba46",
     "* when it started it had no neighbors": "c1ebcf52de347aec325fe34e489e5f3c706558c88c0a7aee45c1c442b86f8d3d",
     "*.github": "0302fd9b901999cdc4fe6df983581ea148d535b01eeca0753312e23ed8fd127f",
+    ".claude/$": "2267107f4018c0f879d6c3a040322a443aa726cb1193ca2564084dfb620d5dee",
     ".claude/0 AI": "66e50b96fb6e141e14a26e09fe8c7c7b972133ca2ca70d1ab9aa9b898224ca71",
     ".claude/892 you guys are fucking retards": "452a12081bd582f0abde83f541f893d79e749992aad8f3175ae68ef0fff7da34",
     ".claude/Andromeda AI": "373fb8ff31cc8800117ad44f8c414c9276d657f8cb9f881c1cf75f0a688bd51a",
