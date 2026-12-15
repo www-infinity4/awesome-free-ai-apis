@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 357,
+      "files": 358,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -46,6 +46,7 @@
     ".claude/Dash Codes": "10e8cf6eb821f76e5aa801dc3b0ac0c607f4cfc1b5279104046f3f3bdf0e854a",
     ".claude/Dash Super Agent AI": "339c4462521fe4ac6c632f0bbdbc5957ce1fa26e98873a70337501b94f373d47",
     ".claude/GP.∆": "7d513c22c30d051e55365ad36edb5c0036ca1d1ca90bf0bb7db475aa3bbfab69",
+    ".claude/Gemini AI": "8deb1834f233d4b5334d0c3e635cf3820fc32bac99fa8d40a138e25e857c7313",
     ".claude/Heart AI": "90db8e2a0e9a8682d07472c6a31d756bf25f3fb3e28e5e814a6982ddb0da4110",
     ".claude/Hedged Bets AI": "03528b64f3810d2a62bd134918fc2ca3a93cded7f8777af623e844adfb59ced8",
     ".claude/Microsoft AI Upgrades": "a4a63e53ce3449143155cfae60df3527e26539307482f21db427c3f7b1b3a8b7",
