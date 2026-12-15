@@ -1,0 +1,68 @@
+$ flowchart TD
+    A[Your Android phone] --> B[BubblesOS Kernel]
+    B --> C[Local AI inference]
+    B --> D[SQLite memory]
+    B --> E[Decision Maker]
+    B --> F[Local repositories]
+    E --> G[Lee]
+    E --> H[Muse]
+    E --> I[Bubbles]
+    B -. Optional .-> J[Cloudflare]
+    B -. Optional .-> K[GitHub]
+flowchart: command not found
+A[Your Android phone]: command not found
+No command B found, did you mean:
+ Command [ in package coreutils
+ Command k in package kona
+ Command o in package orbiton
+ Command q in package q-dns-client
+ Command X in package xorg-server from the x11-repo repository
+No command B found, did you mean:
+ Command [ in package coreutils
+ Command k in package kona
+ Command o in package orbiton
+ Command q in package q-dns-client
+ Command X in package xorg-server from the x11-repo repository
+No command B found, did you mean:
+ Command [ in package coreutils
+ Command k in package kona
+ Command o in package orbiton
+ Command q in package q-dns-client
+ Command X in package xorg-server from the x11-repo repository
+No command B found, did you mean:
+ Command [ in package coreutils
+ Command k in package kona
+ Command o in package orbiton
+ Command q in package q-dns-client
+ Command X in package xorg-server from the x11-repo repository
+No command E found, did you mean:
+ Command [ in package coreutils
+ Command k in package kona
+ Command o in package orbiton
+ Command q in package q-dns-client
+ Command X in package xorg-server from the x11-repo repository
+No command E found, did you mean:
+ Command [ in package coreutils
+ Command k in package kona
+ Command o in package orbiton
+ Command q in package q-dns-client
+ Command X in package xorg-server from the x11-repo repository
+No command E found, did you mean:
+ Command [ in package coreutils
+ Command k in package kona
+ Command o in package orbiton
+ Command q in package q-dns-client
+ Command X in package xorg-server from the x11-repo repository
+No command B found, did you mean:
+ Command [ in package coreutils
+ Command k in package kona
+ Command o in package orbiton
+ Command q in package q-dns-client
+ Command X in package xorg-server from the x11-repo repository
+No command B found, did you mean:
+ Command [ in package coreutils
+ Command k in package kona
+ Command o in package orbiton
+ Command q in package q-dns-client
+ Command X in package xorg-server from the x11-repo repository
+~/BubblesOS/session2-stage $
