@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 355,
+      "files": 356,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -39,6 +39,7 @@
     ".claude/C view hyperstate": "a3626efa45efbfac81e895905960b522bd135f9104c538a682d3d2bdf5d63127",
     ".claude/CL.0": "63dd25634068d68974cb62754f97edd34cf33dcfc899f6f5e2deac463ce97c06",
     ".claude/CL.A": "53eac53b54d6f8cd3c89e60f427402f455c4ef7542e0df7ab6879f198de544e5",
+    ".claude/COMMAND LINE AI": "2b531ed06d65bf6fdd1ef43abd5790597fea67b7a9b7557d609606ef234f1a1f",
     ".claude/Chaty GPT": "b383eeb3ae8338079ff3f1561d8f63afc860ccc1d745e8b1e700a4ec3c3f2514",
     ".claude/Cognition AI": "d98ee0948d8a96cd633df57de7e92ff6fd27b30b6021bc8a6e467153e30973a0",
     ".claude/Crunchy AI": "4cd8f47669cc313ac5617a2943695925391de65ec6409306b298ee5b279cf886",
