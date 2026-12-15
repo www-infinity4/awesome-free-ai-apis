@@ -1,0 +1,394 @@
+~/BombSquadAI/predictive_phi/start_intelligence.sh
+===== PREDICTIVE PHI =====
+PASS: empty history, recorded results, task isolation
+===== VERIFIED EVIDENCE =====
+===== DECISION MAKER + COMPLETE ME =====
+===== DECISION VERIFICATION =====
+PASS: Valid source recognized
+PASS: Broken source recognized
+PASS: Missing source recognized
+PASS: Missing work prioritized
+PASS: Broken work prioritized
+PASS: Syntax is not confused with functionality
+PASS: Source fingerprint generated
+{
+  "system": "Predictive Phi",
+  "version": "0.4-test",
+  "checks": [
+    {
+      "test": "Valid source recognized",
+      "passed": true
+    },
+    {
+      "test": "Broken source recognized",
+      "passed": true
+    },
+    {
+      "test": "Missing source recognized",
+      "passed": true
+    },
+    {
+      "test": "Missing work prioritized",
+      "passed": true
+    },
+    {
+      "test": "Broken work prioritized",
+      "passed": true
+    },
+    {
+      "test": "Syntax is not confused with functionality",
+      "passed": true
+    },
+    {
+      "test": "Source fingerprint generated",
+      "passed": true
+    }
+  ],
+  "total": 7,
+  "passed": 7,
+  "live_changes": false
+}
+===== AVATAR =====
+===== UNIFIED VERIFICATION =====
+{
+  "version": "0.6",
+  "generated": "2026-12-15T23:34:00.706334+00:00",
+  "checks": {
+    "predictive_engine": true,
+    "decision_tests": true,
+    "component_report": true,
+    "avatar_report": true,
+    "completion_sync": true,
+    "predictive_sync": true
+~/BombSquadAI/predictive_phi $
+cd ~/BombSquadAI/predictive_phi
+umask 077
+                                                   python - <<'PY'
+import ast
+import json
+from pathlib import Path
+
+root = Path.home() / "BubblesOS"
+results = []
+
+for stage in ("phase3-stage", "session2-stage"):
+    folder = root / stage / "tests"
+
+    for path in sorted(folder.glob("test_*.py")):          item = {
+            "file": str(path.relative_to(root)),
+            "tests": [],                                       "inspection": "pending"
+        }                                          
+        try:                                                   tree = ast.parse(path.read_bytes())
+                                                               item["tests"] = [
+                node.name for node in ast.walk(tree)
+                if isinstance(node, (
+                    ast.FunctionDef,
+                    ast.AsyncFunctionDef
+                ))
+                and node.name.startswith("test_")
+            ]
+
+            item["inspection"] = "passed"
+
+        except (OSError, SyntaxError, ValueError):
+            item["inspection"] = "failed"
+
+        results.append(item)
+
+report = {
+    "phase": 7,
+    "test_files": len(results),
+    "available_tests": sum(
+        len(x["tests"]) for x in results
+    ),
+    "inventory": results,
+    "tests_executed": False,
+    "live_changes": False
+}
+
+output = Path("staging/functional-inventory.json")
+output.write_text(json.dumps(report, indent=2))
+
+print(json.dumps(report, indent=2))
+PY
+{
+  "phase": 7,
+  "test_files": 9,
+  "available_tests": 63,
+  "inventory": [
+    {
+      "file": "phase3-stage/tests/test_api.py",
+      "tests": [
+        "test_restart_and_guest",
+        "test_offline_only",
+        "test_ticket_and_pairing",
+        "test_reserved_and_rate"
+      ],
+      "inspection": "passed"
+    },
+    {
+      "file": "phase3-stage/tests/test_gates.py",
+      "tests": [
+        "test_black_denied",
+        "test_pink_cannot_mutate",
+        "test_approval_and_default"
+      ],
+      "inspection": "passed"
+    },
+    {
+      "file": "phase3-stage/tests/test_journal_v2.py",
+      "tests": [
+        "test_genesis",
+        "test_migration",
+        "test_bad_legacy_rolls_back",
+        "test_payload",
+        "test_timestamp",
+        "test_legacy_timestamp_sealed",
+        "test_sync_after_head",
+        "test_fork",
+        "test_truncated_tail",
+        "test_bad_sync_atomic"
+      ],
+      "inspection": "passed"
+    },
+    {
+      "file": "phase3-stage/tests/test_recovery.py",
+      "tests": [
+        "test_restore",
+        "test_gated_transfer",
+        "test_inspection"
+      ],
+      "inspection": "passed"
+    },
+    {
+      "file": "session2-stage/tests/test_api.py",
+      "tests": [
+        "test_restart_and_guest",
+        "test_offline_only",
+        "test_ticket_and_pairing",
+        "test_reserved_and_rate"
+      ],
+      "inspection": "passed"
+    },
+    {
+      "file": "session2-stage/tests/test_gates.py",
+      "tests": [
+        "test_black_denied",
+        "test_pink_cannot_mutate",
+        "test_approval_and_default"
+      ],
+      "inspection": "passed"
+    },
+    {
+      "file": "session2-stage/tests/test_journal_v2.py",
+      "tests": [
+        "test_genesis",
+        "test_migration",
+        "test_bad_legacy_rolls_back",
+        "test_payload",
+        "test_timestamp",
+        "test_legacy_timestamp_sealed",
+        "test_sync_after_head",
+        "test_fork",
+        "test_truncated_tail",
+        "test_bad_sync_atomic"
+      ],
+      "inspection": "passed"
+    },
+    {
+      "file": "session2-stage/tests/test_recovery.py",
+      "tests": [
+        "test_restore",
+        "test_gated_transfer",
+        "test_inspection"
+      ],
+      "inspection": "passed"
+    },
+    {
+      "file": "session2-stage/tests/test_session2.py",
+      "tests": [
+        "test_work_bound",
+        "test_prefix_tamper",
+        "test_forged_cache",
+~/BombSquadAI/predictive_phi $
+cd ~/BombSquadAI/predictive_phi
+umask 077
+
+cat > staging/functional_verify.py <<'PY'          import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import hashlib
+from pathlib import Path
+from datetime import datetime, timezone
+
+ROOT = Path.home() / "BubblesOS"
+OUT = Path(__file__).resolve().parent
+
+results = []
+
+for stage in ("phase3-stage", "session2-stage"):
+    source = ROOT / stage
+    print("===== TESTING", stage, "=====", flush=True)
+
+    if not source.is_dir():
+        results.append({
+            "stage": stage,
+            "passed": False,
+            "reason": "missing directory"
+        })
+        continue
+
+    with tempfile.TemporaryDirectory() as tmp:
+        workspace = Path(tmp)
+        target = workspace / "suite"
+        home = workspace / "home"
+        home.mkdir()
+
+        for path in source.rglob("*.py"):
+            if path.is_symlink() or not path.is_file():
+                continue
+
+            relative = path.relative_to(source)
+
+            if not path.resolve().is_relative_to(
+                source.resolve()
+            ):
+                continue
+
+            dest = target / relative
+            dest.parent.mkdir(
+                parents=True, exist_ok=True
+            )
+            shutil.copyfile(path, dest)
+
+        env = {
+            k: os.environ[k]
+            for k in ("PATH", "PREFIX", "LD_LIBRARY_PATH")
+            if k in os.environ
+        }
+
+        env.update({
+            "HOME": str(home),
+            "TMPDIR": str(workspace),
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "PYTHONNOUSERSITE": "1"
+        })
+
+        try:
+            process = subprocess.run(
+                [
+                    sys.executable, "-m", "unittest",
+                    "discover", "-s", "tests",
+                    "-t", ".", "-v"
+                ],
+                cwd=target,
+                env=env,
+                capture_output=True,
+                text=True,
+                timeout=240
+            )
+
+            output = process.stdout + process.stderr
+            match = re.search(
+                r"Ran (\d+) tests?", output
+            )
+
+            count = int(match.group(1)) if match else 0
+            passed = process.returncode == 0 and count > 0
+
+            log = OUT / (stage + "-functional.log")
+            log.write_text(output)
+
+            result = {
+                "stage": stage,
+                "tests_executed": count,
+                "passed": passed,
+                "exit_code": process.returncode,
+                "log_sha256": hashlib.sha256(
+                    log.read_bytes()
+                ).hexdigest()
+            }
+
+        except subprocess.TimeoutExpired:
+            result = {
+                "stage": stage,
+                "passed": False,
+                "reason": "test timeout"
+            }
+
+        results.append(result)
+        print(json.dumps(result, indent=2))
+
+receipt = {
+    "phase": 8,
+    "generated": datetime.now(timezone.utc).isoformat(),
+    "suites": results,
+    "tests_executed": sum(
+        r.get("tests_executed", 0) for r in results
+    ),
+    "suites_passed": sum(
+        r["passed"] for r in results
+    ),
+    "mode": "temporary staged source copies",
+    "production_integration": False
+}
+
+(OUT / "functional-receipt.json").write_text(
+    json.dumps(receipt, indent=2)
+)
+
+print("===== FUNCTIONAL VERIFICATION RECEIPT =====")
+print(json.dumps(receipt, indent=2))
+
+raise SystemExit(
+    0 if all(r["passed"] for r in results) else 1
+)
+PY
+
+python staging/functional_verify.py
+===== TESTING phase3-stage =====
+{
+  "stage": "phase3-stage",
+  "tests_executed": 20,
+  "passed": false,
+  "exit_code": 1,
+  "log_sha256": "8cfed3a081d5d4c7cf86ac04d7b47aa455a3dad80413f8851733eb065a647345"
+}
+===== TESTING session2-stage =====
+{
+  "stage": "session2-stage",
+  "tests_executed": 43,
+  "passed": false,
+  "exit_code": 1,
+  "log_sha256": "8db9fcbd8e4875a5996375c08761242bf1bb92fd5bb874af24cf7b6b4a473342"
+}
+===== FUNCTIONAL VERIFICATION RECEIPT =====
+{
+  "phase": 8,
+  "generated": "2026-12-15T23:41:14.199186+00:00",
+  "suites": [
+    {
+      "stage": "phase3-stage",
+      "tests_executed": 20,
+      "passed": false,
+      "exit_code": 1,
+      "log_sha256": "8cfed3a081d5d4c7cf86ac04d7b47aa455a3dad80413f8851733eb065a647345"
+    },
+    {
+      "stage": "session2-stage",
+      "tests_executed": 43,
+      "passed": false,
+      "exit_code": 1,
+      "log_sha256": "8db9fcbd8e4875a5996375c08761242bf1bb92fd5bb874af24cf7b6b4a473342"
+    }
+  ],
+  "tests_executed": 63,
+  "suites_passed": 0,
+  "mode": "temporary staged source copies",
+  "production_integration": false
+}
+~/BombSquadAI/predictive_phi $
