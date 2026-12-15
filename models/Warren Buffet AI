@@ -1,0 +1,198 @@
+
+AI Overview
+
+To crawl and index a repository directly inside Termux, use the GitHub REST API via Python to traverse the file tree without relying on heavy browser automation or slow local clones.
+This approach queries the Git Trees endpoint to retrieve every file path and blob SHA in a single network request, then fetches raw file contents asynchronously or sequentially with rate-limit handling.
+
+1. Environment Setup in Termux
+
+Run the following commands in your Termux terminal to install Python and the required HTTP client library:
+bash
+pkg update && pkg upgrade -y
+pkg install python -y
+pip install requests
+Use code with caution.
+
+2. Python Repository Crawler (repo_crawler.py)
+
+Save this script as repo_crawler.py. It traverses any public or private GitHub repository, extracts the directory hierarchy, filters out binary/media files, and compiles the source code into a structured JSON index and a flat Markdown dump for local processing or LLM ingestion.
+python
+import os
+import json
+import time
+import base64
+import requests
+from pathlib import Path
+
+# ==========================================
+# CONFIGURATION
+# ==========================================
+OWNER = "QuantaPhi"          # Target GitHub username or organization
+REPO = "Bubbles"             # Target repository name
+BRANCH = "main"              # Target branch (e.g., 'main', 'master')
+GITHUB_TOKEN = ""            # Optional: Add 'ghp_...' to increase rate limit from 60 to 5000 req/hr
+
+OUTPUT_DIR = Path("./crawled_data")
+IGNORED_EXTENSIONS = {
+    ".png", ".jpg", ".jpeg", ".gif", ".ico", ".svg", ".webp",
+    ".mp4", ".mp3", ".wav", ".pdf", ".zip", ".tar", ".gz",
+    ".apk", ".jar", ".exe", ".dll", ".so", ".pyc", ".woff", ".ttf"
+}
+IGNORED_DIRS = {".git", "node_modules", "__pycache__", ".gradle", "build", "dist"}
+
+# ==========================================
+# CRAWLER ENGINE
+# ==========================================
+class GitHubRepoCrawler:
+    def __init__(self, owner: str, repo: str, branch: str, token: str = ""):
+        self.owner = owner
+        self.repo = repo
+        self.branch = branch
+        self.base_api = f"https://github.com{owner}/{repo}"
+        self.headers = {
+            "Accept": "application/vnd.github.v3+json",
+            "User-Agent": "Termux-Repo-Crawler/1.0"
+        }
+        if token:
+            self.headers["Authorization"] = f"Bearer {token}"
+
+    def fetch_tree(self) -> list:
+        """Retrieves the complete recursive file tree in a single API call."""
+        url = f"{self.base_api}/git/trees/{self.branch}?recursive=1"
+        response = requests.get(url, headers=self.headers, timeout=15)
+        
+        if response.status_code == 404:
+            raise ValueError(f"Repository '{self.owner}/{self.repo}' or branch '{self.branch}' not found.")
+        response.raise_for_status()
+        
+        data = response.json()
+        if data.get("truncated"):
+            print("[WARNING] Repository tree exceeded GitHub API truncation limits; some deep files may be omitted.")
+        return data.get("tree", [])
+
+    def is_valid_target(self, file_path: str, item_type: str) -> bool:
+        """Filters out directories, binary assets, and ignored build paths."""
+        if item_type != "blob":
+            return False
+        path_obj = Path(file_path)
+        if any(part in IGNORED_DIRS for part in path_obj.parts):
+            return False
+        if path_obj.suffix.lower() in IGNORED_EXTENSIONS:
+            return False
+        return True
+
+    def fetch_file_content(self, file_path: str) -> str:
+        """Fetches raw file content directly from https://githubusercontent.com to save API quota."""
+        raw_url = f"https://githubusercontent.com{self.owner}/{self.repo}/{self.branch}/{file_path}"
+        response = requests.get(raw_url, headers=self.headers, timeout=15)
+        if response.status_code == 200:
+            return response.text
+        return f"[ERROR: HTTP {response.status_code} retrieving {file_path}]"
+
+    def run(self):
+        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+        print(f"[*] Fetching file tree for {self.owner}/{self.repo}@{self.branch}...")
+        
+        tree = self.fetch_tree()
+        target_files = [
+            item["path"] for item in tree 
+            if self.is_valid_target(item["path"], item["type"])
+        ]
+        
+        print(f"[*] Discovered {len(target_files)} indexable source files.")
+        
+        manifest = {
+            "repository": f"{self.owner}/{self.repo}",
+            "branch": self.branch,
+            "total_files": len(target_files),
+            "files": {}
+        }
+
+        flat_dump_path = OUTPUT_DIR / f"{self.repo}_{self.branch}_dump.md"
+        with open(flat_dump_path, "w", encoding="utf-8") as md_file:
+            md_file.write(f"# Repository Crawl: {self.owner}/{self.repo} ({self.branch})\n\n")
+            
+            for idx, file_path in enumerate(target_files, 1):
+                print(f"[{idx}/{len(target_files)}] Crawling: {file_path}")
+                content = self.fetch_file_content(file_path)
+                
+                manifest["files"][file_path] = {
+                    "size_bytes": len(content.encode("utf-8")),
+                    "content": content
+                }
+                
+                # Append to flat markdown file for sequential reading/indexing
+                ext = Path(file_path).suffix.lstrip(".") or "text"
+                md_file.write(f"## File: `{file_path}`\n```{ext}\n{content}\n```\n\n")
+                
+                # Brief throttle to prevent connection resets on mobile networks
+                time.sleep(0.15)
+
+        json_output_path = OUTPUT_DIR / f"{self.repo}_{self.branch}_index.json"
+        with open(json_output_path, "w", encoding="utf-8") as jf:
+            json.dump(manifest, jf, indent=2)
+
+        print(f"\n[+] Crawl complete.")
+        print(f"    JSON Index: {json_output_path}")
+        print(f"    Flat Dump : {flat_dump_path}")
+
+if __name__ == "__main__":
+    # Edit OWNER, REPO, and BRANCH above or override here
+    crawler = GitHubRepoCrawler(
+        owner=OWNER,
+        repo=REPO,
+        branch=BRANCH,
+        token=GITHUB_TOKEN
+    )
+    crawler.run()
+Use code with caution.
+
+3. Execution and Output Architecture
+
+Execute the script inside Termux:
+bash
+python repo_crawler.py
+Use code with caution.
+
+Generated Artifacts
+
+• ./crawled_data/<repo>_<branch>_index.json: A structured key-value dictionary mapping every relative file path to its byte size and raw UTF-8 string content. This format allows immediate programmatic ingestion into local vector engines or SQLite databases.
+• ./crawled_data/<repo>_<branch>_dump.md: A single concatenated Markdown document wrapping each file in fenced syntax blocks, optimized for direct context injection or text-based grep searches.
+
+Operational Notes for Termux
+
+• API Quota Conservation: By resolving the tree via https://github.com and downloading payloads via https://githubusercontent.com, the script consumes only 1 API request per full repository crawl, avoiding the 60-requests-per-hour unauthenticated limit.
+• Private Repositories: If crawling a private repository, generate a Personal Access Token (Classic or Fine-Grained with Contents: Read-only) and assign it to GITHUB_TOKEN. Note that https://githubusercontent.com requires the Authorization: Bearer <token> header (already included in the script) to access private blobs.
+• Local Git Fallback: If you need commit history, diffs, or blame metadata rather than just the current branch snapshot, install Git (pkg install git -y) and run a shallow clone (git clone --depth 1 <repo_url>) instead of HTTP crawling.
+Try without personalization
+             
+
+Web results
+
+Termux Tools and Commands
+https://termux.achik.us
+
+Mr. Crawley in Termux – Website Crawling & OSINT Tool
+
+Mr. Crawley is a simple web crawler and OSINT tool that helps collect publicly available information from websites. Clone the Mr. Crawley repository.
+GitHub
+https://github.com
+
+README.md - kpliuta/termux-web-scraper-example
+
+This repository provides example projects demonstrating the usage of the termux-web-scraper framework, which enables running Selenium-based web scraping tasks
+Instagram · termuxcommands.com_
+10+ likes  ·  6 months ago
+
+Web Crawling Commands Hakrawler is a lightweight ...
+
+Hakrawler is a lightweight web crawling tool designed to collect URLs, endpoints, JavaScript files, and other web assets from target websites.
+YouTube · CodeMate
+400+ views  ·  5 months ago
+
+How to Clone Any GitHub Repository in Termux (Beginner Guide)2026# ...
+
+4:56
+In this video, you'll learn how to clone any GitHub repository directly on your Android phone using Termux. Download complete project source ...
+GitHub
+
