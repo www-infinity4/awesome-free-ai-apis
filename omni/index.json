@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 368,
+      "files": 369,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -126,6 +126,7 @@
     "Fear AI": "a946e935e98405e2bfd702b413a4c26e78cf104a1b10ecaf17b72d19668f15fc",
     "Gemini Neon": "274f44b7007feef65c4ade35fdeaf73a684227f005c714a95070d85e154d755a",
     "Good AI": "05aa6bed496e73619a7c91f53ff3f9b82637f378e2045b777f2230c5f8cb888a",
+    "Gorgeous AI": "89dc3c375a8db67e50a468e4655c7003774cc068551c40ec99d814aa9e86129d",
     "Home AI": "38aa4422a2ce4fabd4703205c987fb08716abc60dc4ab72de152376a60a09bfa",
     "LICENSE": "520a9a972d9d653788f06570b0dba8ef2245582f346b1100dbfb0e732397e311",
     "Mind AI": "63ef140138ba7c92be918edb15cdef30f50d45c751db1673b917acf2953e0c13",
