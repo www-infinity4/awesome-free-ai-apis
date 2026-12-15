@@ -1,0 +1,21 @@
+Worked for 10m 34s
+
+Clef 2 is now deployed to Bubbles. 🟢
+
+- Cloudflare production traffic — 100%
+- Local tests — 18/18 passed
+- GitHub checks — 12/12 passed
+- Live Clef 2 inference — successful
+- Signed-in Bubbles chat — awaiting verification
+
+I connected it through your Watson account while preserving normal conversation.
+
+Try this in Bubbles:
+
+> Clef 2: Did every test pass? | All 12 tests passed.
+
+
+
+Clef 2 will return its estimated probability.
+
+View merged integration #2290
