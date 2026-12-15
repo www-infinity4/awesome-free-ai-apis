@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 375,
+      "files": 376,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -109,6 +109,7 @@
     ".gitignore": "8aed0bddb794fdf0de050d82f244124848fce06f09cc4711113f3fae82043fb6",
     "6 kills": "20a89826640499b802964386a94b68da55e6516384e3687f07d7c0d5a43cee63",
     "Blind AI": "27f491c38f7c7b753e1333df0ac2dcb931266fa47668b3dc509df60ff59059d5",
+    "Blizzard head AI": "27225fd8d72a54f563b05488d9fd22d52ce899431e7b60227ee34ea7a6c47903",
     "Bubbles AI": "45b28074885a0de5ab83b3e86de6b436ec4b209d4d4bba0ce6e763cc66106da2",
     "Bubbles AI²": "f3185075992b1348ffdf0e85b4faf69c7a148a1efd61bf3d3aff5ee43fd3ebbe",
     "Butters AI": "0c3497172afcfdb2493c01ca45eadede1af4a59c18adf3d8308c070bd6d86b4c",
