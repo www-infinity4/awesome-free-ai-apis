@@ -1,0 +1,118 @@
+  -o /dev/null \
+~ $ cd ~/QuantaPhi-P0-audit                        
+python - <<'PY'
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urlparse
+from pathlib import Path
+import subprocess
+import json                                        import time
+
+assets = set()
+
+class Parser(HTMLParser):
+    def handle_starttag(self, tag, attrs):
+        d = dict(attrs)                                    url = d.get("src") if tag == "script" else d.get("href") if tag == "link" else None
+
+        if not url:                                            return
+
+        url = urljoin("https://quantaphi.org/", url)                                                          u = urlparse(url)
+
+        if u.hostname != "quantaphi.org":
+            return                                 
+        if u.path.endswith((".js", ".mjs", ".css")):
+            assets.add(url)
+
+for name in ["phi", "phi-build", "studio-build"]:
+    Parser().feed(Path(name + ".body").read_text())
+
+results = []
+
+print("Unique assets:", len(assets))
+
+for url in sorted(assets):
+    p = subprocess.run([
+        "curl", "-sS",
+        "--connect-timeout", "8",
+        "--max-time", "20",
+        "-o", "/dev/null",
+        "-w", "%{http_code}|%{content_type}|%{time_total}",
+        url
+    ], capture_output=True, text=True)
+
+    fields = p.stdout.strip().split("|")
+    status, mime, elapsed = (fields + ["", "", ""])[:3]
+
+    expected = (
+        "text/css" in mime
+        if urlparse(url).path.endswith(".css")
+        else "javascript" in mime
+        or "ecmascript" in mime
+    )
+
+    passed = (
+        p.returncode == 0
+        and status == "200"
+        and expected
+    )
+
+    result = {
+        "url": url,
+        "status": status,
+        "mime": mime,
+        "seconds": elapsed,
+        "pass": passed
+    }
+
+    results.append(result)
+
+    print(
+        "PASS" if passed else "FAIL",
+        status, mime, elapsed, url
+    )
+
+    time.sleep(0.5)
+
+Path("asset-audit.json").write_text(
+    json.dumps(results, indent=2)
+)
+
+print("\n===== FINAL RESULTS =====")
+print("TOTAL:", len(results))
+print("PASS:", sum(r["pass"] for r in results))
+print("FAIL:", sum(not r["pass"] for r in results))
+print("Receipt: asset-audit.json")
+PY
+Unique assets: 26
+PASS 200 application/javascript; charset=utf-8 0.419114 https://quantaphi.org/infinity-phi/_next/static/chunks/171313a3c29da48b.js
+PASS 200 application/javascript; charset=utf-8 0.286620 https://quantaphi.org/infinity-phi/_next/static/chunks/17ccae4c3bd2dbcb.js
+PASS 200 text/css; charset=utf-8 0.258025 https://quantaphi.org/infinity-phi/_next/static/chunks/1f79746d6bc4b46f.css
+PASS 200 text/css; charset=utf-8 0.286613 https://quantaphi.org/infinity-phi/_next/static/chunks/2addc90c19bb0816.css
+PASS 200 application/javascript; charset=utf-8 0.335506 https://quantaphi.org/infinity-phi/_next/static/chunks/402146159c0ed5e8.js
+PASS 200 text/css; charset=utf-8 0.234180 https://quantaphi.org/infinity-phi/_next/static/chunks/441af4c57b26c25b.css
+PASS 200 application/javascript; charset=utf-8 0.258052 https://quantaphi.org/infinity-phi/_next/static/chunks/531bb8140cffcc8d.js
+PASS 200 application/javascript; charset=utf-8 0.324932 https://quantaphi.org/infinity-phi/_next/static/chunks/560a70d19d36064c.js
+PASS 200 text/css; charset=utf-8 0.342067 https://quantaphi.org/infinity-phi/_next/static/chunks/78a39e5ade27ee36.css
+PASS 200 text/css; charset=utf-8 0.226291 https://quantaphi.org/infinity-phi/_next/static/chunks/7f26f9c3759055be.css
+PASS 200 application/javascript; charset=utf-8 0.260889 https://quantaphi.org/infinity-phi/_next/static/chunks/82abf2d65f5428ae.js
+PASS 200 application/javascript; charset=utf-8 0.235432 https://quantaphi.org/infinity-phi/_next/static/chunks/85c327f7569cdcff.js
+PASS 200 application/javascript; charset=utf-8 0.251108 https://quantaphi.org/infinity-phi/_next/static/chunks/95c6a7b13530e80d.js
+PASS 200 application/javascript; charset=utf-8 0.330140 https://quantaphi.org/infinity-phi/_next/static/chunks/a6dad97d9634a72d.js
+PASS 200 application/javascript; charset=utf-8 0.254707 https://quantaphi.org/infinity-phi/_next/static/chunks/d0a493ebb7d03940.js
+PASS 200 application/javascript; charset=utf-8 0.497575 https://quantaphi.org/infinity-phi/_next/static/chunks/d42cb381ad14b113.js
+PASS 200 application/javascript; charset=utf-8 0.236146 https://quantaphi.org/infinity-phi/_next/static/chunks/d8055188f0c2f019.js
+PASS 200 application/javascript; charset=utf-8 0.318951 https://quantaphi.org/infinity-phi/_next/static/chunks/e42a3a63b1e76326.js
+PASS 200 application/javascript; charset=utf-8 0.210338 https://quantaphi.org/infinity-phi/_next/static/chunks/ff1a16fafef87110.js
+PASS 200 application/javascript; charset=utf-8 0.231136 https://quantaphi.org/infinity-phi/_next/static/chunks/turbopack-91d2a2b3bc3a9e42.js
+PASS 200 application/javascript; charset=utf-8 0.254146 https://quantaphi.org/infinity-phi/cloud-wallet-client.js?v=20261005-legacy-floor2/
+PASS 200 application/javascript; charset=utf-8 0.244231 https://quantaphi.org/infinity-phi/infinity-phi-star-catalog.js?v=20261010-server-payout2/
+PASS 200 application/javascript; charset=utf-8 0.256757 https://quantaphi.org/infinity-phi/infinity-star-repair.js?v=20261010-server-bridge2/
+PASS 200 application/javascript; charset=utf-8 0.210305 https://quantaphi.org/infinity-phi/infinity-starcoin-contract.js?v=20261004-history2/
+PASS 200 application/javascript; charset=utf-8 0.239369 https://quantaphi.org/infinity-phi/infinity-web-startup.js?v=20261003-direct1/
+PASS 200 application/javascript; charset=utf-8 0.811357 https://quantaphi.org/infinity-phi/unified-token-count.js?v=20261004-history2/
+
+===== FINAL RESULTS =====
+TOTAL: 26
+PASS: 26
+FAIL: 0
+Receipt: asset-audit.json
+~/QuantaPhi-P0-audit $
