@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 354,
+      "files": 355,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -78,6 +78,7 @@
     ".claude/decision maker AI": "2d106aac196973fade615d24c88aa0e5ef3f3f0d140ccc3334d68f7a089c1a56",
     ".claude/excellent AI": "dad5cb0ca229db5c55021cc7784525541a716352a6c2f53f9857e6f8d291dc63",
     ".claude/isn't it ironic?": "869859a6c765f856a753079f315e2b736096b04123513caeac4aee03b13106f2",
+    ".claude/it's not really that great for coding": "2edadac2eaa3bd00de078cae52cb5567ad121f2e73f91358f962a27542900a45",
     ".claude/rose AI": "618313935a2ec2ef61573dd90e10822dff3c8f18990de5d3a6ba996cfb21eae5",
     ".claude/run.io": "d0e24e7cd1b3e48a6226267a156f7bf4420b0c4cc286dece0caa01886e8c8034",
     ".claude/source AI": "5912b03b11aef02fbca074276ba49f7dd7d25ecb5d77f8809011684f62a62523",
