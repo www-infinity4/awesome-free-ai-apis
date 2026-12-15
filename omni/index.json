@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 363,
+      "files": 364,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -42,6 +42,7 @@
     ".claude/COMMAND LINE AI": "2b531ed06d65bf6fdd1ef43abd5790597fea67b7a9b7557d609606ef234f1a1f",
     ".claude/CPA SI it's not good it tells a to switch back to AI": "bf0b54864760d2897a950b9f23264ff2ef2acbba5f65c51199bacae7436c1eae",
     ".claude/Chaty GPT": "b383eeb3ae8338079ff3f1561d8f63afc860ccc1d745e8b1e700a4ec3c3f2514",
+    ".claude/Clouds AI": "2a7ee24033fa58391e5cc287ec9e86e215ff6e1c2a79801507c8c42c7edaec0b",
     ".claude/Cognition AI": "d98ee0948d8a96cd633df57de7e92ff6fd27b30b6021bc8a6e467153e30973a0",
     ".claude/Complaints AI": "2366c9ab41689281515777d5c20f58f7b1725d4a26e7c9fb0fa5a74376d0cb43",
     ".claude/Crunchy AI": "4cd8f47669cc313ac5617a2943695925391de65ec6409306b298ee5b279cf886",
