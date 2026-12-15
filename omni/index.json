@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 378,
+      "files": 379,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -151,6 +151,7 @@
     "Speed Hero AI": "10656a12b2fae122f70615364d9edde28d0aeffad8436e90749db8be1bc9e0dd",
     "Tech AI": "334359b90efed75da5f0ada1d5e6b256f4a6bd0aee7eb39c0f90182a021ffc8b",
     "Threader AI": "4fabf0f9499cf1f4afb83f63d51ffd86701da259326f4b2b75903c318d70e6ff",
+    "Trump Media AI": "38c79a16b11a0b047154f5d0789e9632ebaf42839f972382339b0638d1ab5ebd",
     "Unavoidable AI": "88bbc547213b9aaa9e85a1f426eb29e2c798e22244fe545bc22842506e7abddc",
     "War AI": "fd39f22d3f7ff5d8fc50f444d8ae4f847f4816f59cd0ba716bbb8e1b81bea5d2",
     "X Spaces AI": "1e60895e2b7d1daaf12e89b81c69c4b0e4f41c85c89dae617c51e2143901a0e5",
