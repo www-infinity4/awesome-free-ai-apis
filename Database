@@ -1,4 +1,13 @@
 
+The run command for your Python script, master_infinity_os_stream_booster.py, is:
+
+python3 master_infinity_os_stream_booster.py
+🚀 Script Operation Notes
+Prerequisites: Ensure you have Python 3 installed on your system.
+Execution: You must run this command from the directory where you saved the file.
+To Stop: The script runs in an infinite loop. Press Ctrl + C to trigger the KeyboardInterrupt and stop the booster.
+
+
 Gemini History
 History
 Keeping your Gemini App history lets you pick up chats where you left off and helps improve Google services. When this setting is off, Google still uses your chats to respond to you and help keep Gemini safe.
