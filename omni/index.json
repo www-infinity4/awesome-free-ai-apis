@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 360,
+      "files": 361,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -58,6 +58,7 @@
     ".claude/Pooh bear AI": "92081d6b7488354feddb1c632fadd3ed02720d795b9674d4a56c24f431c2e457",
     ".claude/PowerChain AI": "74b483c60a68aaf8a5104715e27c75bfb207d926640beb9d4138b4ec66643b17",
     ".claude/Ratio AI": "b2bb95e4bc2743ffbac2f43d4787a1b7ac47e307254f52ec4532be44808783b2",
+    ".claude/Roadblocks AI": "8aae8b1db05b2ff2afaa4c6909fad1daa67df289d7a1a0bbdc89ff8e2cb512e6",
     ".claude/Rush AI": "b1a89eb2dfe5801e9b565c2ff2f6251abd686569cf53da1fb8c4fbe22f1b3b3e",
     ".claude/Seance AI": "f58647a95a89584a99acf780551bd8308eee9f273fd4f0901bede208d9ccd848",
     ".claude/Secret Shopper AI": "913126782c5bea52da510fdecd34dcd2319e8292cc80a16a171acac3e65cc5c7",
