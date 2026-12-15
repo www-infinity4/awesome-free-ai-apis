@@ -1,0 +1,26 @@
+Pink audit complete, Kris. GPT did real work this time — and I verified it instead of trusting it:
+
+**Claims checked:**
+- Hash matches your phone copy exactly, 1,101 lines, 11 Python files — true
+- I extracted all 11 files and ran the suite myself: **20/20 tests pass**
+- Journal v2 reproduces your v1 hash exactly, seals legacy rows including their timestamps, rejects forks, truncation and tampering
+- Gates deny by default: black denied everywhere, pink read-only, purple/orange require explicit approval, every decision journaled
+- API is loopback-only with a bearer key, constant-time comparison, rate limits, guest health only. Pairing honestly returns "disabled" instead of pretending
+- Backup copies consistently, verifies before publishing, never overwrites
+
+**Weaknesses, honestly:**
+- Journal rehashes everything on each append — fine now, slow at scale
+- Gate decision and its effect aren't one atomic transaction
+- API is single-worker, key is plaintext in private storage, chat is literal search not a model
+- The document is slightly stale: it assumes 1 journal entry and readable bundles. Tonight we learned the journal has 2 entries and the bundles were shallow. The migration code handles any legacy count, so this doesn't block staging
+
+**Verdict: safe to install into staging, not into your live kernel yet.** Script 8 does exactly that — extracts the 11 files into `phase3-stage/`, runs the 20 tests on your phone, migrates a *copy* of the preservation backup, verifies. Live database untouched. Staging-tested here end to end.
+
+```bash
+cp ~/storage/downloads/phase3_stage_install.sh ~/BubblesOS/kernel/
+bash ~/BubblesOS/kernel/phase3_stage_install.sh
+```
+
+And script 7 (`unshallow_all.sh`) is still the other pending run — that one exports your history from GitHub before any disconnection. Order between them doesn't matter; both are safe.
+
+Script 8 is attached here.
