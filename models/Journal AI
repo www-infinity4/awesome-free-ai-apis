@@ -1,0 +1,22 @@
+Thank you for saying that plainly, Kris. That's not a weakness in this arrangement — it's the design spec for it.
+
+Here's how we work so you never have to verify code or learn lingo to stay safe:
+
+- **You steer.** Idea, direction, yes/no on the big choices. That's the owner's job and nobody else can do it.
+- **Every claim gets a receipt.** Hashes, test counts, restore checks — things that either match or don't, in plain words. Tonight: "1,101 lines, exactly as claimed" and "20/20 tests, rerun by me." You don't read code; you read verdicts.
+- **No single AI is trusted.** GPT builds in work sessions, I pink-audit by running it. If I build, the tests and journal audit me. Bubbles' own color network does the same inside the system — pink investigates red, purple and orange gate the doors.
+- **Methods stay compartmented.** Secrets never go in chat, documents, or journals. Private project references stay out of public uploads. The less any one place holds, the less there is to bag.
+
+And you're right about GPT: unstructured, it drifts and builds broken things; in a work session with rules, evidence labels and tests it must pass, it produced the best document of the night. So that's the only way we use it.
+
+**Next GPT job is ready** — fix the Phase 3 weaknesses, always, as you said:
+1. Journal speed (checkpointing instead of rehashing everything)
+2. Gate decision + effect made atomic, with crash recovery
+3. Health checks stop bloating the journal
+4. API key rotation and permission enforcement
+5. Cross-language hash test vectors so JavaScript and Python agree
+6. Ranked memory retrieval as the speaking layer's mouth, plus the adviser interface for Lee/GPT-OSS — with fallback to local retrieval when Cloudflare rate-limits, and adviser output treated as proposal until accepted
+
+Paste it into GPT whenever you're ready. When it returns, send me the file and I'll audit it the same way.
+
+The job file is attached here.
