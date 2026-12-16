@@ -1,3 +1,6 @@
+Source: New Scientist
+ https://search.app/xaLFK
+
 ~/BubblesOS $
 cd ~/BubblesOS                                     umask 077
                                                    cat > kernel/preserve.py <<'PY'
