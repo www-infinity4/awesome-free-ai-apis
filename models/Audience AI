@@ -8,6 +8,16 @@ import os
 from pathlib import Path
 from datetime import datetime
 
+Do they weave together and hence the # design makes sense? You've got like Twitter gpt Facebook and Google as 4 lines intersecting. Twj are headed completely different direction than the other two.
+
+Facebook and GPT closest and Google and Twitter like the dark arm if the government trunks been complaining about since his starting days of talking about the swamp people.
+
+Anyway it could be Facebook and GPT are more centered realistic and not headed to heaven it hell in the way Twitter and Gemini have one of the other in the direction of up and down.
+
+
+
+We build the hash weaver program. The guys out the original idea are explored and expanded through my interpretation
+
 home = Path.home()                                 root = home / "BubblesOS"
 stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
 backup = root / "backups" / stamp
