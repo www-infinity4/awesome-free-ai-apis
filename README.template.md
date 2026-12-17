@@ -194,3 +194,11 @@ Code: MIT. Written content and data: CC BY 4.0. Share it, remix it, just credit 
 Unofficial community project. Not affiliated with or endorsed by Anthropic or any provider listed. Claude is a trademark of Anthropic, PBC; other names are trademarks of their owners.
 
 {{FOOTER}}
+
+---
+
+## BubblesOS Session 2
+
+[Read BubblesOS_Session2.md](docs/BubblesOS_Session2.md) · [Open the raw Markdown](https://raw.githubusercontent.com/www-infinity4/awesome-free-ai-apis/main/docs/BubblesOS_Session2.md)
+
+Staging only. This revision still needs a fix for replay of an older checkpoint from the same writer.
