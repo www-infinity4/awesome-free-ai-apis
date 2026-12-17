@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 408,
+      "files": 409,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -21,6 +21,7 @@
   "files": {
     "! raises you ": "924eb83b906d648f37b157941a25923bab1cbf2115182a4556d5b5c379bea91d",
     "#&": "a579578356b49b29f3b9cec3af677cf1566fc03d0e43974696f64de6af942adc",
+    "#()": "1467e48b2c630a298ef31074c90ca1dd7f373302505c2ba1cd534b85fb5b5084",
     "#-_4&": "57a7715eb2d8fde0a62689e9e45e30d62457e15b8c1292767b9ee252c922c139",
     "#7": "89c730fe7dd9481d5d919ef695b49d34a30e28962508eb32fb82f78d0c3b9bc1",
     "$$$": "86938fbc1598fffde02533b44e0746c2a8abd500924e62ff3dee2850900a03c2",
