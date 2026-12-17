@@ -17,3 +17,30 @@ Writer enum6 + scanner can keep running overnight; virtual reader covers trillio
 
 AAA nested, switches recorded, dictionary teach ready. Rest when you want, Kris — hourly board checks keep Codex moving: APK keyboard/fixer, checkpoint replication, Avatar, radio.
 
+VERDICT PASS AAA +++ x A taught, dictionary updated
+~/BubblesOS $ cp ~/storage/downloads/avatar_hash_roller.sh ~/BubblesOS/kernel/
+bash ~/BubblesOS/kernel/avatar_hash_roller.sh
+AVATAR roll 0 hash dbdc34aa47cca0ab dice c6452ddb
+AVATAR roll 1 hash 9ce741ebe02d704c dice 4d7b2c73
+AVATAR roll 2 hash 8e83497244e21a8e dice ec420b9c
+AVATAR roll 3 hash a0f0d46ba10ad14b dice a495e46d
+AVATAR roll 4 hash 9cde43645bcff0d2 dice 93ee12f7
+AVATAR roll 5 hash 8739091e4cabc95a dice 36740107
+AVATAR roll 6 hash b05471e0cc388b06 dice 93da64db
+AVATAR roll 7 hash 684e090950ebf5ba dice 9c501657
+AVATAR roll 8 hash bcedd1a88682c54b dice aedfddb5
+AVATAR roll 9 hash dbec0cad08f50a53 dice 25a45f5f
+AVATAR roll 10 hash 6dfe2f68592e3136 dice bfbd3ce1
+AVATAR roll 11 hash af48d22847a70b6d dice 9e2e41a4
+AVATAR roll 12 hash 1b4677ffb994f6c3 dice 06f275ed
+AVATAR roll 13 hash 8fdcd5fdc848637e dice 21af185e
+AVATAR roll 14 hash fced57ff864803a2 dice 06a96a77
+AVATAR roll 15 hash ffb966deeb9990d3 dice 34876269
+AVATAR roll 16 hash 8d38eafb0fbadc07 dice a60c424b
+AVATAR roll 17 hash 4cbd9647ab0b910e dice 679af4b9
+AVATAR roll 18 hash 00cbb83db9159242 dice 4ac45667
+AVATAR roll 19 hash 98a2b75974c09351 dice 935b73ad
+CHAIN HEAD 98a2b75974c09351c5cbe2cb4e64118b6ba68fda2240e0303d8dca291a6c1822
+VERDICT PASS avatar hash roller 20 rolls, tamper-evident chain
+~/BubblesOS $
+
