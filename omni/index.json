@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 409,
+      "files": 410,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -248,6 +248,7 @@
     "guides/privacy-and-commercial-use.md": "ab11b5342cc4d7803f7508754b45667aaf98da474253d6503ba0541d73f6e4ff",
     "guides/quickstart.md": "5c0e1e900d5ee16b0adfcce940380bf5f2861db8273768fed2267566811f42a8",
     "invitation AI": "6206dcaa04ad7caa273d5eea79ad59f9457ad60199d6d31c79b7f536c5223792",
+    "lazy AI": "b8e7b2fbf3c04f914c80cc657ec06720cd5400086e6d10b12356063b60f3bc33",
     "local/Everclear AI": "ba0e753b87d530305657380540d870fdb319ba9c15b78d9d321be2e5d921ca57",
     "local/README.md": "60e64454e0bbd99b9ef120dd0f77f4cf2d593ba485e6c3cc15012d770dacbd7d",
     "long-term AI": "9749b5e9989275d5b8989ef399974db6977813de25653ab9cb8f3b30e0cbbd5d",
