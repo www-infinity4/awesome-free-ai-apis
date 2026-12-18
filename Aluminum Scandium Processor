@@ -1,0 +1,131 @@
+Converting element 13 (Aluminum, Al) into element 21 (Scandium, Sc) requires adding 8 protons to the aluminum nucleus through nuclear transmutation.
+Because aluminum-27 is a stable isotope, this change does not happen naturally on Earth and requires high-energy nuclear reactions—either in particle accelerators or inside massive stars.
+
+1. Heavy-Ion Fusion (Particle Accelerators)
+
+In a laboratory setting, scientists use a particle accelerator to smash a lighter nucleus into an aluminum-27 target at high speeds so the two nuclei fuse. To bridge the 8-proton gap (\(13 + 8 = 21\)), aluminum can be bombarded with oxygen nuclei:
+\({}^{\text{27}}\text{\_13Al}+{}^{\text{16}}\text{\_8O}\rightarrow {}^{\text{43}}\text{\_21Sc}^{*}\)
+• Compound Nucleus Formation. The 13 protons of aluminum and 8 protons of oxygen combine to form an excited scandium-43 nucleus.
+• Particle Evaporation. Because the collision carries massive kinetic energy, the newly formed scandium-43 nucleus is unstable and immediately sheds excess energy by ejecting neutrons, protons, or alpha particles (for example, ejecting two neutrons to settle into scandium-41, which then undergoes radioactive decay).
+
+2. Alpha-Capture Chain (Stellar Nucleosynthesis)
+
+Inside the cores of massive, dying stars, temperatures and pressures are high enough to fuse nuclei step-by-step using alpha particles (helium-4 nuclei, each containing 2 protons and 2 neutrons). Turning aluminum (13) into scandium (21) through this method takes four consecutive alpha captures:
+1. Aluminum (13) to Phosphorus (15). \(\text{^{27}\_{13}Al} + \text{^{4}\_{2}He} \rightarrow \text{^{31}\_{15}P}\) (or \(\text{^{30}\_{15}P} + \text{^{1}\_{0}n}\))
+2. Phosphorus (15) to Chlorine (17). \(\text{^{31}\_{15}P} + \text{^{4}\_{2}He} \rightarrow \text{^{35}\_{17}Cl}\)
+3. Chlorine (17) to Potassium (19). \(\text{^{35}\_{17}Cl} + \text{^{4}\_{2}He} \rightarrow \text{^{39}\_{19}K}\)
+4. Potassium (19) to Scandium (21). \(\text{^{39}\_{19}K} + \text{^{4}\_{2}He} \rightarrow \text{^{43}\_{21}Sc}\)
+Because scandium-43 is radioactive (with a half-life of about 3.89 hours), it will eventually decay into stable calcium-43 (\({}^{\text{43}}\text{\_20Ca}\)) unless it captures additional neutrons in the star to become the only stable isotope of scandium, scandium-45 (\({}^{\text{45}}\text{\_21Sc}\)).
+
+3. Multi-Step Neutron Capture and Beta Decay (s-process / r-process)
+
+In stars or nuclear explosions, nuclei can climb the periodic table one proton at a time by absorbing neutrons and undergoing beta-minus decay, where a neutron turns into a proton and emits an electron:
+• Neutron Absorption. A nucleus captures a free neutron, increasing its mass without changing its element.
+• Beta Decay. Once the nucleus becomes neutron-heavy and unstable, a neutron converts into a proton, stepping the atomic number up by 1.
+• The 8-Step Climb. Repeating this cycle eight times steps the nucleus from 13 (Al) \(\rightarrow \) 14 (Si) \(\rightarrow \) 15 (P) \(\rightarrow \) 16 (S) \(\rightarrow \) 17 (Cl) \(\rightarrow \) 18 (Ar) \(\rightarrow \) 19 (K) \(\rightarrow \) 20 (Ca) \(\rightarrow \) 21 (Sc), culminating when calcium-45 beta-decays into stable scandium-45.
+Try without personalization
+UEN Digital Press with Pressbooks
+Nuclear Transmutation – Introductory Chemistry
+Particle Accelerator: Electromagnetic device propelling charged particles/beams for nuclear transmutation (converting elements via outside particle-nucleus reac...
+Chemistry LibreTexts
+21.3: Nuclear Transmutations
+Jan 27, 2026 — # Synthesis of the Elements in Stars So much energy is released by these reactions that it causes the surrounding mass of hydrogen to expand, producing a red gi...
+YouTube·The Organic Chemistry Tutor
+6m
+Nuclear Chemistry & Radioactive Decay Practice Problems
+Los Alamos National Laboratory (.gov)
+The Other Nuclear Reaction | Los Alamos National Laboratory
+May 1, 2017 — # Dying stars Due to the neutron excess, r-process elements are highly radioactive, and only after the neutron infusion abates does a series of beta decays brin...
+             
+
+Web results
+
+Chemistry LibreTexts
+https://chem.libretexts.org
+
+21.3: Nuclear Transmutations
+
+To understand how nuclear transmutation reactions lead to the formation of the elements in stars and how they can be used to synthesize transuranium elements. ...
+UEN Digital Press with Pressbooks
+https://uen.pressbooks.pub
+
+Nuclear Transmutation – Introductory Chemistry
+
+Nuclear transmutation is the conversion of one chemical element or isotope into another. In other words, atoms of one element can be changed into atoms of ...
+Open Education Manitoba
+https://pressbooks.openedmb.ca
+
+Transmutation and Nuclear Energy – Chemistry and the Environment ...
+
+Nuclear transmutation is the particle accelerators are used. These devices use magnetic and electric fields to increase the speeds of nuclear particles.
+
+People also search for
+
+
+Scandium is a critical component in modern smartphones, primarily used in the form of scandium-doped aluminum nitride (ScAlN) to build high-frequency radio frequency (RF) filters that make 5G wireless connectivity possible.
+While scandium is used only in microscopic quantities per device, a single modern smartphone can contain one to two dozen chips that rely on the element.
+
+Key Applications in Smartphones
+
+• 5G Radio Frequency (RF) Filters. As cellular networks transitioned from 4G to 5G, signals began operating at much higher frequencies. Smartphones use Bulk Acoustic Wave (BAW) filters made with thin films of scandium aluminum nitride to isolate desired cellular signals and block interference from crowded frequency bands.
+• Enhanced Piezoelectric Performance. Adding scandium to aluminum nitride significantly boosts its piezoelectric properties—the material's ability to convert electrical signals into mechanical acoustic waves and back again. Standard aluminum nitride lacks the bandwidth efficiency required for high-band 5G, whereas scandium doping allows filters to handle wider bandwidths with less signal loss and lower power consumption.
+• Micro-Electro-Mechanical Systems (MEMS) Sensors. Beyond cellular antennas, scandium-doped films are increasingly used in miniature smartphone sensors—such as microphones, accelerometers, and ultrasonic fingerprint readers—because the heightened piezoelectric sensitivity allows for smaller, more accurate components.
+• Display and Lighting Components. Like other rare-earth elements (such as yttrium and europium), trace amounts of scandium compounds are occasionally utilized in specialized phosphor formulations and optical coatings to improve color accuracy and energy efficiency in screens.
+
+How It Is Manufactured Into Chips
+
+Scandium is not placed into a phone as a chunk of raw metal. Instead, semiconductor manufacturers use specialized metallic discs called aluminum-scandium sputtering targets. Inside a vacuum chamber filled with nitrogen gas, high-energy ions bombard the target, depositing an ultra-thin, crystalline film of scandium aluminum nitride directly onto silicon wafers. Researchers have also found that controlled thermal annealing (heating the deposited film to roughly 700 °C) can increase its piezoelectric sensitivity up to eightfold, enabling even stronger signal reception in next-generation devices.
+
+Supply Chain Note
+
+Because scandium is vital for both 5G telecommunications and aerospace alloys, it is classified as a critical mineral. Historically, the global supply chain has been heavily concentrated outside the United States, prompting domestic refining and recovery initiatives—including facilities in Ames, Iowa, and projects in Nebraska and Arizona—to secure local supplies for semiconductor and defense manufacturing.
+Try without personalization
+Materion
+Targeting 5G And Iot With The Right Material - Materion
+Mar 5, 2024 — - A relatively unknown material, Scandium-doped Aluminum Nitride, is partly responsible for the 5G and IoT (Internet of Things) revolution and will be at the he...
+YouTube·ABC News (Australia)
+7:15
+US invests in Australian miner to cut out China | The Business | ABC ...
+Michigan Engineering News
+Careful heating unlocks unprecedented sensitivity to ...
+May 15, 2025 — A simple and scalable annealing method boosts the quality of materials used in cell phones, sensors and energy harvesting devices. Stronger cell phone signals, ...
+USGS (.gov)
+Scandium - Mineral Commodity Summaries 2026
+Domestic Production and Use: Domestically, scandium was not commercially mined or recovered in 2025. The United States had small-scale scandium-metal refining c...
+NSW Resources
+Scandium | NSW Resources
+Scandium-aluminium alloys are lightweight, strong, corrosion and heat resistant, malleable, good conductors of electricity and heat and require as little as 0.5...
+American Chemical Society
+Smartphone chemistry
+Smartphones: Contain 70 of 83 stable elements and up to 62 metals, including 16 rare-earth metals (lanthanides, scandium, yttrium) used for screen colors, circu...
+             
+
+Web results
+
+Materion
+https://www.materion.com
+
+Targeting 5G And Iot With The Right Material
+
+Mar 5, 2024 — The scandium aluminum sputter target material is manufactured by traditional metal casting technology. This material is highly uniform, very ...
+Missing: phones ‎| Show results with: phones
+Britannica
+https://www.britannica.com
+
+Why are rare-earth elements important in cell phones computers ...
+
+Rare-earth elements are essential components in modern technology, including cell phones ... scandium, yttrium, and the 15 lanthanide elements (lanthanum through ...
+Michigan Engineering News
+https://news.engin.umich.edu
+
+Careful heating unlocks unprecedented sensitivity to ...
+
+May 15, 2025 — “Our team dramatically enhanced the piezoelectric response of a scandium aluminum nitride film, an emerging semiconductor for next-generation ...
+ChemicalBook
+https://m.chemicalbook.com
+
+Scandium: distribution and applications
+
+Nov 13, 2023 — In consumer electronics, scandium finds application in mobile phones, tablets, and laptops. Its excellent thermal conductivity enables ...
+
+People also search for
