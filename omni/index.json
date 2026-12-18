@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 412,
+      "files": 413,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -166,6 +166,7 @@
     "Tech AI": "334359b90efed75da5f0ada1d5e6b256f4a6bd0aee7eb39c0f90182a021ffc8b",
     "Threader AI": "4fabf0f9499cf1f4afb83f63d51ffd86701da259326f4b2b75903c318d70e6ff",
     "Trump Media AI": "38c79a16b11a0b047154f5d0789e9632ebaf42839f972382339b0638d1ab5ebd",
+    "US Foreign Policy": "d74f3c816e38f386d1d4dd0b9b1db961654018008217b8d59266bbbc7255e41e",
     "Unavoidable AI": "88bbc547213b9aaa9e85a1f426eb29e2c798e22244fe545bc22842506e7abddc",
     "Volero AI": "6193cf19887e51ca82714ef66224324fbe05ac925458ab17723b1daeabb8b8fc",
     "War AI": "fd39f22d3f7ff5d8fc50f444d8ae4f847f4816f59cd0ba716bbb8e1b81bea5d2",
@@ -434,7 +435,7 @@
   },
   "models": 504,
   "providers": 99,
-  "quantaphi": "fa7c150d43bc8d65f3bd403e7d47304f2af8693d",
+  "quantaphi": "4d720ff3f592dc129e55a4b71c7fbcaa9b61dac6",
   "routes": {
     "build": [
       {
