@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 418,
+      "files": 419,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -142,6 +142,7 @@
     "Gemini Neon": "274f44b7007feef65c4ade35fdeaf73a684227f005c714a95070d85e154d755a",
     "Good AI": "05aa6bed496e73619a7c91f53ff3f9b82637f378e2045b777f2230c5f8cb888a",
     "Gorgeous AI": "89dc3c375a8db67e50a468e4655c7003774cc068551c40ec99d814aa9e86129d",
+    "Highly Intelligent Kris AI": "8de52ee0e03f2c2419ac774f47a685d769d1ec3d9e201221335fda067a9ec78a",
     "Home AI": "38aa4422a2ce4fabd4703205c987fb08716abc60dc4ab72de152376a60a09bfa",
     "ICANN AI": "7130e7ae450145d9473c978b86dc34ec68676567f93f50d159dfd9d3a2d8c828",
     "Keep Running AI": "045f205f5f9e6d9f1eecc4810622471b54d4be11d66f5d291e00f5ca845bd5e4",
@@ -440,7 +441,7 @@
   },
   "models": 504,
   "providers": 99,
-  "quantaphi": "f0a10f038930377fe46ea0cf04169a06b18df6f2",
+  "quantaphi": "8c385fd7eb209245e7fcdf8d663d8f3e6bb2fd9b",
   "routes": {
     "build": [
       {
