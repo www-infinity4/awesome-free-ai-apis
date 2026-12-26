@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 419,
+      "files": 420,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -117,6 +117,7 @@
     "AI": "b8ee6cbc17616baead05a16cbe85827a0a63bb7c7b8b1c0af624d32e734fd908",
     "AI³": "b413299f339923a9e0a140fc285ba1b48472462e8641de84fc52c02b3f7a4c00",
     "Aluminum Scandium Processor": "3317eabb86cd9f0607278c298ad236f869251f76fa7f5dd7858cd31f433a5b54",
+    "Awaken AI": "8c0c2a5381e352d4473070206a173102742d3f91f97fa7bcbd5993b1d8b1f064",
     "Beautiful AI": "ab93e9bdd37eb1565145598e417ffc0ed49aa1af8fb3147669fab077b341ef11",
     "Blind AI": "27f491c38f7c7b753e1333df0ac2dcb931266fa47668b3dc509df60ff59059d5",
     "Blizzard head AI": "97be6e364a2af879b92d532a8724e0d89905b24626bf5146ff16dde724c3f164",
@@ -441,7 +442,7 @@
   },
   "models": 504,
   "providers": 99,
-  "quantaphi": "8c385fd7eb209245e7fcdf8d663d8f3e6bb2fd9b",
+  "quantaphi": "853e3ae0eb7adea57cee7709c6f2f842ed5edd86",
   "routes": {
     "build": [
       {
