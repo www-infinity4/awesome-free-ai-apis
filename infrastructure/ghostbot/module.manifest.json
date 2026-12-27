@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "module_id": "infinity.ghostbot",
+  "layer": "presentation",
+  "status": "candidate",
+  "standalone": true,
+  "dependencies": [],
+  "optional_interfaces": [
+    "infinity.catalog",
+    "infinity.ledger"
+  ],
+  "events_emitted": [
+    "SESSION_COMPLETE",
+    "ITEM_UNLOCKED"
+  ],
+  "storage": {
+    "namespace": "infinity.ghostbot",
+    "authoritative": false
+  },
+  "verification": {
+    "tested": false,
+    "integrated": false,
+    "deployed": false
+  }
+}
