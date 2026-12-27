@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 481,
+      "files": 483,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -256,6 +256,8 @@
     "guides/frameworks.md": "737806132c73457d62b71095a9e624a73cd294b3b43ef8c1bdf14acfd7039c6b",
     "guides/privacy-and-commercial-use.md": "ab11b5342cc4d7803f7508754b45667aaf98da474253d6503ba0541d73f6e4ff",
     "guides/quickstart.md": "5c0e1e900d5ee16b0adfcce940380bf5f2861db8273768fed2267566811f42a8",
+    "infrastructure/guido/WORK_TICKET.md": "d5a4602f2a90b886763446a1f9b3fa157e9c6f746b0ffbbce7b1426a87690527",
+    "infrastructure/guido/guido_pq_bootstrap.py": "faf29e76875b54ba30018d4390dbd9e896b9959901bd1ad5bb1681a25ce3fb56",
     "invitation AI": "6206dcaa04ad7caa273d5eea79ad59f9457ad60199d6d31c79b7f536c5223792",
     "lazy AI": "b8e7b2fbf3c04f914c80cc657ec06720cd5400086e6d10b12356063b60f3bc33",
     "local/Everclear AI": "ba0e753b87d530305657380540d870fdb319ba9c15b78d9d321be2e5d921ca57",
@@ -503,7 +505,7 @@
   },
   "models": 504,
   "providers": 99,
-  "quantaphi": "f503b7061a41e665f09d87770c34e40d0456f284",
+  "quantaphi": "51fefdee2a84147ea2325b0bfaa1cd21f46afb62",
   "routes": {
     "build": [
       {
