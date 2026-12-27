@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "interfaces": [
+    {
+      "id": "infinity.identity",
+      "status": "candidate",
+      "responsibility": "Authenticated identity; server validated"
+    },
+    {
+      "id": "infinity.catalog",
+      "status": "candidate",
+      "responsibility": "Item records; integer INF price"
+    },
+    {
+      "id": "infinity.media",
+      "status": "candidate",
+      "responsibility": "Original and derived images"
+    },
+    {
+      "id": "infinity.ledger",
+      "status": "candidate",
+      "responsibility": "Authoritative balances and receipts; no localStorage authority"
+    },
+    {
+      "id": "infinity.events",
+      "status": "candidate",
+      "responsibility": "Versioned state events"
+    },
+    {
+      "id": "infinity.presentation",
+      "status": "candidate",
+      "responsibility": "Games and portals"
+    },
+    {
+      "id": "infinity.guido",
+      "status": "candidate",
+      "responsibility": "Deterministic integrity verification"
+    },
+    {
+      "id": "infinity.continuity",
+      "status": "candidate",
+      "responsibility": "Dependency audits and test receipts"
+    }
+  ]
+}
