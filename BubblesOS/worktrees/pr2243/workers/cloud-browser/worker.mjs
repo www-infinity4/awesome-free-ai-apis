@@ -1,0 +1,1 @@
+export default {async fetch(req,env){const u=new URL(req.url);if(u.pathname==='/health')return Response.json({ok:true,service:'cloud-browser'});const target=u.searchParams.get('url');if(!target)return Response.json({error:'url required'},{status:400});return env.BROWSER.quickAction('markdown',{url:target,gotoOptions:{waitUntil:'networkidle2',timeout:30000}})}}

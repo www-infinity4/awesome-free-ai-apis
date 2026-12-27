@@ -1,0 +1,48 @@
+:root{font:16px/1.55 system-ui,-apple-system,Roboto,sans-serif;color:#202c43;background:#eceef2}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#fff,#eceef2 72%)}button,input,textarea{font:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.48;cursor:not-allowed}a{color:#345282}
+.phone-shell{max-width:820px;padding:15px clamp(12px,3vw,30px) 50px;margin:0 auto}
+.phone-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;font-weight:850}.phone-top a{background:white;border:1px solid #cdd2dc;padding:10px;border-radius:50px;text-decoration:none}
+.brand{color:#586174;letter-spacing:.14em}h1{font-size:clamp(30px,7vw,54px);line-height:1.12;letter-spacing:-.055em;margin:32px 0 14px}h1 span{color:#657995}.lead{font-size:16px;color:#4f5f76;max-width:650px}
+.panel{background:#fff;border:1px solid #cad2df;border-radius:22px;box-shadow:0 11px 28px #34425e0e;padding:clamp(16px,4vw,26px);margin:17px 0}.panel h2{font-size:23px;letter-spacing:-.03em;margin:0 0 8px}.panel p{color:#4c5c72}.panel .small{font-size:12px;color:#607087;line-height:1.55}.alert{border:2px solid #ae7951;background:#fff7ef}
+.message{border:1px solid #aab7c7;background:#e5edf8;color:#244066;border-radius:13px;padding:10px 14px;min-height:47px}.message.error{background:#ffeded;border-color:#e6aeae;color:#8b2730}
+label{display:block;font-weight:750;font-size:14px;margin:12px 0 6px}input:not([type=checkbox]),textarea{display:block;border:1.5px solid #a4b1c3;border-radius:13px;background:#fff;color:#1c2a3b;padding:12px;width:100%;min-width:0;font-size:16px}textarea{resize:vertical;min-height:110px}
+button{border:1px solid #9eabbc;padding:12px 16px;border-radius:12px;background:#f5f7fa;color:#253957;min-height:46px;font-weight:750}button.primary{background:#405a7c;color:white;border-color:#3a5376}button.danger{background:#87292b;border-color:#87292b;color:white}
+.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}.checkbox{display:inline-flex;align-items:center;gap:8px;margin:0}.checkbox input{width:20px;height:20px}
+.field-combo{display:flex;align-items:center;gap:8px}.field-combo>span{white-space:nowrap;font-size:13px;color:#52647e}.dial input{flex:1}.your-link{font-size:clamp(16px,3.2vw,22px);overflow-wrap:anywhere;font-weight:800}.presence{font-size:13px;font-weight:750}.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.video-grid video{width:100%;max-height:250px;border-radius:15px;background:#101927;object-fit:contain}.video-grid video[hidden]{display:none}
+#legacy-list{margin:12px 0}#legacy-list article{padding:8px;margin-top:6px;border:1px solid #e1e5ec;border-radius:9px;font-size:13px;overflow-wrap:anywhere}#legacy-list button{min-height:35px;font-size:12px;padding:6px 10px}
+footer{font-size:12px;color:#596779;text-align:center;margin:22px 0}[hidden]{display:none!important}:focus-visible{outline:3px solid #2c71b5;outline-offset:2px}
+@media(max-width:570px){.field-combo{flex-direction:column;align-items:stretch}.field-combo>span{white-space:normal}.dial button{width:100%}.actions button{flex:1}.brand{letter-spacing:.06em}}
+
+.number-page{padding:14px;border:1px solid #c8d3e4;border-radius:15px;background:#f1f5fb;overflow-wrap:anywhere}.number-page a{font-weight:800;overflow-wrap:anywhere}
+
+.cellular-link{display:inline-flex;min-height:46px;align-items:center;padding:11px 17px;border-radius:12px;border:1px solid #3a587c;background:#405a7c;color:#fff;text-decoration:none;font-weight:750}
+.cellular-link:focus-visible{outline:3px solid #2b71b7;outline-offset:3px}
+
+/* Same Infinity line identity; QuickDial service directory is navigation, not PSTN. */
+.access-meter{display:grid;gap:10px;margin:12px 0}
+.access-meter>div{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid #d4e0ed;background:#f5f9fd;border-radius:13px;overflow-wrap:anywhere}
+.access-meter strong{font-size:13px;color:#314f73}
+.access-meter span{font-size:13px;color:#52667c}
+.quickdial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:16px}
+button.quickdial-item{min-height:110px;display:flex;align-items:flex-start;justify-content:center;flex-direction:column;gap:3px;padding:12px;border:1px solid #b7c8da;background:#f8fbff;text-align:left}
+.quickdial-item strong{font-size:19px;line-height:1;color:#27588b}
+.quickdial-item span{font-weight:800;color:#294762}
+.quickdial-item small{font-size:11px;color:#5b7189;line-height:1.2}
+@media(max-width:390px){.quickdial-grid{grid-template-columns:1fr}button.quickdial-item{min-height:83px}}
+
+.infinity-status{display:flex;align-items:flex-start;gap:4px;flex-direction:column;padding:13px 15px;background:#f5f8fd;border:1px solid #c5d5e8;border-radius:13px;margin:10px 0}
+.infinity-status strong{font-weight:900;font-size:16px;letter-spacing:.02em;color:#31577c}
+.infinity-status strong.reachable{color:#18704c}
+.infinity-status strong.unreachable{color:#a52f33}
+.infinity-status span{font-size:13px;color:#405a73}
+.infinity-status small{font-size:12px;color:#66758a}
+
+.phone-offline-status{display:flex;flex-direction:column;gap:4px;margin:9px 0;padding:13px 15px;background:#f4f8fd;border:1px solid #b7c9db;border-radius:13px}.phone-offline-status strong{font-weight:850;font-size:14px;color:#264f6f}.phone-offline-status span{font-size:12px;color:#506a84;line-height:1.5}
+
+/* Oracle Octaves: readable, consent-gated Bubbles call preparation. */
+#bubbles-call-draft{background:#fffdf8;border-color:#e5cfc7}
+#bubbles-call-title{color:#9f302a}
+#bubbles-call-preview{margin-top:18px;padding:14px;border:1px solid #ead7cf;border-radius:14px;background:white}
+#bubbles-call-script{font-size:17px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap}
+#bubbles-carrier-dial{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;border-radius:12px;background:#b83b32;color:#fff;text-decoration:none;font-weight:800}
+#bubbles-carrier-dial:focus-visible{outline:3px solid #9e3028;outline-offset:4px}
+#bubbles-call-state{margin:12px 0 0}

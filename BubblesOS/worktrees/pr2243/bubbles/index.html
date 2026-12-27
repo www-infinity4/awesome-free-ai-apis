@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="index,follow">
+  <title>Bubbles AI — Voice Assistant for Research and Tasks | QuantaPhi</title>
+  <meta name="description" content="Program your own Bubbles AI specialist and speak with your floating voice assistant.">
+  <link rel="canonical" href="https://quantaphi.org/bubbles/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QuantaPhi">
+  <meta property="og:title" content="Bubbles AI — Voice Assistant | QuantaPhi">
+  <meta property="og:description" content="Meet Bubbles, the QuantaPhi voice-oriented AI research assistant.">
+  <meta property="og:url" content="https://quantaphi.org/bubbles/">
+  <meta property="og:image" content="https://quantaphi.org/assets/bubbles-introduction.webp">
+  <meta property="og:image:alt" content="Bubbles AI introduction">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bubbles AI — QuantaPhi">
+  <meta name="twitter:description" content="Research and voice-oriented assistance inside QuantaPhi.">
+  <meta name="twitter:image" content="https://quantaphi.org/assets/bubbles-introduction.webp">
+  <meta name="twitter:image:alt" content="Bubbles AI introduction">
+  <link rel="stylesheet" href="/bubbles-ai.css?v=20261101-activity-contrast2">
+<link rel="stylesheet" href="/bubbles-live-iteration-feed.css?v=20261106-inthread-iterations2">
+  <style>
+    html{min-height:100%;background:#f7f4f0}
+    body{margin:0;min-height:100dvh;padding:15px 15px 100px;box-sizing:border-box;background:#f7f4f0;font:16px/1.55 system-ui,sans-serif;color:#312722}
+    .bubbles-page{max-width:720px;margin:auto}
+    .bubbles-page>a{display:inline-block;color:#563086;margin:0 0 13px}
+    body.bubbles-embedded{background:transparent!important;padding:0!important;margin:0!important;height:100dvh!important;overflow:hidden}
+    body.bubbles-embedded .bubbles-page{display:none!important}
+    body.bubbles-embedded .ba-launcher{right:3px!important;bottom:3px!important}
+    body.bubbles-embedded .ba-panel{right:4px!important;bottom:4px!important;width:calc(100% - 8px)!important;height:calc(100% - 8px)!important;max-height:none;min-height:0!important}
+    body.bubbles-embedded .ba-tools{max-height:35%}
+
+    /* Only the explicit native Android floating WebView receives this layout.
+       The normal QuantaPhi Bubbles page and embeds remain unchanged. */
+    html.bubbles-native-overlay,html.bubbles-native-overlay body{
+      height:100%!important;min-height:0!important;overflow:hidden!important;
+      margin:0!important;padding:0!important;background:#f7f4fb!important;
+    }
+    html.bubbles-native-overlay .bubbles-page{max-width:none!important;margin:0!important}
+    html.bubbles-native-overlay .bubbles-site-nav,
+    html.bubbles-native-overlay .bubbles-section-heading,
+    html.bubbles-native-overlay .bubbles-install,
+    html.bubbles-native-overlay .bubbles-development,
+    html.bubbles-native-overlay .bubbles-intro,
+    html.bubbles-native-overlay .bubbles-video,
+    html.bubbles-native-overlay .bubbles-production,
+    html.bubbles-native-overlay .bubbles-page>p{display:none!important}
+    html.bubbles-native-overlay #robotBrainOwner{position:relative;z-index:50;max-height:26dvh;overflow:auto}
+    html.bubbles-native-overlay .ba-launcher{display:none!important}
+    html.bubbles-native-overlay .ba-panel{
+      position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;
+      max-height:none!important;min-height:0!important;border-radius:0!important;
+      transform:none!important;box-sizing:border-box!important;display:flex!important;
+      z-index:40!important
+    }
+    html.bubbles-native-overlay .ba-panel[hidden]{display:none!important}
+    html.bubbles-native-overlay .ba-note-form{display:none!important}
+    html.bubbles-native-overlay .ba-composer{padding-bottom:max(8px,env(safe-area-inset-bottom))!important}
+    html.bubbles-native-overlay .ba-field{font-size:16px!important}
+ 
+  </style>
+  <link rel="stylesheet" href="/bubbles-introduction.css?v=20261019-product1">
+  <script>
+    if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('bubble-iframe');
+    document.addEventListener('DOMContentLoaded',()=>{
+      if(document.documentElement.classList.contains('bubble-iframe'))document.body.classList.add('bubbles-embedded');
+    });
+  </script>
+  <!-- Standalone Bubbles reuses same-origin wallet/owner verification. No wallet bounce. -->
+  <script>window.QuantaCloudConnectionDisableAutoRecovery=true;</script>
+  <script defer src="/cloud-wallet-client.js?v=20261203-wallet-vouchers1"></script>
+  <script defer src="/robot-brain-owner.js?v=20261014-shared-memory6"></script>
+  <script defer src="/bubbles-voice-gate.js?v=20261012-brain2"></script>
+  <script defer src="/bubbles-brain-actions.js?v=20261025-speech-guard1"></script>
+  <script defer src="/bubbles-ai.js?v=20261205-watson-owner34"></script>
+<script type="module" src="/bubbles-live-iteration-feed.mjs?v=20261107-runner-steps2"></script>
+<link rel="stylesheet" href="/oracle-octaves.css?v=20261014-white1"><link rel="stylesheet" href="/bubbles-native-chat.css?v=20261015-readable29">
+<link rel="stylesheet" href="/bubbles-unified.css?v=20261105-owner-verified1">
+  <link rel="stylesheet" href="/bubbles-product.css?v=20261019-product1">
+  <link rel="stylesheet" href="/bubbles-mobile-access.css?v=20261020-android-scroll1">
+  <link rel="stylesheet" href="/bubbles-octaves-chat.css?v=20261020-octaves-chat3">
+</head>
+<body class="oracle-octaves-page">
+  <main class="bubbles-page">
+    <nav class="bubbles-site-nav" aria-label="Bubbles site navigation">
+      <a href="/">← QuantaPhi</a>
+      <span>Bubbles AI</span>
+      <a href="/bubbles-accounts.html">Account connections</a>
+    </nav>
+
+    <section class="bubbles-chatgpt-entry" aria-label="ChatGPT access to Bubbles">
+      <button type="button" id="bubblesChatGPTTopAccess">Allow ChatGPT to use Bubbles · 5 days</button>
+      <p>One owner-approved connection for ChatGPT and Bubbles Cloud Browser. You can revoke it in Bubbles.</p>
+    </section>
+
+    <section class="bubbles-intro" aria-labelledby="bubbles-title">
+      <div class="bubbles-art" role="img" aria-label="Bubbles character with iridescent spheres, shown as an original concept illustration"></div>
+      <div class="bubbles-copy">
+        <span class="bubbles-eyebrow">QUANTAPHI · AI ASSISTANT</span>
+        <h1 id="bubbles-title">Bubbles</h1>
+        <p class="bubbles-lead">Research, talk, work with your cards and send approved jobs to Robot Brain — from one conversation.</p>
+        <div class="bubbles-actions">
+          <a class="bubbles-primary-action" href="#bubblesAICard">Open Bubbles chat</a>
+          <a href="/#robotDirections">Robot Brain</a>
+          <a href="/bubbles-accounts.html">Connect GitHub and other accounts</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="bubbles-workspace" aria-label="Bubbles assistant and jobs">
+      <div class="bubbles-section-heading">
+        <div><span class="bubbles-eyebrow">WORKSPACE</span><h2>Talk to Bubbles</h2><p>The assistant and verified job receipts belong here, not behind a video advertisement.</p></div>
+        <a href="/#robotDirections">Open Robot Brain →</a>
+      </div>
+      <div id="robotBrainOwner" aria-live="polite"></div>
+      <div id="bubblesAICard"></div>
+    </section>
+
+    <section class="bubbles-install" aria-labelledby="bubbles-install-title">
+      <div><h2 id="bubbles-install-title">Add Bubbles to your phone</h2><p>Open the Bubbles Chrome installation page for a home-screen app. The floating assistant and phone screen controls require the separate Android APK and Android permissions.</p></div>
+      <a class="bubbles-install-link" href="/bubbles-chrome.html">Install with Chrome →</a>
+    </section>
+    <details class="bubbles-development">
+      <summary>Film and commercial development · not released</summary>
+      <p>The Bubbles commercial remains a concept in production, not a completed film or working product feature.</p>
+      <a href="/quant-ai-storyboard.html">View the concept storyboard</a>
+      <a href="/bubbles-commercial.html">Open the experimental commercial studio</a>
+    </details>
+    <p class="bubbles-page-note">Bubbles uses QuantaPhi services. Connected accounts and Android screen access each require your permission; a queued job is not a verified deployment.</p>
+  </main>
+</body>
+</html>
+

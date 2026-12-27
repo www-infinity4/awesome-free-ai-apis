@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#edf0f4"><title>Infinity Platinum Phone | Web Address Calling</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="description" content="Your own web-address phone line, reached from Infinity Platinum. Internet calls without a traditional phone number.">
+<link rel="stylesheet" href="/phone/phone.css?v=20261022-bubbles-phone1"></head>
+<body><main class="phone-shell">
+<header class="phone-top"><a href="/platinum/">← Infinity Platinum</a><span class="brand">Pt · INFINITY PLATINUM PHONE</span></header>
+<h1>Your website.<br><span>Your phone line.</span></h1>
+<p class="lead">People call your web address. Infinity Switchboard rings the website you own. Voice and optional video travel over your current Wi-Fi or mobile data connection.</p>
+<div id="app-message" class="message" role="status" aria-live="polite">Checking the Infinity Switchboard connection…</div>
+<div class="phone-offline-status" role="status" aria-live="polite">
+ <strong id="offline-shell-status">INFINITY · Preparing the offline interface</strong>
+ <span>After its first online installation, this phone interface and locally saved drafts can open offline. Live ringing, audio/video, Bubbles and Internet search still require a real data connection.</span>
+</div>
+<div class="infinity-status" role="status" aria-live="polite">
+ <strong id="infinity-signal">INFINITY · Checking connection</strong>
+ <span id="infinity-link-details">Checking QuantaPhi over the phone's existing Internet connection…</span>
+ <small>Infinity is the app, not yet a replacement for the Android LTE carrier indicator. A working Infinity cellular radio has not been verified.</small>
+</div>
+<section class="panel" aria-labelledby="cellular-title"><h2 id="cellular-title">Infinity Cellular Radio Network</h2><p>Build a real LTE connection through Infinity-owned radio equipment and an independently supplied Internet uplink. The cellular network is an engineering pilot, not active coverage yet.</p><div class="actions"><a href="/cellular/" class="cellular-link">Open Infinity Cellular network center →</a></div></section>
+<section class="panel" id="infinity-access" aria-labelledby="access-title">
+<h2 id="access-title">One Infinity identity · all your tools</h2>
+<p>Your web phone owner key stays on this device and unlocks control of your registered Infinity line. The phone's <strong>cellular SIM/network credential is separate</strong> and will be provisioned by Infinity's authorized cellular core when its radio network exists.</p>
+<div class="access-meter" aria-live="polite">
+<div><strong>Infinity web phone identity</strong><span id="web-key-status">Checking saved key…</span></div>
+<div><strong>Cellular network access</strong><span id="sim-key-status">Awaiting real network provisioning — not connected</span></div>
+</div>
+<p class="small">Opening QuantaPhi still requires a working data connection. Your private web-line key cannot create LTE radio service by itself. Infinity can offer free-to-you cellular access once the operator funds backhaul and provisions a compatible SIM.</p>
+</section>
+<section class="panel" id="quickdial" aria-labelledby="quickdial-title">
+<h2 id="quickdial-title">Infinity QuickDial · call up your services</h2>
+<p>Dial <strong>4-333-3333#</strong> to open QuantaPhi inside Platinum, or use a local Infinity service code from the same phone box above or tap a destination below. These codes open Infinity web services; they are not ordinary telephone calls.</p>
+<div id="quickdial-grid" class="quickdial-grid"></div>
+<p class="small">Use <strong>*100</strong> for QuantaPhi, <strong>*101</strong> for Platinum search, <strong>*102</strong> for Bubbles, <strong>*103</strong> for your owner-protected Robot Brain, <strong>*104</strong> for cellular network status. Your normal web address works for person-to-person Infinity calls.</p>
+</section>
+<section id="register-panel" class="panel" aria-labelledby="register-title"><h2 id="register-title">Create your web phone address</h2>
+<p>Choose a unique address. Keep the owner key on this device: it is the proof needed to answer this line.</p>
+<form id="register-form"><label for="alias">Your phone address name</label>
+<div class="field-combo"><span>quantaphi.org/phone/</span><input id="alias" autocomplete="off" required minlength="3" maxlength="26" pattern="[a-z][a-z0-9-]{2,25}" placeholder="mary" autocapitalize="off"></div>
+<label for="display-name">Display name (optional)</label><input id="display-name" maxlength="48" placeholder="Mary">
+<button type="submit" class="primary">Create my web line</button></form>
+<label for="restore-owner">Already have a Platinum line? Restore its private owner-key backup</label><input id="restore-owner" type="file" accept=".json,application/json"><p class="small">Only the owner-key backup created by this service can restore the same line on another device. Keep it private.</p>
+<p class="small">Beta web identities are first-come-first-served. Name ownership and account recovery need a separate verified-account system before a public-scale launch.</p></section>
+<section id="my-panel" class="panel" hidden><h2>Your live Infinity number</h2>
+<p class="your-link"><a id="my-link" target="_self" rel="noopener">—</a></p>
+<div class="actions"><button type="button" id="copy-link">Copy my address</button><button type="button" id="share-link">Share</button><button type="button" id="download-owner">Back up owner key</button></div>
+<p class="small">This is an internet address, not an assigned PSTN telephone number. To ring, leave this page open until Android incoming-call support is added.</p>
+<p id="presence" class="presence">Not connected</p></section>
+<section class="panel" aria-labelledby="dial-title"><h2 id="dial-title">Infinity Switchboard</h2>
+<form id="dial-form"><label for="dial">Web phone address, name, or ordinary phone number</label>
+<div class="field-combo dial"><input id="dial" inputmode="text" autocapitalize="off" autocomplete="off" placeholder="4-333-3333#, *100, bubbles, mary…" required><button id="dial-start" class="primary" type="submit">Call</button></div></form>
+<div class="actions"><label class="checkbox"><input id="video" type="checkbox"> Include video</label><button type="button" id="check-address">Look up address</button><button type="button" id="number-page">Create web dial page</button><button type="button" id="call-with-carrier">Call ordinary number via carrier</button></div>
+<div id="number-page-panel" hidden class="number-page">
+<p><strong>On-demand web dial page</strong> (not a registered person's page)</p><a id="number-page-link" rel="noreferrer"></a>
+<p class="small">This is a dial route, not an actual destination address owned by the phone subscriber. A compatible carrier/SIP gateway and legal emergency service capability are needed to ring ordinary phones.</p>
+</div>
+<p class="small">Web-to-web calls work only between registered Platinum addresses. Numbers saved in your PRIVATE forwarding plans can be dialed as shortcuts to their associated Platinum web addresses. Ordinary phone numbers require owner verification and a licensed telephone gateway; entering a number here will never assign it to another person or silently initiate a PSTN call.</p></section>
+<section id="incoming" class="panel alert" hidden><h2>Incoming Infinity call</h2><p id="incoming-info">Someone is calling.</p>
+<div class="actions"><button type="button" class="primary" id="answer">Answer</button><button type="button" id="decline">Decline</button></div></section>
+<section id="active" class="panel" hidden><h2 id="call-heading">Connecting…</h2><p id="call-status">Starting a private connection.</p>
+<div class="video-grid"><video id="remote-video" autoplay playsinline hidden></video><video id="local-video" autoplay playsinline muted hidden></video></div>
+<audio id="remote-audio" autoplay playsinline></audio>
+<div class="actions"><button type="button" id="unmute-play">Play incoming audio</button><button type="button" id="mute">Mute microphone</button><button type="button" id="hangup" class="danger">Hang up</button></div></section>
+<section class="panel" id="bubbles-call-draft" aria-labelledby="bubbles-call-title">
+<h2 id="bubbles-call-title">Bubbles · prepare a phone call</h2>
+<p>Prepare a message for a person you choose, then open your Android phone's normal dialer. No call is made until <strong>you</strong> confirm it in the dialer. Bubbles cannot yet hear or speak through an ordinary carrier call.</p>
+<form id="bubbles-call-form">
+<label for="bubbles-call-person">Who is this for?</label><input id="bubbles-call-person" maxlength="70" placeholder="My uncle" autocomplete="off">
+<label for="bubbles-call-number">Their phone number</label><input id="bubbles-call-number" type="tel" maxlength="35" autocomplete="off" placeholder="Enter the number you intend to call" required>
+<label for="bubbles-call-message">What should Bubbles tell them?</label>
+<textarea id="bubbles-call-message" rows="4" maxlength="1500" placeholder="Your approved message" required></textarea>
+<button type="submit" class="primary">Prepare call and review message</button>
+</form>
+<div id="bubbles-call-preview" hidden><p><strong>Proposed AI introduction — not spoken on a carrier call yet</strong></p><p id="bubbles-call-script"></p>
+<a id="bubbles-carrier-dial" class="primary" href="#" rel="noreferrer">Open my phone dialer</a>
+<p class="small">Use your normal calling service and read the approved message yourself for now. No contacts or message text are uploaded to Infinity Switchboard by this action. Bubbles cannot answer questions on that cellular audio channel until a verified two-way telephony bridge is connected.</p></div>
+<p id="bubbles-call-state" class="small" role="status" aria-live="polite">Not prepared. Choose a recipient and review the message first.</p>
+</section>
+<section class="panel"><h2>Your existing phone numbers</h2><p>Keep a private reminder of a number and the Platinum address it should eventually reach. This <strong>does not</strong> activate number forwarding, prove that you own the number, or change anyone's phone service.</p>
+<form id="legacy-form"><label for="legacy-number">Your existing number</label><input id="legacy-number" type="tel" placeholder="Your number" maxlength="24" autocomplete="off">
+<label for="legacy-alias">Point to Platinum web address</label><input id="legacy-alias" placeholder="mary" maxlength="26" autocomplete="off">
+<button type="submit">Save private forwarding plan</button></form><div id="legacy-list"></div>
+<p class="small">To make this forwarding live, we must first verify ownership of each number and connect the required carrier/SIP routing. No calls to 911 or ordinary phones are provided by this beta.</p></section>
+<section class="panel"><h2>Don't lose your words</h2><p>Anything you type below is restored locally if you switch websites or return to Platinum. It is not sent to the switchboard or another user.</p>
+<label for="phone-draft">Your ideas / notes</label><textarea id="phone-draft" rows="6" maxlength="100000" placeholder="Write your ideas here…"></textarea><p id="draft-state" class="small">Stored on this device only.</p></section>
+<footer>Infinity 2026® · Infinity Platinum Phone · Internet calling preview · Requires existing internet access · Not an emergency telephone service</footer>
+</main><script src="/phone/quickdial.js?v=20261015-infinitysignal1"></script><script src="/phone/call-handoff.js?v=20261022-dialer1"></script><script src="/phone/phone.js?v=20261022-dialer1"></script>
+<script>
+(function(){
+ 'use strict';
+ const badge=document.getElementById('offline-shell-status');
+ if(!badge)return;
+ const scope="/phone/";
+ function present(stage){
+  const connected=navigator.onLine!==false;
+  badge.textContent=stage==='ready'
+   ?(connected?'INFINITY · Offline-ready shell saved on this device':'INFINITY · Offline shell · saved local tools only')
+   :(connected?'INFINITY · Preparing the offline interface':'INFINITY · No Internet; local shell may not be installed yet');
+ }
+ present('pending');
+ if(!('serviceWorker' in navigator)||!window.isSecureContext){
+  badge.textContent='Offline installation unavailable in this browser';
+  return;
+ }
+ // An already installed worker can boot the page with the radio off.
+ if(navigator.onLine===false && navigator.serviceWorker.controller){present('ready');return;}
+ navigator.serviceWorker.register(scope+'offline-sw.js',{scope}).then(async()=>{
+  await navigator.serviceWorker.ready;
+  present('ready');
+ }).catch(()=>{
+  badge.textContent='Offline shell not installed. Open this page online to retry.';
+ });
+ window.addEventListener('online',()=>present('ready'));
+ window.addEventListener('offline',()=>present('ready'));
+})();
+</script>
+</body></html>

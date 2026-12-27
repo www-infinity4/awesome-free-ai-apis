@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://quantaphi.org/quick-card-builder.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QuantaPhi">
+<meta property="og:url" content="https://quantaphi.org/quick-card-builder.html">
+<meta property="og:title" content="Create a Quick Card | QuantaPhi">
+<meta property="og:description" content="Turn a website idea into a useful, shareable QuantaPhi Quick Card with Bubbles.">
+<meta property="og:image" content="https://quantaphi.org/assets/share/pages/quick-card-builder.png?v=20261115">
+<meta property="og:image:secure_url" content="https://quantaphi.org/assets/share/pages/quick-card-builder.png?v=20261115">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Create a Quick Card | QuantaPhi original illustrated preview">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Create a Quick Card | QuantaPhi">
+<meta name="twitter:description" content="Turn a website idea into a useful, shareable QuantaPhi Quick Card with Bubbles.">
+<meta name="twitter:image" content="https://quantaphi.org/assets/share/pages/quick-card-builder.png?v=20261115">
+<meta name="twitter:image:alt" content="Create a Quick Card | QuantaPhi original illustrated preview">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Turn a website and its most useful interaction into a shareable QuantaPhi Quick Card.">
+<title>Create a Quick Card · QuantaPhi</title><link rel="stylesheet" href="/published-quick-card.css?v=20261203-onelink-fresh1">
+</head><body><main class="qcp-shell"><a href="/" class="qcp-home">← QuantaPhi</a>
+<p class="qcp-eyebrow">INFINITY 2026® · BUBBLES CARD STUDIO</p>
+<h1>Build a Quick Card</h1>
+<div class="qcp-page-share"><button type="button" id="qcpSharePage">↗ Share this page</button><span id="qcpPageShareStatus" role="status" aria-live="polite"></span></div>
+<p>Start with one website address. Additional options are available only when you want to customize the result. Public discovery still requires moderation.</p>
+<div class="qcp-context"><h2>Study a working site before building</h2><p>Use the C13B0 Wiring Study to identify source URLs, original sign-in, searchable routes, frame permissions, Bubbles browser handoffs and evidence receipts without copying website logins.</p><p><a class="qcp-link-button" href="/quick-card-wiring.html">Open schematic-to-schematic study card ↗</a></p></div>
+<div class="qcp-context"><h2>Stripe business and Shop Phi selling</h2><p>Build a free local business setup plan for coins, lawn care and other eligible products or services. Connect one authorized Stripe merchant to many Quick Cards after secure verification. No money moves from this draft.</p><p><a class="qcp-link-button" href="/stripe-business-studio.html">Open Stripe Business Studio ↗</a></p></div>
+<section class="qcp-context qcp-fresh" id="qcpFreshAds" aria-label="Fresh approved card and advertiser sources">
+<h2>Fresh ad &amp; Quick Card source studio</h2>
+<p>Fetch only actual recently approved publisher cards. An optional AdPhi request checks reviewed active advertiser creative. Nothing is copied or published automatically; unverified, old and expired ads are excluded.</p>
+<div class="qcp-fresh-controls">
+<label for="qcpFreshTopic">Source category</label>
+<select id="qcpFreshTopic"><option value="grocery">Grocery &amp; meals</option><option value="developer">Developer tools</option><option value="travel">Travel</option><option value="home">Home essentials</option><option value="outdoors">Outdoor gear</option></select>
+<button id="qcpRefreshFresh" type="button">Fetch current approved cards &amp; ads</button>
+</div>
+<p id="qcpFreshStatus" role="status" aria-live="polite">Only verified current creative appears here. No sample ad cards.</p>
+<div id="qcpFreshList" class="qcp-fresh-list"></div>
+</section>
+<form id="quickCardCreate" class="qcp-form" autocomplete="off">
+<label class="qcp-main-url">Website address
+<input name="website" type="text" inputmode="url" autocapitalize="off" autocomplete="url" spellcheck="false" required maxlength="900" placeholder="www.bubbleyum.com" aria-describedby="qcpOneLinkHelp"></label>
+<p id="qcpOneLinkHelp" class="qcp-muted">Paste a website and create a shareable source card. Bubbles prepares a basic draft; website research, image rights and working provider integrations are reviewed separately.</p>
+<details class="qcp-advanced"><summary>Optional details · customize your card</summary><div class="qcp-advanced-fields">
+<label>Card name <input name="title" maxlength="85" placeholder="Example: Antique Radio Finder"></label>
+<label>Describe this website <textarea name="description" maxlength="600" rows="3" placeholder="What does this site offer and why should someone interact with it?"></textarea></label>
+<label>Describe the interaction Bubbles should build <textarea name="interactionRequest" maxlength="500" rows="3" placeholder="Example: Let visitors search for a tube radio by model number inside the card."></textarea></label>
+<label>What should work in the first published version?
+<select name="kind" id="qcpKind"><option value="visit">Visit official website (further interaction requested)</option><option value="search">Use the website's real search field</option><option value="video">Play an authorized public YouTube video</option></select></label>
+<label id="qcpSearchLine" hidden>Verified website search URL, with {query} in the query position
+<input name="searchTemplate" maxlength="700" placeholder="https://example.com/search?q={query}">
+<small>This URL must be on the website you entered. We do not guess third-party search APIs.</small></label>
+<label id="qcpVideoLine" hidden>Public YouTube video URL <input name="video" type="url" maxlength="500" placeholder="https://www.youtube.com/watch?v=..."></label>
+<label>Quick Card preview display
+<select name="previewMode" id="qcpPreviewMode"><option value="interactive" selected>Interactive card — working buttons in QuantaPhi popup (default)</option><option value="visual">Image-first — artwork with buttons to open the card</option></select>
+<small>This setting is saved with your card. Both options use the actual artwork in social link previews. X and other outside feeds decide whether to show an interactive player; normal website previews cannot run arbitrary buttons.</small></label>
+<label>Official or permitted card image (recommended) <input name="image" type="url" maxlength="900" placeholder="https://example.com/your-permitted-photo.jpg"><small>Use a publicly reachable PNG, JPG or WebP you can share. This image is shown in X/other social previews, with the real card reachable when tapped. Without an image, share text is used—not a generic QuantaPhi logo.</small></label>
+<label class="qcp-rights-check"><input id="qcpRights" type="checkbox"> I have permission to reuse any source artwork placed in this new card. Source attribution alone does not grant reproduction rights.</label>
+</div></details>
+<button type="submit" id="qcpPublish">Build my Quick Card</button>
+<p class="qcp-muted">The new URL is public to anyone you share it with, but it stays unlisted in Public / For You until approved. It does not automatically copy another website, connect a third-party account or charge StarCoins.</p>
+</form>
+<section class="qcp-result" id="qcpResult" aria-live="polite" role="status"></section>
+<section class="qcp-context"><h2>Bubbles and X</h2><p>Your official X posts can become build requests after the existing verified account reader is connected. Unverified posts and quoted text must never trigger owner-level work.</p><p><a class="qcp-link-button" href="/bubbles-x-connect.html">Public X reader and inbox ↗</a></p><p><a href="https://x.com/YahooPingcwlz" target="_blank" rel="noopener noreferrer">Your public X profile ↗</a> · <a href="/bubbles.html">Open Bubbles ↗</a></p><p id="qcpXStatus">Bubbles public X reader: hourly cloud-browser checks are configured. Open the reader receipt to see the last successful scan; private X API connection is separate.</p></section>
+</main><script type="module" src="/quick-card-builder.js?v=20261203-onelink-fresh1"></script></body></html>

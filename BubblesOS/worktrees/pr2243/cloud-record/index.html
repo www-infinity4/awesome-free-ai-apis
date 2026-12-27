@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Cloud Record · QuantaPhi</title>
+<link rel="canonical" href="https://quantaphi.org/cloud-record/">
+<link rel="stylesheet" href="/front-tools.css"><link rel="stylesheet" href="/tools-workspace.css">
+<script type="module" src="/cloud-record/app.js"></script>
+</head><body class="qp-tools"><main data-analytics-ignore class="qp-guide cloud-record">
+<header><a href="/">← QuantaPhi</a><a href="/front-sitemap.html">Front sitemap</a></header>
+<h1>Cloud Record</h1>
+<p>Private to this browser profile. Import a recording from Bubbles or start a capture with permission. Only record with everyone’s consent.</p>
+<div class="row"><button id="screen">Share screen</button><button id="mic">Record audio</button><button id="stop" hidden>Stop and save</button></div>
+<video id="live" hidden muted playsinline autoplay></video>
+<label>Import video or audio · 64 MB per clip<input id="file" type="file" accept="audio/*,video/*"></label>
+<label>Start time for imported files<input type="datetime-local" id="start" step="1"></label>
+<button id="import">Save selected clip</button>
+<p id="status" role="status"></p>
+<h2>Timeline</h2><label>Find a local time<input id="when" type="datetime-local" step="1"></label>
+<div class="row"><button id="find">Find moment</button><button id="hour">1 hour ago</button><button id="day">1 day ago</button></div>
+<div id="player"></div><div id="records"></div>
+<h2>Encrypted backup</h2>
+<p>Choose a recording or photo above. Save its encrypted file to your device or share it with your cloud drive. Keep the passphrase separately. There is no automatic upload or password recovery.</p>
+<label>Backup passphrase · at least 12 characters<input id="password" type="password" autocomplete="off"></label>
+<div class="row"><button id="encrypt">Prepare encrypted file</button><a hidden id="backup" download="record.qpr">Download backup</a><button hidden id="share">Share encrypted file</button></div>
+<label>Restore a backup<input type="file" id="restore" accept=".qpr"></label>
+<button id="decrypt">Restore with passphrase</button><p id="backupStatus" role="status"></p>
+<p><a href="/mine-sweeper/">Review photos</a> · <a href="/bubbles.html">Bubbles</a></p>
+</main></body></html>

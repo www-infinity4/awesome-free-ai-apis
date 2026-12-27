@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bubbles · Welcome</title>
+<style>
+body{margin:0;background:#101926;color:#f4f8fa;font:18px/1.6 system-ui;letter-spacing:.2px}main{margin:8vh auto;padding:22px;max-width:430px}
+small{color:#89e4ce;letter-spacing:2px}section{background:#1b2b3c;padding:22px;border:1px solid #3d5868;border-radius:22px}
+h1,h2{line-height:1.2}button{font:inherit;width:100%;min-height:50px;background:#96edda;color:#102437;border:0;border-radius:14px;margin:6px auto;padding:10px}
+#dismiss{background:transparent;color:#d6e8ff;border:1px solid #637884}p{color:#c5d6e6}
+</style>
+<main><small>∞ INFINITY / BUBBLES</small><h1>Welcome</h1>
+<section hidden id="intro"><h2>Keep Bubbles close</h2><p>Open Bubbles from your home screen.</p>
+<button id="install">How to install</button><p id="tip" hidden>On the Bubbles site, open the browser menu and choose Install app or Add to Home screen if offered. This local demo cannot install an app.</p>
+<button id="dismiss">Don’t show again</button></section><p id="note" role="status"></p></main>
+<script>
+const el=id=>document.getElementById(id);
+let promptEvent;
+function welcome(profile){
+ const card=el('intro');card.hidden=true;
+ if(!profile||profile.isNew!==true||!profile.key)return;
+ const k='bubbles.intro.v1.'+profile.key;
+ try{if(localStorage.getItem(k)==='dismissed')return}catch{return}
+ card.hidden=false;
+ el('dismiss').onclick=()=>{card.hidden=true;try{localStorage.setItem(k,'dismissed');el('note').textContent='Dismissed on this device.'}catch{el('note').textContent='Dismissed for this visit only.'}};
+ el('install').onclick=async()=>{if(!promptEvent){el('tip').hidden=false;return}
+ const event=promptEvent;promptEvent=null;try{await event.prompt()}catch{el('tip').hidden=false}};
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;el('install').textContent='Install Bubbles'});
+// Synthetic preview. Replace this call with trusted account state in the host.
+welcome({isNew:location.hash==='#new',key:'demo'});
+</script></html>

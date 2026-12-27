@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Mine-Sweeper · QuantaPhi</title>
+<link rel="canonical" href="https://quantaphi.org/mine-sweeper/">
+<link rel="stylesheet" href="/front-tools.css"><link rel="stylesheet" href="/tools-workspace.css">
+<script type="module" src="/mine-sweeper/app.js"></script>
+</head><body class="qp-tools"><main data-analytics-ignore class="qp-guide mine-sweeper">
+<header><a href="/">← QuantaPhi</a><a href="/front-sitemap.html">Front sitemap</a></header>
+<h1>Mine-Sweeper</h1>
+<p>Choose a photo to review. A fresh JPEG removes the original metadata. Nothing is sent until you choose the AI reader.</p>
+<label>Photo · JPEG, PNG or WebP up to 10 MB<input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<p id="status" role="status"></p>
+<section id="result" hidden>
+<img id="preview" alt="Selected photo for review">
+<details><summary>Clean copy fingerprint</summary><small id="hash"></small></details>
+<p><a id="download" download="review.jpg">Download clean JPEG</a></p>
+<label>What you can verify<textarea id="notes" rows="3"></textarea></label>
+<p>Only use photos you have permission to share. Visible faces, text and locations remain in the picture.</p>
+<button id="analyze">Send clean photo to QuantaPhi for AI description</button>
+<h2>AI interpretation</h2><p id="answer">No analysis requested.</p>
+<small>Check the description yourself. It cannot establish identity, intent or danger.</small>
+<div class="row"><button id="save" class="go">Save to local timeline</button><button id="clear">Clear</button></div>
+</section>
+<a href="/cloud-record/">Open Cloud Record →</a>
+<script src="/phi-visual-render.js"></script>
+</main></body></html>

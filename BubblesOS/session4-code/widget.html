@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Bubbles setup</title>
+<aside hidden id="welcome">
+  <h2>Keep Bubbles handy</h2>
+  <p>Open your browser menu and choose Install app or Add to Home screen if available.</p>
+  <button data-dismiss>Got it</button>
+</aside>
+<button id="alerts" hidden>Enable task alerts</button>
+<output id="status"></output>
+<script type="module">
+import {intro,subscribe} from './intro.mjs'
+const host=window.bubblesHost
+intro(document.querySelector('#welcome'),host?.account)
+const button=document.querySelector('#alerts')
+if(host?.publicKey && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window){
+  button.hidden=false
+  button.onclick=async()=>{
+    const status=document.querySelector('#status')
+    try {
+      status.textContent=await subscribe(host.publicKey,s=>host.save(s))?'Alerts enabled':'Permission declined'
+    } catch {status.textContent='Could not enable alerts'}
+  }
+}
+</script></html>

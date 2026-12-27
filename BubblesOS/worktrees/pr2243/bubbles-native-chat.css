@@ -1,0 +1,201 @@
+/* Android chat has one scroll owner. Loaded after the shared site theme. */
+html.bubbles-native-overlay,
+html.bubbles-native-overlay body {
+  height:100%; min-height:0; margin:0; padding:0; overflow:hidden;
+  background:#fff;
+}
+html.bubbles-native-overlay .bubbles-page,
+html.bubbles-native-overlay .ba-launcher { display:none!important; }
+html.bubbles-native-overlay .ba-panel {
+  position:fixed; inset:0; width:100%; height:100%; max-height:none;
+  min-height:0; margin:0; padding:8px; border:0; border-radius:0;
+  transform:none; display:flex; flex-direction:column; gap:8px;
+  overflow:hidden; box-sizing:border-box; background:#fff;
+  z-index:2147483640;
+}
+html.bubbles-native-overlay .ba-thread {
+  flex:1 1 0; min-height:0; overflow-y:auto; overflow-x:hidden;
+  overscroll-behavior-y:contain; touch-action:pan-y;
+  -webkit-overflow-scrolling:touch; overflow-anchor:auto;
+}
+html.bubbles-native-overlay .ba-panel .ba-messages {
+  display:flex; flex-direction:column; flex:none; min-height:0;
+  overflow:visible; padding:8px 0;
+}
+html.bubbles-native-overlay .ba-line { flex:none; }
+html.bubbles-native-overlay .ba-message { font-size:16px; }
+html.bubbles-native-overlay .ba-panel .ba-composer {
+  flex:0 0 auto; padding:8px; margin:0; border:1px solid #b9a5ca;
+  border-radius:14px; background:#faf8fd;
+  padding-bottom:max(8px,env(safe-area-inset-bottom));
+}
+html.bubbles-native-overlay .ba-panel .ba-composer textarea {
+  min-height:72px; height:72px; max-height:96px; resize:none;
+  font-size:17px; line-height:1.4;
+}
+html.bubbles-native-overlay .ba-panel .ba-status {
+  display:block; font-size:15px; line-height:1.35; margin:0 0 4px;
+  color:#493756; overflow-wrap:anywhere;
+}
+html.bubbles-native-overlay .ba-panel .ba-actions { grid-template-columns:1fr; }
+html.bubbles-native-overlay .ba-panel .ba-mic,
+html.bubbles-native-overlay .ba-panel .ba-speak { display:none; }
+html.bubbles-native-overlay .ba-panel .ba-send { min-height:48px; font-size:16px; }
+html.bubbles-native-overlay .ba-panel .ba-tools,
+html.bubbles-native-overlay .ba-panel .ba-notes {
+  max-height:none; overflow:visible; flex:none;
+}
+html.bubbles-native-overlay .ba-tools summary { min-height:44px; font-size:16px; }
+html.bubbles-native-overlay .ba-panel .ba-owner-status {
+  font-size:14px; margin:0; border:0; border-radius:0;
+}
+html.bubbles-native-overlay [hidden] { display:none!important; }
+
+/* Preview 5 accessibility repair: options remain within one scrolling chat. */
+html.bubbles-native-overlay .ba-panel .ba-tools {
+  display:block; position:relative; flex:none; z-index:2;
+  border:1px solid #cabcd2; border-radius:12px;
+  padding:9px; background:#fff;
+  pointer-events:auto; touch-action:pan-y;
+}
+html.bubbles-native-overlay .ba-tools > summary {
+  display:flex; align-items:center; min-height:54px;
+  padding:10px 14px; background:#f6f0fa; border-radius:10px;
+  color:#3b205a; font-size:17px; cursor:pointer;
+  touch-action:manipulation; pointer-events:auto;
+}
+html.bubbles-native-overlay .ba-tools[open] > summary {margin-bottom:8px}
+html.bubbles-native-overlay .ba-tools button,
+html.bubbles-native-overlay .ba-tools a,
+html.bubbles-native-overlay .ba-tools input,
+html.bubbles-native-overlay .ba-tools select,
+html.bubbles-native-overlay .ba-tools textarea,
+html.bubbles-native-overlay .ba-link-bubbles,
+html.bubbles-native-overlay .ba-pairing-card button {
+  position:relative; z-index:3; pointer-events:auto;
+  min-height:48px; touch-action:manipulation;
+}
+html.bubbles-native-overlay .ba-tools .ba-privacy-label {
+  min-height:48px; padding:8px 4px; font-size:14px;
+}
+html.bubbles-native-overlay .ba-panel .ba-link-bubbles {width:100%; margin:5px 0;}
+html.bubbles-native-overlay .ba-panel .ba-photo-upload {display:block; min-width:0;}
+html.bubbles-native-overlay .ba-panel .ba-photo-file {
+  width:100%; min-height:48px; max-width:100%;
+  font-size:14px; padding:8px; touch-action:manipulation;
+}
+
+/* In Android, hidden website microphone controls leave Image + Send as 2 large targets. */
+html.bubbles-native-overlay .ba-panel .ba-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.bubbles-native-overlay .ba-panel .ba-actions .ba-photo-upload{min-height:48px;display:flex}
+html.bubbles-native-overlay .ba-panel .ba-actions .ba-photo-file{position:absolute;inset:0;opacity:0;min-height:0;height:100%;width:100%;z-index:5}
+html.bubbles-native-overlay .ba-panel .ba-actions .ba-send{width:100%}
+
+/* Keep assistant text readable even when the page theme mutes every paragraph. */
+body .ba-panel,
+body .ba-panel :is(.ba-message,.ba-muted,.ba-status,.ba-owner-status,.ba-privacy-label,.ba-owner-help) {
+ color:#17212b!important; opacity:1; text-shadow:none;
+}
+body .ba-panel .ba-message {font-size:16px;line-height:1.55;background:#f3f5f7}
+body .ba-panel .ba-you {background:#e5f3eb;color:#122b20!important}
+body .ba-panel :is(.ba-muted,.ba-status,.ba-owner-status) {font-size:14px;line-height:1.45}
+body .ba-panel .ba-owner-help {margin:4px 0;font-size:14px}
+body .ba-panel .ba-owner-help summary {min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+body .ba-panel .ba-owner-help p {color:#17212b!important;line-height:1.5}
+body .ba-panel textarea {color:#17212b!important;background:#fff!important;-webkit-text-fill-color:#17212b}
+body .ba-panel textarea::placeholder {color:#465462;opacity:1}
+body .ba-panel button:disabled {opacity:.8}
+@media(max-width:600px){
+ html:not(.bubbles-native-overlay) .ba-panel {
+  width:calc(100vw - 24px);max-width:390px;right:12px;bottom:80px;
+  height:min(64dvh,500px);max-height:calc(100dvh - 96px);min-height:0;padding:8px;gap:6px;
+ }
+ body .ba-panel .ba-message {max-width:100%;padding:9px 10px}
+ body .ba-panel .ba-composer textarea {min-height:48px;height:64px;max-height:80px;font-size:16px}
+}
+html.bubbles-native-overlay .ba-panel {padding:6px;gap:6px}
+html.bubbles-native-overlay .ba-panel .ba-composer {padding:6px}
+html.bubbles-native-overlay .ba-panel .ba-composer textarea {min-height:48px;height:64px;max-height:80px}
+
+body .ba-panel .ba-composer textarea {padding:6px 8px;line-height:1.35}
+
+/* On Android the transcript and the composer share the entire WebView. */
+html.bubbles-native-overlay body .ba-panel .ba-thread {padding:4px 8px 8px}
+html.bubbles-native-overlay .ba-panel .ba-native-menus {
+  display:flex;flex-wrap:wrap;gap:6px;flex:none;margin:0 0 4px;
+}
+html.bubbles-native-overlay .ba-panel .ba-native-menus > details {
+  margin:0;flex:1 1 40%;padding:0;min-width:0;border:0;background:transparent;
+}
+html.bubbles-native-overlay .ba-panel .ba-native-menus > details[open] {
+  flex-basis:100%;order:1;padding:0 4px 8px;
+}
+html.bubbles-native-overlay .ba-panel .ba-native-menus > details > summary {
+  display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px 10px;
+  font-size:15px;line-height:1.25;border:0;border-radius:12px;color:#532986;background:#f6f1fa;
+}
+html.bubbles-native-overlay .ba-panel .ba-native-menus > details[open] > summary {background:#eadff7}
+html.bubbles-native-overlay body .ba-panel > .ba-composer {
+  grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:5px;
+  padding:6px 7px max(6px,env(safe-area-inset-bottom));border:0;border-top:1px solid #ded7e6;
+  border-radius:0;background:white;
+}
+html.bubbles-native-overlay body .ba-panel > .ba-composer > .ba-actions {display:contents}
+html.bubbles-native-overlay body .ba-panel > .ba-composer > textarea {
+  grid-row:3;grid-column:2;height:48px;min-height:48px;min-width:0;width:100%;padding:11px 8px;
+  font-size:16px;line-height:22px;resize:none;box-sizing:border-box;
+}
+html.bubbles-native-overlay .ba-panel > .ba-composer .ba-actions .ba-photo-upload {
+  grid-row:3;grid-column:1;border:0;background:white;border-radius:50%;width:48px;height:48px;padding:0;box-sizing:border-box;
+}
+html.bubbles-native-overlay .ba-panel > .ba-composer .ba-photo-upload .ba-photo-label {font-size:25px;line-height:1}
+html.bubbles-native-overlay .ba-panel > .ba-composer .ba-actions .ba-send {
+  grid-row:3;grid-column:3;min-height:46px;height:46px;width:46px;font-size:24px!important;padding:0!important;
+  border-radius:50%;background:#6934a1;color:white;line-height:1;
+}
+html.bubbles-native-overlay body .ba-panel > .ba-composer > .ba-status {
+  grid-column:1/-1;grid-row:1;max-height:none;overflow:visible;margin:0;font-size:13px;
+}
+html.bubbles-native-overlay body .ba-panel > .ba-composer > .ba-photo-preview {grid-column:1/-1;grid-row:2}
+html.bubbles-native-overlay .ba-native-welcome {
+  min-height:calc(100% - 24px);box-sizing:border-box;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;gap:12px;
+  padding:10px 4px 20px;color:#605d67;font:400 15px/1.4 system-ui,sans-serif;
+}
+html.bubbles-native-overlay .ba-native-welcome strong {
+  color:#17151a;font-size:clamp(17px,5.4vw,23px);letter-spacing:-.4px;line-height:1.2;
+}
+html.bubbles-native-overlay .ba-native-orb {
+  width:clamp(44px,13vh,68px);aspect-ratio:1;border-radius:50%;margin-bottom:6px;
+  background:radial-gradient(ellipse 22% 10% at 33% 23%,#fff 0%,#fff9 72%,transparent 94%),
+    radial-gradient(circle at 48% 42%,#e5ffff 3%,#95e3ff 31%,#a3a9fa 55%,#9160ce 69%,#d5faff 76%);
+  box-shadow:inset 1px 2px 4px #783aad55,inset -2px -2px 4px #833ac17a,0 3px 12px #634aa724;
+}
+@media(min-height:440px) {
+  html.bubbles-native-overlay body .ba-panel > .ba-composer {
+    border:1px solid #dedbe3;border-radius:19px;margin:4px 8px 8px;padding:5px 8px;gap:1px;
+  }
+  html.bubbles-native-overlay body .ba-panel > .ba-composer > textarea {
+    grid-column:1/-1;grid-row:3;border:0;box-shadow:none;height:48px;
+  }
+  html.bubbles-native-overlay .ba-panel > .ba-composer .ba-actions :is(.ba-photo-upload,.ba-send) {grid-row:4}
+}
+@media(max-height:310px) {
+  html.bubbles-native-overlay .ba-native-welcome > span:last-child {display:none}
+}
+/* The WebView must have one vertical scroll surface, including saved chats. */
+html.bubbles-native-overlay .ba-panel .ba-native-menus .ba-folder-list {
+  max-height:none;overflow:visible;
+}
+html.bubbles-native-overlay .ba-native-menus details:not([open]) > :not(summary) {display:none!important}
+
+/* Legacy feed modules may still insert their small label after the status. */
+html.bubbles-native-overlay .ba-panel .ba-composer > .ba-current-iteration {
+  grid-column:1/-1;min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;
+}
+html.bubbles-native-overlay .ba-panel .ba-native-menus > .ba-native-activity {
+  flex-basis:100%;box-sizing:border-box;min-width:0;
+}
+html.bubbles-native-overlay .ba-native-log .ba-current-iteration {
+  box-sizing:border-box;display:block;width:100%;padding:8px;overflow-wrap:break-word;
+}

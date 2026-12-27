@@ -1,0 +1,169 @@
+/* Professional image studio — original Oracle Octaves blue palette. */
+#phiImageBuilder.oracle-image-studio{
+ --pi-ink:#173c63;
+ --pi-muted:#456581;
+ --pi-blue:#1769b6;
+ --pi-edge:#a6c4df;
+ box-sizing:border-box;
+ max-width:100%;
+ margin:13px 0 16px;
+ color:var(--pi-ink);
+ font-family:system-ui,-apple-system,Roboto,sans-serif;
+}
+#phiImageBuilder.oracle-image-studio *,
+#phiImageBuilder.oracle-image-studio *::before,
+#phiImageBuilder.oracle-image-studio *::after{box-sizing:border-box}
+#phiImageBuilder.oracle-image-studio .pi-panel{
+ min-width:0;
+ padding:clamp(16px,4vw,24px);
+ border:1px solid var(--pi-edge);
+ border-radius:20px;
+ background:linear-gradient(150deg,#f7fcff,#eaf5ff 64%,#dceeff);
+ box-shadow:0 8px 24px #174b7820;
+}
+#phiImageBuilder.oracle-image-studio h2{
+ margin:5px 0 8px;
+ color:#103e70;
+ font-size:clamp(22px,5vw,28px);
+ line-height:1.3;
+ letter-spacing:-.02em;
+}
+#phiImageBuilder.oracle-image-studio h3{margin:0 0 8px;color:#174777;font-size:16px;line-height:1.4}
+#phiImageBuilder.oracle-image-studio .pi-eyebrow{
+ color:#1558a0;font-size:11px;font-weight:800;letter-spacing:.1em;
+}
+#phiImageBuilder.oracle-image-studio .pi-sub,
+#phiImageBuilder.oracle-image-studio .pi-notice{
+ color:var(--pi-muted);font-size:14px;line-height:1.6;overflow-wrap:anywhere;
+}
+#phiImageBuilder.oracle-image-studio .pi-sub{margin:0 0 12px}
+#phiImageBuilder.oracle-image-studio .pi-section{
+ min-width:0;margin-top:16px;padding-top:16px;border-top:1px solid #b9d1e5;
+}
+#phiImageBuilder.oracle-image-studio .pi-label{
+ display:block;margin:0 0 7px;color:#174777;font-size:14px;font-weight:750;
+}
+#phiImageBuilder.oracle-image-studio :is(button,input,select,textarea){font:inherit}
+#phiImageBuilder.oracle-image-studio :is(input,select,textarea){
+ width:100%;min-width:0;min-height:48px;padding:11px 13px;
+ border:1px solid #8eafcc;border-radius:12px;background:#fff;color:#173c63;
+ font-size:16px;line-height:1.5;
+}
+#phiImageBuilder.oracle-image-studio textarea{min-height:132px;resize:vertical}
+#phiImageBuilder.oracle-image-studio .pi-fix-notes{min-height:76px;margin-top:8px}
+#phiImageBuilder.oracle-image-studio .pi-build-type{font-weight:650}
+#phiImageBuilder.oracle-image-studio .pi-file-area{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0;
+}
+#phiImageBuilder.oracle-image-studio .pi-upload-slot{display:flex;min-width:0;flex-direction:column;gap:8px}
+#phiImageBuilder.oracle-image-studio .pi-file{
+ position:relative;display:grid;min-width:0;min-height:112px;place-items:center;
+ gap:6px;overflow:hidden;padding:12px;border:1px dashed #7fa8ca;border-radius:14px;
+ background:#fff;text-align:center;
+}
+#phiImageBuilder.oracle-image-studio .pi-file strong{color:#174777;font-size:14px}
+#phiImageBuilder.oracle-image-studio .pi-file small{color:#456581;font-size:12px;line-height:1.45}
+#phiImageBuilder.oracle-image-studio .pi-file img{display:none;width:100%;height:104px;object-fit:contain}
+#phiImageBuilder.oracle-image-studio .pi-file:has(img[src]) img{display:block}
+#phiImageBuilder.oracle-image-studio .pi-file:has(img[src]) :is(strong,small){display:none}
+#phiImageBuilder.oracle-image-studio .pi-file input{
+ position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;opacity:0;cursor:pointer;
+}
+#phiImageBuilder.oracle-image-studio .pi-exact-optional{
+ margin-top:14px;padding:11px 13px;border:1px solid #b6cfe3;border-radius:12px;
+ background:#f4faff;color:var(--pi-ink);
+}
+#phiImageBuilder.oracle-image-studio .pi-exact-optional summary{
+ min-height:32px;cursor:pointer;font-size:14px;font-weight:650;
+}
+#phiImageBuilder.oracle-image-studio .pi-exact-optional[open] :is(label,select,input){margin-top:10px}
+#phiImageBuilder.oracle-image-studio .pi-exact-input{display:block;margin-top:9px}
+#phiImageBuilder.oracle-image-studio .pi-context-line{
+ display:flex;min-width:0;flex-wrap:wrap;align-items:center;justify-content:space-between;
+ gap:8px;margin:10px 0 6px;color:#244c70;
+}
+#phiImageBuilder.oracle-image-studio .pi-context-label{
+ min-width:0;flex:1 1 150px;overflow-wrap:anywhere;font-size:14px;line-height:1.5;
+}
+#phiImageBuilder.oracle-image-studio :is(button,.pi-mode,.pi-primary){
+ display:inline-flex;min-width:0;min-height:48px;align-items:center;justify-content:center;
+ padding:10px 15px;border:1px solid #8eafcc;border-radius:999px;
+ background:#fff;color:#164b7f;font-size:15px;font-weight:700;line-height:1.35;
+ text-align:center;white-space:normal;overflow-wrap:anywhere;
+ box-shadow:0 2px 6px #174b7815;cursor:pointer;touch-action:manipulation;
+}
+#phiImageBuilder.oracle-image-studio :is(button,.pi-mode,.pi-primary){
+ min-height:48px!important;border-radius:999px!important;font-size:15px!important;
+}
+#phiImageBuilder.oracle-image-studio .pi-primary{
+ width:100%;margin-top:12px;border-color:#17619f;background:linear-gradient(135deg,#1769b6,#124682);color:#fff;
+ font-size:16px!important;font-weight:750;
+}
+#phiImageBuilder.oracle-image-studio :is(.pi-context-clear,.pi-remove){font-size:13px}
+#phiImageBuilder.oracle-image-studio [hidden]{display:none!important}
+#phiImageBuilder.oracle-image-studio .pi-progress,
+#phiImageBuilder.oracle-image-studio .pi-finished{display:none}
+#phiImageBuilder.oracle-image-studio[data-stage="progress"] .pi-composer,
+#phiImageBuilder.oracle-image-studio[data-stage="finished"] .pi-composer{display:none}
+#phiImageBuilder.oracle-image-studio[data-stage="progress"] .pi-progress{display:block}
+#phiImageBuilder.oracle-image-studio[data-stage="finished"] .pi-finished{display:block}
+#phiImageBuilder.oracle-image-studio .pi-steps{display:grid;gap:8px;margin:14px 0}
+#phiImageBuilder.oracle-image-studio .pi-step{
+ display:flex;min-height:48px;align-items:center;justify-content:space-between;gap:10px;
+ padding:10px 12px;border:1px solid #b6cfe3;border-radius:12px;
+ background:#f5faff;color:#244d70;font-size:14px;
+}
+#phiImageBuilder.oracle-image-studio .pi-step span{font-weight:650}
+#phiImageBuilder.oracle-image-studio .pi-step[data-state="active"]{border-color:#4b88b8;background:#fff}
+#phiImageBuilder.oracle-image-studio .pi-step[data-state="done"]{border-color:#80b39a;background:#eff9f3}
+#phiImageBuilder.oracle-image-studio .pi-step[data-state="error"]{border-color:#d39797;background:#fff3f3}
+#phiImageBuilder.oracle-image-studio .pi-result{
+ display:block;width:100%;max-height:640px;object-fit:contain;
+ border:1px solid #9dbbd5;border-radius:14px;background:#f7fcff;
+}
+#phiImageBuilder.oracle-image-studio .pi-audit{
+ margin:14px 0;padding:15px;border:1px solid #83aecd;border-radius:14px;
+ background:linear-gradient(150deg,#fff,#eaf5ff);color:#163e6a;
+}
+#phiImageBuilder.oracle-image-studio .pi-audit-title{color:#0c4c89;font-size:18px;font-weight:750}
+#phiImageBuilder.oracle-image-studio :is(.pi-audit-summary,.pi-audit-issues){
+ color:#254e75;font-size:14px;line-height:1.6;
+}
+#phiImageBuilder.oracle-image-studio .pi-grade-issue{
+ padding:9px 0;border-top:1px solid #c4d2e8;overflow-wrap:anywhere;
+}
+#phiImageBuilder.oracle-image-studio .pi-grade-fix{display:block;margin-top:4px;color:#295b84}
+#phiImageBuilder.oracle-image-studio .pi-audit[data-review="needs_work"]{
+ border-color:#8aa8d8;background:linear-gradient(155deg,#fff,#e8f1ff);
+}
+#phiImageBuilder.oracle-image-studio .pi-audit[data-review="good"]{
+ border-color:#68b89c;background:linear-gradient(155deg,#fff,#e9f8f1);
+}
+#phiImageBuilder.oracle-image-studio .pi-actions{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px;
+}
+#phiImageBuilder.oracle-image-studio .pi-actions .pi-wide,
+#phiImageBuilder.oracle-image-studio .pi-actions [data-pi-action="clear"]{grid-column:1/-1}
+#phiImageBuilder.oracle-image-studio .pi-actions [data-pi-action="fix"]{
+ border-color:#17619f;background:linear-gradient(135deg,#1769b6,#124682);color:#fff;font-size:16px;font-weight:750;
+}
+#phiImageBuilder.oracle-image-studio .pi-primary,
+#phiImageBuilder.oracle-image-studio .pi-actions [data-pi-action="fix"]{
+ background:linear-gradient(135deg,#1769b6,#124682)!important;
+ border-color:#17619f!important;color:#fff!important;
+}
+#phiImageBuilder.oracle-image-studio :is(button,input,select,textarea):focus-visible{
+ outline:3px solid #175a9e;outline-offset:3px;
+}
+#phiImageBuilder.oracle-image-studio button:hover{border-color:#1769b6}
+#phiImageBuilder.oracle-image-studio button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:350px){
+ #phiImageBuilder.oracle-image-studio .pi-panel{padding:14px}
+ #phiImageBuilder.oracle-image-studio .pi-file-area,
+ #phiImageBuilder.oracle-image-studio .pi-actions{grid-template-columns:1fr}
+ #phiImageBuilder.oracle-image-studio .pi-actions .pi-wide,
+ #phiImageBuilder.oracle-image-studio .pi-actions [data-pi-action="clear"]{grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){
+ #phiImageBuilder.oracle-image-studio *{scroll-behavior:auto!important;transition:none!important}
+}

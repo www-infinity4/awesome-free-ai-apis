@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Shopping Mall · QuantaPhi</title>
+<link rel="canonical" href="https://quantaphi.org/shopping-mall/">
+<link rel="stylesheet" href="/front-tools.css"><link rel="stylesheet" href="/tools-workspace.css">
+<script type="module" src="/shopping-mall/app.js"></script>
+</head><body class="qp-tools"><main class="qp-guide shopping-mall">
+<header><a href="/">← QuantaPhi</a><a href="/front-sitemap.html">Front sitemap</a></header>
+<h1>Shopping Mall</h1>
+<p>Independent picks from merchant catalogs. Confirm prices, sizes and availability with each store.</p>
+<div class="row"><label>Store <select id="store"><option value="">All stores</option></select></label>
+<a href="#review" id="count">Review list (0)</a></div>
+<input id="query" type="search" placeholder="Search products" aria-label="Search products">
+<p id="status" role="status"></p>
+<section id="product">
+<div class="row"><img id="logo" alt=""><strong id="brand"></strong></div>
+<img id="photo" alt="" draggable="false">
+<p id="unavailable" hidden>Photo unavailable. Use the merchant link for the original listing.</p>
+<h2 id="name"></h2><p id="description"></p>
+<div class="row"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+<div class="row"><button class="go" id="add">Add to list</button><a id="merchant" rel="noopener noreferrer" target="_blank">View at store ↗</a></div>
+</section>
+<h2>More stores</h2><nav class="tiles" id="more" aria-label="Merchant directories"></nav>
+<section id="review"><h2>Checkout review</h2>
+<p>Complete each purchase on the merchant’s site. This list doesn’t reserve products, take payment or place orders.</p>
+<div id="list"></div><small id="storage" role="status"></small></section>
+</main></body></html>

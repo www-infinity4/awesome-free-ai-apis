@@ -1,0 +1,24 @@
+.qp-guide,.qp-guide *{box-sizing:border-box}
+.qp-guide{font:16px/1.45 system-ui,sans-serif;color:#183743;background:#f6fbfa;border:1px solid #bbd6d1;border-radius:18px;padding:14px;margin:12px 0;min-width:0;overflow-wrap:anywhere;text-align:left}
+.qp-guide header,.qp-guide .row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.qp-guide a{color:#075962;text-decoration:underline;text-underline-offset:3px;font-weight:650}
+.qp-guide .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,154px),1fr));gap:8px;margin:10px 0 0}
+.qp-guide .tiles a{display:block;padding:12px;border:1px solid #ccdedd;border-radius:12px;background:white;text-decoration:none}
+.qp-guide .tiles a:hover{border-color:#087572}
+.qp-guide small{display:block;font-size:13px;color:#435c64;font-weight:450;margin-top:3px}
+.qp-guide :focus-visible{outline:3px solid #ac4d12;outline-offset:2px}
+.qp-guide [hidden]{display:none!important}
+.qp-guide button,.qp-guide .go,.qp-guide input[type=search]{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;font:inherit;font-weight:600;border:1px solid #aacbc6;border-radius:12px;padding:9px 12px;background:#fff;color:#114e54;cursor:pointer}
+.qp-guide .go{background:#095e60;color:white;text-decoration:none}
+.qp-guide input[type=search]{width:100%;cursor:text;margin-top:8px;font-weight:400}
+.qp-guide h1{font-size:clamp(26px,5vw,42px);letter-spacing:-.04em;margin:12px 0}
+.qp-guide h2{font-size:21px;margin:12px 0 4px}
+.qp-guide p{margin:6px 0 12px}
+.qp-guide figure{margin:12px 0}
+.qp-guide img{display:block;width:100%;height:min(44dvh,390px);object-fit:contain;border-radius:14px;background:#102c37;touch-action:pan-y pinch-zoom}
+.qp-guide figcaption{margin:10px 0}
+.qp-guide .tiles a[aria-current=true]{border:2px solid #087572;background:#e3f4ee}
+.qp-guide input[type=file]{display:block;width:100%;margin:10px 0}
+body.qp-tools{background:#eaf1ef;margin:0;padding:clamp(8px,3vw,26px)}
+.qp-tools main{max-width:890px;margin:auto}
+.qp-tools .qp-guide{padding:clamp(14px,4vw,32px)}

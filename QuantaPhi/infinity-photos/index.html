@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#162f32">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' blob:; media-src blob:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Infinity Photos</title>
+<link rel="icon" href="./icon.svg"><link rel="manifest" href="./manifest.webmanifest">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f9f6;color:#162f32;font:16px/1.5 system-ui,sans-serif}
+main,header,nav{max-width:1120px;margin:auto;padding:16px clamp(12px,3vw,32px)}
+header,.bar,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header strong{font-size:clamp(17px,4vw,23px);letter-spacing:-.04em;margin-right:auto}
+header img{width:38px}button,input,a{font:inherit;color:inherit}
+button,a{cursor:pointer}button,input{border:0;border-radius:24px;background:#e6eeea;padding:11px 16px;min-height:44px}
+button{font-size:14px;font-weight:650}button:hover{filter:brightness(.95)}
+:focus-visible{outline:3px solid #e97834;outline-offset:3px}
+.primary,[aria-pressed=true]{background:#164f47;color:white}
+nav{position:sticky;top:0;background:#f8f9f6;z-index:1;gap:4px;padding-block:10px}
+nav button{background:transparent;padding-inline:12px}#q{flex:1;min-width:170px;width:100%;background:white;border:1px solid #cedbd4}
+h1,h2{letter-spacing:-.04em;line-height:1.1}h1{font-size:clamp(30px,5vw,48px);margin:6px 0 15px}
+h2{font-size:21px;margin-top:28px}p{max-width:58ch}small,#status,#offline{color:#49615c}
+#intro{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;background:#d7efe6;padding:clamp(22px,5vw,52px)}
+#intro svg{position:absolute;right:0;bottom:0;width:47%;z-index:-1}
+#intro p{max-width:52%}#intro .primary{min-height:50px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,30%),1fr));gap:5px}
+.tile{position:relative;overflow:hidden;border-radius:9px;padding:0;aspect-ratio:1;background:#163437;color:white}
+.tile img,.tile video{width:100%;height:100%;object-fit:cover;display:block}
+.tile span{position:absolute;bottom:0;left:0;width:100%;padding:24px 8px 8px;text-align:left;background:linear-gradient(transparent,#000a);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+dialog{border:0;border-radius:20px;padding:20px;background:#fff;color:inherit;width:min(740px,96vw);overflow-wrap:anywhere}
+dialog::backdrop{background:#071e20cf}#stage>*{width:100%;height:51dvh;object-fit:contain;background:#102326;border-radius:12px}
+#title{flex:1;min-width:0}#album{min-width:100px;width:45%;flex:1}dialog .bar{margin:10px 0}#download{padding:10px}
+details{margin:22px 0;border-top:1px solid #ccd9d1;padding:16px 0}summary{cursor:pointer;font-weight:700}li{margin:10px 0}
+#status{margin:8px 0}#results{margin:0 0 12px}footer{margin:32px 0 16px;font-size:14px}
+@media(max-width:680px){#intro svg{width:100%;max-height:155px}#intro{padding-bottom:155px}#intro p{max-width:100%}nav button{flex:1;padding-inline:7px}#q{flex-basis:100%}header{gap:6px}header button{padding-inline:10px}main{padding-top:0}}
+</style>
+<header><img src="./icon.svg" alt=""><strong>Infinity Photos</strong><button id="install" hidden>Install</button><button class="primary" id="add">＋ Add</button></header>
+<nav aria-label="Library"><input type="search" id="q" placeholder="Search names, albums or dates" aria-label="Search names, albums or dates">
+<button data-tab="Photos" aria-pressed="true">Photos</button><button data-tab="Albums">Albums</button><button data-tab="Favorites">Favorites</button><button data-tab="Videos">Videos</button></nav>
+<main>
+<input hidden multiple type="file" id="files" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,video/mp4,video/webm">
+<noscript>This gallery needs JavaScript to open files on this device.</noscript>
+<div id="status" role="status">Opening local library…</div>
+<section id="intro" hidden>
+<svg viewBox="0 0 480 250" aria-hidden="true" preserveAspectRatio="xMaxYMax meet">
+<circle cx="339" cy="91" r="62" fill="#ffbe72"/>
+<path fill="#81c3aa" d="M0 250L140 85L190 130L245 65L480 250Z"/>
+<path fill="#fff8da" d="M210 106L245 65L295 104L252 92L240 107L229 97Z"/>
+<path fill="#389287" d="M0 250Q140 120 290 162T480 91V250Z"/>
+<path fill="#194e49" d="M75 250Q380 137 480 181V250Z"/>
+<path fill="none" stroke="#d7efe6" stroke-width="4" d="M175 242Q390 204 294 195T354 180"/>
+</svg>
+<strong>YOUR LIBRARY · ON THIS DEVICE</strong><h1>Room for your story.</h1>
+<p>Open your own photos and videos. Start with a small batch. Your originals stay where they are.</p>
+<button class="primary" id="start">Choose photos and videos</button> <button id="demo">Try a sample</button>
+</section>
+<div class="bar"><label><input type="checkbox" id="keep" style="min-height:0;width:19px;height:19px;vertical-align:middle"> Keep new copies in this browser</label></div>
+<small>Off means new items last until you reload. Browser copies use storage and can disappear if site data is cleared. Keep a separate backup.</small>
+<div id="results"></div><div id="gallery"></div>
+<details id="switch"><summary>Switch to Infinity Photos</summary>
+<ol><li>Keep your originals. If photos exist only in the cloud, export and unzip them first. For Google Photos use <a href="https://takeout.google.com/" rel="noreferrer" target="_blank">Google Takeout ↗</a>. Keep the original archive and metadata files.</li>
+<li>Open a small batch with Add. Select “Keep new copies” first if you have room. This version reads JPEG, PNG, WebP, GIF, AVIF, MP4 and WebM when supported. ZIP files and album sidecars need separate handling.</li>
+<li>Check the counts and open older photos and videos. Reload to verify saved copies. Test restoring from a separate backup before changing any service.</li>
+<li>Use Install when offered or your browser’s Add to Home screen option. This creates a shortcut or web app. It does not replace Android or remove apps.</li></ol>
+</details>
+<footer>Infinity Photos · Independent gallery · No account or automatic uploads. <span id="offline"></span></footer>
+</main>
+<dialog id="view" aria-label="Media viewer">
+<div class="bar"><strong id="title"></strong><button id="close">Close</button></div>
+<div id="stage"></div><p id="info"></p>
+<div class="bar"><button id="prev">← Previous</button><button id="next">Next →</button><button id="star">Favorite</button><a id="download">Download</a></div>
+<div class="bar"><input id="album" placeholder="Album name" aria-label="Album name" maxlength="60"><button id="save">Set album</button><button id="remove">Remove copy</button></div>
+<div id="notice" role="status"></div>
+</dialog>
+<script src="./app.js" defer></script>
+</html>

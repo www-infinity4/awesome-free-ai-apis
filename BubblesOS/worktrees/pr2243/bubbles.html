@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="index,follow">
+  <title>Bubbles AI — Voice Assistant for Research and Tasks | QuantaPhi</title>
+  <meta name="description" content="Program your own Bubbles AI specialist and speak with your floating voice assistant.">
+  <link rel="canonical" href="https://quantaphi.org/bubbles.html">
+  <link rel="manifest" href="/bubbles-manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/bubbles-pwa-192.png">
+  <link rel="apple-touch-icon" href="/assets/bubbles-pwa-192.png">
+  <meta name="theme-color" content="#f7f4f0">
+  <meta name="color-scheme" content="light">
+  <link rel="stylesheet" href="/bubbles-ai.css?v=20261101-activity-contrast2">
+<link rel="stylesheet" href="/bubbles-live-iteration-feed.css?v=20261106-inthread-iterations2">
+  <style>
+    html{min-height:100%;background:#f7f4f0}
+    /* Embedded orb frames must not show the HTML canvas as a square behind the circle. */
+    html.bubble-iframe{height:100%;min-height:0;background:transparent!important}
+    body{margin:0;min-height:100dvh;padding:15px 15px 100px;box-sizing:border-box;background:#f7f4f0;font:16px/1.55 system-ui,sans-serif;color:#312722}
+    .bubbles-page{max-width:720px;margin:auto}
+    .bubbles-page>a{display:inline-block;color:#563086;margin:0 0 13px}
+    body.bubbles-embedded{background:transparent!important;padding:0!important;margin:0!important;height:100dvh!important;overflow:hidden}
+    body.bubbles-embedded .bubbles-page{display:none!important}
+    body.bubbles-embedded .ba-launcher{right:3px!important;bottom:3px!important}
+    body.bubbles-embedded .ba-panel{right:4px!important;bottom:4px!important;width:calc(100% - 8px)!important;height:calc(100% - 8px)!important;max-height:none;min-height:0!important}
+    body.bubbles-embedded .ba-tools{max-height:35%}
+
+    .bubbles-wallet{margin:16px 0 22px;padding:16px;border:1px solid #d7c3e8;border-radius:18px;background:#fff;box-shadow:0 3px 15px #371f5712}
+    .bubbles-wallet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .bubbles-wallet h2{font-size:20px;margin:0;color:#4c2178}
+    .bubbles-wallet h3{font-size:16px;margin:16px 0 8px}
+    .bubbles-wallet-head button{background:#5f259f;color:white;border:0;border-radius:12px;padding:10px 14px;font:700 14px system-ui;min-height:44px;cursor:pointer}
+    .bubbles-wallet-head button:disabled{opacity:.6}
+    .bubbles-wallet-balances{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+    .bubbles-wallet-asset{padding:10px;border-radius:12px;background:#f5eefc;min-width:0}
+    .bubbles-wallet-asset small,.bubbles-wallet-asset strong{display:block;color:#3f2857}
+    .bubbles-wallet-asset strong{font-size:22px;font-variant-numeric:tabular-nums}
+    .bubbles-wallet details{border-top:1px solid #ebdef7;margin-top:10px;padding-top:10px}
+    .bubbles-wallet summary{cursor:pointer;font-weight:750}
+    .bubbles-wallet-receipts{max-height:350px;overflow-y:auto;overflow-wrap:anywhere;padding-left:28px}
+    .bubbles-wallet-receipts li{padding:6px 0;border-bottom:1px solid #eee5f4;font-size:13px}
+    .bubbles-wallet p{margin:10px 0;line-height:1.5;font-size:14px}
+    .bubbles-wallet a{color:#5f259f;font-weight:750}
+
+
+ 
+
+    .bubbles-account-status{font:650 14px/1.6 system-ui;letter-spacing:.015em;color:#285443;padding:10px 13px;border:1px solid #bed8c9;border-radius:11px;background:#f3f9f5;margin:8px 0;overflow-wrap:anywhere}
+    .bubbles-account-status[hidden]{display:none!important}
+    .bubbles-signin-gate{border:1px solid #e1dad4;border-radius:16px;background:#fff;padding:24px;margin:16px auto 24px;max-width:420px;box-shadow:0 5px 20px #48275d0a}
+    .bubbles-chatgpt-entry[hidden],.bubbles-signin-gate[hidden]{display:none!important}
+    .bubbles-signin-gate h2{font-size:24px;color:#30243e;margin:0}
+    .bubbles-signin-gate>p{margin:8px 0 20px;color:#655c6b;font-size:15px}
+    .bubbles-signin-grid{display:grid;gap:16px}
+    .bubbles-starquest-signin{display:block;text-align:center;background:#0070ba;color:#fff;text-decoration:none;font:650 16px system-ui;padding:14px 16px;border-radius:10px;margin-bottom:16px;min-height:48px}
+    .bubbles-starquest-signin:focus-visible{outline:3px solid #298ed4;outline-offset:3px}
+    .bubbles-wallet-identity{max-width:720px;margin:12px auto;color:#286648;font-weight:650}
+    .bubbles-signin-provider{min-width:0}
+    .bubbles-signin-provider[hidden]{display:none!important}
+    .bubbles-signin-provider[data-status="connected"]{border-color:#7fb9a2;background:#f3fbf7}
+    .bubbles-signin-provider p{font-size:13px;line-height:1.5;overflow-wrap:anywhere;margin:7px 0 0;color:#655c6b}
+    .bubbles-signin-provider p:empty{display:none}
+    .bubbles-signin-provider button{width:100%;min-height:48px;background:#24292f;color:#fff;border:1px solid #24292f;border-radius:8px;font:650 16px system-ui;padding:12px 16px;cursor:pointer}
+    .bubbles-signin-provider button:hover:not(:disabled){filter:brightness(.95)}
+    .bubbles-signin-provider button:focus-visible{outline:3px solid #298ed4;outline-offset:3px}
+    .bubbles-signin-provider button:disabled{opacity:.55;cursor:default}
+    .bubbles-signin-provider small{display:block;line-height:1.5;color:#575069;margin-top:10px;font-size:12px}
+    .bubbles-signin-gate[data-ready="true"]{border-color:#7fb9a2;background:#f5fcf7}
+    .bubbles-signin-controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:14px}
+    .bubbles-signin-controls a{color:#51238a;font-weight:700}
+    .bubbles-signin-retry{border:1px solid #d0bedb;background:white;color:#4a237c;border-radius:10px;padding:9px 11px;min-height:40px;font:700 13px system-ui;cursor:pointer}
+    @media(max-width:540px){.bubbles-signin-grid{grid-template-columns:1fr}}
+  </style>
+  <link rel="stylesheet" href="/bubbles-introduction.css?v=20261019-product1">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QuantaPhi">
+  <meta property="og:title" content="Bubbles AI — Voice Assistant | QuantaPhi">
+  <meta property="og:description" content="Meet Bubbles, the QuantaPhi voice-oriented AI research assistant.">
+  <meta property="og:url" content="https://quantaphi.org/bubbles.html">
+  <meta property="og:image" content="https://quantaphi.org/assets/bubbles-introduction.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bubbles AI — QuantaPhi">
+  <meta name="twitter:description" content="Research and voice-oriented assistance inside QuantaPhi.">
+  <meta name="twitter:image" content="https://quantaphi.org/assets/bubbles-introduction.webp">
+  <script>
+    const params=new URLSearchParams(location.search);
+    if(params.get('embed')==='1'){
+      document.documentElement.classList.add('bubble-iframe');
+      if(params.get('theme')==='family-modern')document.documentElement.classList.add('bubbles-family-modern');
+    }
+    document.addEventListener('DOMContentLoaded',()=>{
+      if(document.documentElement.classList.contains('bubble-iframe'))document.body.classList.add('bubbles-embedded');
+    });
+  </script>
+  <!-- Standalone Bubbles reuses same-origin wallet/owner verification. No wallet bounce. -->
+  <script>window.QuantaCloudConnectionDisableAutoRecovery=true;</script>
+  <script defer src="/cloud-wallet-client.js?v=20261203-wallet-vouchers1"></script>
+  <script defer src="/robot-brain-owner.js?v=20261015-owner-webview21"></script>
+  <script defer src="/bubbles-cloud-wallet.js?v=20261202-bits-live3"></script>
+  <script defer src="/bubbles-voice-gate.js?v=20261023-cardone-wake1"></script>
+  <script defer src="/bubbles-brain-actions.js?v=20261025-speech-guard1"></script>
+  <script defer src="/bubbles-memory.js?v=20261020-synapse1"></script>
+  <script defer src="/quant-ai-personal.js?v=20261020-bubbles-private1"></script>
+  <script defer src="/bubbles-ai.js?v=20261205-watson-owner34"></script>
+  <script defer src="/bubbles-family-prompts.js?v=20261104-family-prompts1"></script>
+<script type="module" src="/bubbles-live-iteration-feed.mjs?v=20261107-runner-steps2"></script>
+  <script defer src="/bubbles-owner-diagnostic.js?v=20261026-owner-health2"></script>
+  <script defer src="/bubbles-pwa.js?v=20261019-chrome1"></script>
+<link rel="stylesheet" href="/oracle-octaves.css?v=20261014-white1">
+<link rel="stylesheet" href="/bubbles-native-chat.css?v=20261015-readable29">
+  <link rel="stylesheet" href="/bubbles-unified.css?v=20261105-owner-verified1">  <link rel="stylesheet" href="/bubbles-product.css?v=20261019-product1">
+  <link rel="stylesheet" href="/bubbles-mobile-access.css?v=20261020-android-scroll1">
+  <link rel="stylesheet" href="/bubbles-octaves-chat.css?v=20261020-octaves-chat3">
+<link rel="stylesheet" href="/site-footer.css?v=20261022-privacy1">
+  <style id="bubbles-embed-isolation">
+    /* Even older embed scripts must not leak page text into the closed orb. */
+    html.bubble-iframe{height:100%!important;min-height:0!important;overflow:hidden!important;background:transparent!important}
+    html.bubble-iframe body{margin:0!important;padding:0!important;height:100%!important;min-height:0!important;overflow:hidden!important;background:transparent!important}
+    html.bubble-iframe body > :not(.ba-launcher):not(.ba-panel){display:none!important}
+    html.bubble-iframe .ba-launcher[aria-expanded="true"]{display:none!important}
+  </style>
+  <link rel="stylesheet" href="/bubbles-auth.css?v=20261026-oracle-auth1">
+  <link rel="stylesheet" href="/bubbles-responsive-20261026-v2.css?v=20261026-mobile-layout3">
+  <link rel="stylesheet" href="/bubbles-family-modern.css?v=20261104-family-room1">
+<script defer src="/bubbles-production-wallet.js?v=20261201-infinity1"></script>
+</head>
+<body class="oracle-octaves-page">
+  <main class="bubbles-page">
+    <nav class="bubbles-site-nav" aria-label="Bubbles site navigation">
+      <a class="bubbles-nav-brand" href="/" aria-label="QuantaPhi home"><span class="bubbles-nav-mark" aria-hidden="true">o O o</span><strong>Bubbles</strong></a>
+      <div class="bubbles-nav-links">
+        <a class="bubbles-nav-chat" href="#bubblesAICard" aria-current="page">Chat</a>
+        <a href="/bubbles-accounts.html">Accounts</a><a href="/bubbles-identity-settings.html">Identity &amp; Documents</a>
+        <details class="bubbles-nav-more">
+          <summary>More</summary>
+          <div class="bubbles-nav-menu">
+            <a href="/bubbles-x-connect.html">X inbox</a>
+            <a href="/#robotDirections">Robot Brain</a>
+            <a href="/">QuantaPhi home</a>
+          </div>
+        </details>
+      </div>
+    </nav>
+
+    <section class="bubbles-chatgpt-entry" aria-label="ChatGPT access to Bubbles" hidden style="display:none">
+      <button type="button" id="bubblesChatGPTTopAccess">Allow ChatGPT to use Bubbles · 5 days</button>
+      <p>One owner-approved connection for ChatGPT and Bubbles Cloud Browser. You can revoke it in Bubbles.</p>
+    </section>
+
+    <section class="bubbles-intro" aria-labelledby="bubbles-title">
+      <div class="bubbles-art" role="img" aria-label="Bubbles character with iridescent spheres, shown as an original concept illustration"></div>
+      <div class="bubbles-copy">
+        <span class="bubbles-eyebrow">QUANTAPHI · AI ASSISTANT</span>
+        <h1 id="bubbles-title">Bubbles</h1>
+        <p class="bubbles-lead">Talk, search, and work with your cards.</p>
+        <div class="bubbles-actions">
+          <a class="bubbles-primary-action" href="#bubblesAICard">Open Bubbles chat</a>
+          <a href="/#robotDirections">Robot Brain</a>
+        </div>
+      </div>
+    </section>
+
+
+    <p class="bubbles-wallet-identity" id="bubblesWalletIdentity" role="status" hidden></p>
+    <p class="bubbles-account-status" id="bubblesConnectionSummary" role="status" aria-live="polite" hidden></p>
+    <!-- Unified Wallet verifies the Bubbles identity. Connected providers
+         retain their own server-checked permission grants for tools. -->
+    <section class="bubbles-signin-gate" id="bubblesSigninGate" data-ready="false" aria-labelledby="bubblesSigninTitle">
+      <h2 id="bubblesSigninTitle">Sign in to Bubbles</h2>
+      <p id="bubblesSigninStatus" role="status" aria-live="polite">Checking your sign-in…</p>
+      <a class="bubbles-starquest-signin" id="bubblesStarquestSignIn" href="/wallet-recovery.html?signin=starquest&amp;returnTo=/bubbles.html">Sign in with StarQuest</a>
+      <details class="bubbles-signin-help"><summary>Connect accounts for tools</summary>
+      <div class="bubbles-signin-grid">
+        <article class="bubbles-signin-provider" id="bubblesGithubCard" hidden>
+          <button id="bubblesGithubSignIn" data-provider="github" type="button" disabled aria-describedby="bubblesGithubStatus">Sign in with GitHub</button>
+          <p id="bubblesGithubStatus"></p>
+        </article>
+        <article class="bubbles-signin-provider" id="bubblesCloudflareCard" hidden>
+          <button id="bubblesCloudflareSignIn" data-provider="cloudflare" type="button" aria-describedby="bubblesCloudflareStatus">Sign in with Cloudflare</button>
+          <p id="bubblesCloudflareStatus"></p>
+          <a id="bubblesRecoverWallet" class="bubbles-wallet-recovery" href="/wallet-recovery.html?verify=1" hidden>Verify existing wallet to finish Cloudflare sign-in</a>
+        </article>
+      </div>
+      </details>
+      <div class="bubbles-signin-controls">
+        <button id="bubblesRetrySignInCheck" type="button" class="bubbles-signin-retry">Try again</button>
+        <button id="bubblesCancelSignIn" type="button" class="bubbles-signin-retry" hidden>Cancel sign-in</button>
+        <details class="bubbles-signin-help">
+          <summary>Other options</summary>
+          <div>
+            <a id="bubblesOpenExistingChat" href="#bubblesAICard">Open chat</a>
+            <a href="/bubbles-accounts.html">Connections</a>
+            <a href="/wallet-recovery.html?verify=1">Restore wallet</a>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="bubbles-workspace" aria-label="Bubbles assistant and jobs">
+      <div class="bubbles-section-heading">
+        <div><span class="bubbles-eyebrow">WORKSPACE</span><h2>Talk to Bubbles</h2><p>Chat, cards, and verified job receipts in one place.</p></div>
+        <a href="/#robotDirections">Robot Brain →</a>
+      </div>
+      <nav aria-label="AI adviser quick cards" class="bubbles-ai-advisers" style="display:flex;gap:8px;overflow-x:auto;margin:8px 0 12px;padding:3px 1px">
+        <a href="/source-quick-card.html?card=gemini" style="white-space:nowrap;background:#fff;border:1px solid #ddcec3;padding:10px 12px;border-radius:12px;color:#87302a;font-weight:700">Gemini · Plan</a>
+        <a href="/source-quick-card.html?card=copilot" style="white-space:nowrap;background:#fff;border:1px solid #ddcec3;padding:10px 12px;border-radius:12px;color:#87302a;font-weight:700">Copilot · GitHub</a>
+      </nav>
+      <div id="bubblesAICard"></div>
+      <section class="bubbles-wallet" aria-labelledby="bubblesWalletTitle">
+        <div class="bubbles-wallet-head"><h2 id="bubblesWalletTitle">Unified Wallet</h2><button type="button" id="bubblesWalletRefresh">Refresh wallet</button></div>
+        <p role="status" aria-live="polite" id="bubblesWalletConnection">Checking the existing Cloudflare wallet…</p>
+        <div class="bubbles-wallet-balances" id="bubblesWalletBalances" hidden></div>
+        <details id="bubblesWalletHistory" hidden><summary>View original Infinity history and receipts</summary><div id="bubblesWalletReceipts"></div></details>
+        <p><a href="/wallet-recovery.html?verify=1">Verify / Reconnect existing Cloudflare wallet</a> · <a href="https://www-infinity4.github.io/TV-Database/">StarQuest wallet</a></p>
+      </section>
+      <div id="robotBrainOwner" aria-live="polite"></div>
+      <details id="bubblesOwnerDiagnostics" class="bubbles-owner-diagnostic">
+        <summary id="bubblesOwnerDiagnosticSummary">Owner check: automatic read-only diagnostic</summary>
+        <p>This checks this page's authorization state without displaying credentials. GitHub and Cloudflare sign-in are separate from ordinary chat.</p>
+        <button id="bubblesOwnerDiagnosticRun" type="button">Check owner connection again</button>
+        <ul id="bubblesOwnerDiagnosticResults" role="status" aria-live="polite"><li>Waiting for the initial owner check…</li></ul>
+      </details>
+      
+    </section>
+
+    <section class="bubbles-install" aria-labelledby="bubbles-install-title">
+      <div><h2 id="bubbles-install-title">Install Bubbles in Chrome</h2><p>Add Bubbles to your home screen. Chrome will offer installation where supported; otherwise use its three-dot menu.</p></div>
+      <button id="bubblesInstallChrome" type="button">Install Bubbles in Chrome</button>
+      <p id="bubblesInstallStatus" role="status" aria-live="polite">Open this page in Chrome. Tap Install, or use ⋮ → Install app / Add to Home screen.</p>
+      <a class="bubbles-install-link" href="/bubbles-chrome.html">Installation help →</a>
+    </section>
+    <details class="bubbles-development">
+      <summary>Film and commercial development · not released</summary>
+      <p>The Bubbles commercial remains a concept in production, not a completed film or working product feature.</p>
+      <a href="/quant-ai-storyboard.html">View the concept storyboard</a>
+      <a href="/bubbles-commercial.html">Open the experimental commercial studio</a>
+    </details>
+    <p class="bubbles-page-note">Bubbles uses QuantaPhi services. Connected accounts and Android screen access each require your permission; a queued job is not a verified deployment.</p>
+  </main>
+<nav class="bubbles-bottom-nav" aria-label="Bubbles page navigation" id="bubblesBottomNav">
+  <button id="bubblesGoBack" type="button" aria-label="Back to previous page">← Back</button>
+  <a href="/" aria-label="QuantaPhi home">⌂ Home</a>
+  <button id="bubblesGoForward" type="button" aria-label="Go forward to next page">Forward →</button>
+</nav>
+<script>
+(function(){
+ const bar=document.getElementById('bubblesBottomNav');
+ if(!bar||new URLSearchParams(location.search).get('embed')==='1'){if(bar)bar.hidden=true;return}
+ document.getElementById('bubblesGoBack')?.addEventListener('click',()=>{if(history.length>1)history.back();else location.assign('/')});
+ document.getElementById('bubblesGoForward')?.addEventListener('click',()=>history.forward());
+})();
+</script>
+<style>
+:root{color-scheme:light}
+.bubbles-bottom-nav[hidden]{display:none!important}
+.bubbles-bottom-nav{display:flex;position:relative;isolation:isolate;max-width:720px;margin:26px auto 8px;
+ padding:12px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+ align-items:stretch;justify-content:space-between;gap:9px;border-radius:16px;border:2px solid #2b1e33;background:#2b1e33!important;color:#fff!important}
+.bubbles-bottom-nav :is(button,a){flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:48px;
+ border-radius:10px;border:2px solid #f1e5f9!important;background:#4f2a70!important;color:#fff!important;
+ text-decoration:none;font:bold 15px/1.2 system-ui,-apple-system,sans-serif!important;text-align:center;padding:8px!important;
+ opacity:1!important;filter:none!important;-webkit-text-fill-color:#fff!important;cursor:pointer}
+.bubbles-bottom-nav :is(button,a):focus-visible{outline:3px solid #ffe78a;outline-offset:2px}
+@media(max-width:390px){.bubbles-bottom-nav{gap:5px;padding:8px}.bubbles-bottom-nav :is(button,a){font-size:13px!important}}
+html.bubble-iframe .bubbles-bottom-nav,body.bubbles-embedded .bubbles-bottom-nav{display:none!important}
+</style>
+<footer class="qp-site-footer" aria-label="QuantaPhi site information"><p>QuantaPhi · AI research, media and learning</p><nav aria-label="Legal and site links"><a href="/">Home</a><a href="/about.html">About</a><a href="/privacy.html">Privacy Policy</a><a href="/learn/">Learn</a></nav></footer>
+  <script type="module">
+    import('/bubbles-signin-gate.mjs?v=20261106-google-multi-cloudflare-full8')
+      .then(({mountBubblesSigninGate})=>mountBubblesSigninGate())
+      .catch(()=>{
+        const state=document.getElementById('bubblesSigninStatus');
+        if(state)state.textContent='Could not load account connection checks. Bubbles chat is still available; retry after refreshing the page.';
+        for(const id of ['bubblesGithubStatus','bubblesCloudflareStatus']){
+          const label=document.getElementById(id);
+          if(label)label.textContent='Status unavailable; saved permissions were not changed.';
+        }
+        for(const id of ['bubblesGithubSignIn','bubblesCloudflareSignIn']){
+          const button=document.getElementById(id);
+          if(button){button.disabled=true;button.textContent='Account check unavailable';}
+        }
+      });
+  </script>
+</body>
+</html>
+

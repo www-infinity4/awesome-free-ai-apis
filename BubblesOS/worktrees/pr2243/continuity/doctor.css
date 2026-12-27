@@ -1,0 +1,12 @@
+details.doctor {margin:1rem 0;padding:.85rem 1rem;border:1px solid #979d9680;border-radius:14px;min-width:0;overflow-wrap:anywhere}
+.doctor summary {cursor:pointer;font-weight:650}
+.doctor .controls {display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.doctor .controls label {display:grid;gap:.3rem;min-width:0;flex:1 1 11rem}
+.doctor select,.doctor input {font:inherit;min-width:0;width:100%;box-sizing:border-box;border:1px solid #979d96;border-radius:.5rem;padding:.5rem}
+.doctor article {padding:1rem 0;border-top:1px solid #979d9680}
+.doctor pre {white-space:pre-wrap;overflow-wrap:anywhere;background:#162925;color:#f4fff8;padding:.8rem;border-radius:.6rem;line-height:1.5;text-transform:none;letter-spacing:normal}
+.doctor p {margin:.7rem 0}
+.vortex .pair {display:grid;grid-template-columns:minmax(0,1.45fr) repeat(2,minmax(0,1fr));gap:.5rem;align-items:center;margin-block:.75rem}
+.vortex .pair input {font-size:1rem;padding:.45rem .25rem}
+.vortex output {display:block;padding:1rem;border-radius:.6rem;background:#162925;color:#f4fff8;white-space:pre-line;line-height:1.55}
+.vortex a {color:inherit;text-decoration:underline}

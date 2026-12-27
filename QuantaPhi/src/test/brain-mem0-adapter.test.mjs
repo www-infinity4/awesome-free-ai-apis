@@ -1,0 +1,7 @@
+import test from "node:test"; import assert from "node:assert/strict";
+import { createBrainMemory } from "../brain-mem0-adapter.mjs";
+test("remember+recall local, no mem0 needed", async () => { const m = createBrainMemory(); const r = await m.remember("green directs blue+yellow", ["omni"]); assert.equal(r.ok, true); assert.equal(r.synced, false); assert.equal((await m.recall("green")).length, 1); });
+test("empty refused, limit capped", async () => { const m = createBrainMemory(); assert.equal((await m.remember("  ")).ok, false); for (let i=0;i<5;i++) await m.remember("note "+i); assert.equal((await m.recall("note", 2)).length, 2); });
+test("owner scope + forget", async () => { const a = createBrainMemory({ownerId:"kris"}); const r = await a.remember("private"); assert.equal((await a.forget(r.id)).ok, true); assert.equal(a.count(), 0); });
+test("mem0 injected syncs, failure keeps local", async () => { const ok = createBrainMemory({mem0:{add:async()=>{}}}); assert.equal((await ok.remember("x")).synced, true); const bad = createBrainMemory({mem0:{add:async()=>{throw new Error("down")}}}); const r = await bad.remember("y"); assert.equal(r.ok, true); assert.equal(r.synced, false); assert.equal(bad.count(), 1); });
+test("forgetAll clears only owner records", async () => { const m = createBrainMemory(); await m.remember("a"); await m.remember("b"); assert.equal((await m.forgetAll()).removed, 2); assert.equal(m.count(), 0); });

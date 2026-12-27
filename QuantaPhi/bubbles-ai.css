@@ -1,0 +1,534 @@
+/* Bubbles AI · voice messenger and programmable specialist card */
+#bubblesAICard{margin:14px 0 18px;max-width:100%;font:500 14px/1.55 system-ui,sans-serif;color:#18384a}
+#bubblesAICard *,.ba-panel *{box-sizing:border-box}
+#bubblesAICard .ba-card{padding:15px;border-radius:17px;border:2px solid #d9dedf;background:#fff;box-shadow:0 8px 28px #18384a20}
+#bubblesAICard h2{margin:3px 0 5px;font-size:24px;color:#18384a}
+#bubblesAICard .ba-copy{margin:0 0 12px;color:#526c7a}
+#bubblesAICard .ba-eyebrow{font-size:11px;letter-spacing:.12em;font-weight:900;color:#54768b}
+#bubblesAICard .ba-settings{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#bubblesAICard label{display:block;font-size:12px;font-weight:850;color:#18384a;grid-column:1/-1}
+#bubblesAICard .ba-settings label:nth-of-type(2){grid-column:2}
+#bubblesAICard .ba-settings select{grid-column:1}#bubblesAICard .ba-settings input{grid-column:2}
+#bubblesAICard .ba-settings textarea{grid-column:1/-1;min-height:65px}
+#bubblesAICard .ba-settings button{grid-column:span 1}
+#bubblesAICard .ba-field,.ba-panel .ba-field{display:block;min-width:0;width:100%;padding:10px;color:#17132d;background:#fff;border:1px solid #d9dedf;border-radius:9px;font:500 14px/1.4 system-ui,sans-serif}
+#bubblesAICard textarea,.ba-panel textarea{resize:vertical}
+#bubblesAICard .ba-control,#bubblesAICard .ba-primary,.ba-panel button{min-height:44px;border-radius:24px;border:1px solid #d9dedf;background:#fff;color:#18384a;font-weight:850;padding:8px 10px;cursor:pointer;touch-action:manipulation}
+#bubblesAICard .ba-primary,.ba-panel .ba-send{background:#b72d24;border-color:#b72d24;color:#fff}
+#bubblesAICard .ba-connect{border-top:1px solid #d9dedf;margin-top:15px;padding-top:10px;display:flex;flex-wrap:wrap;gap:6px 12px}
+#bubblesAICard .ba-muted,.ba-panel .ba-muted{width:100%;font-size:12px;line-height:1.5;margin:6px 0;color:#526c7a}
+#bubblesAICard .ba-link{font-size:12px;color:#286484;overflow-wrap:anywhere}
+.ba-launcher{position:fixed;z-index:1100;right:13px;bottom:92px;width:57px;height:57px;border-radius:50%;border:2px solid #d9dedf;background:linear-gradient(135deg,#7248d8,#40218b);box-shadow:0 0 0 4px #7445aa45,0 6px 20px #180c2e7a;color:white;font-size:26px;cursor:pointer;touch-action:manipulation}
+.ba-panel[hidden]{display:none!important}
+.ba-panel{position:fixed;z-index:1101;bottom:153px;right:10px;width:min(420px,calc(100vw - 20px));height:min(69dvh,620px);min-height:340px;display:flex;flex-direction:column;gap:7px;padding:10px;border:2px solid #d9dedf;border-radius:18px;background:#fff;color:#18384a;font:500 14px/1.45 system-ui,sans-serif;box-shadow:0 8px 28px #18384a20}
+.ba-header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:2px 5px}
+.ba-header strong{font-size:18px;color:#18384a}
+.ba-panel .ba-close{min-width:44px;min-height:40px;font-size:27px;background:#fff;color:#18384a}
+.ba-status{color:#526c7a;font-size:11px;margin:0 3px}
+.ba-messages{flex:1;min-height:65px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:6px;border-radius:10px;background:#fff}
+.ba-message{margin:0;padding:10px 11px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:94%;border-radius:14px;line-height:1.5}
+.ba-you{align-self:flex-end;background:#d2f9e7;color:#132d26}.ba-assistant{align-self:flex-start;background:#f7f7f5;color:#251144}
+.ba-composer{display:grid;gap:6px}.ba-panel .ba-composer textarea{min-height:56px;max-height:105px}
+.ba-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.ba-panel button:disabled{opacity:.55;cursor:wait}
+.ba-tools{border-top:1px solid #d9dedf;padding:5px 3px;max-height:30%;overflow:auto}
+.ba-tools summary{cursor:pointer;font-weight:900;color:#286484;min-height:30px}
+.ba-tools label{display:block;font-size:12px;margin:8px 0 4px}
+.ba-notes{max-height:92px;overflow:auto}
+.ba-note{border:1px solid #d9dedf;border-radius:9px;padding:6px;margin-top:5px}
+.ba-note p{margin:0 0 3px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ba-panel .ba-remove{font-size:11px;min-height:30px;padding:3px 7px}
+.ba-panel :focus-visible,#bubblesAICard :focus-visible{outline:3px solid #80e8d3;outline-offset:2px}
+@media(max-width:440px){.ba-panel{height:min(67dvh,590px)}.ba-launcher{right:11px;bottom:88px}}
+@media(prefers-reduced-motion:reduce){.ba-launcher,.ba-panel{transition:none;animation:none}}
+
+#bubblesAICard .ba-publish{margin-top:14px;padding-top:12px;border-top:1px solid #d9dedf;display:grid;gap:9px}
+#bubblesAICard .ba-publish strong{font-size:16px;color:#18384a}
+#bubblesAICard .ba-publish textarea{font:500 12px/1.45 ui-monospace,monospace;min-height:92px;white-space:pre-wrap;overflow-wrap:anywhere}
+#bubblesAICard .ba-publish textarea[hidden]{display:none!important}
+#bubblesAICard .ba-publish .ba-muted{margin:0}
+
+.ba-line{display:flex;flex-direction:column;gap:3px;max-width:100%}
+.ba-line-you{align-items:flex-end}.ba-line-ai{align-items:flex-start}
+.ba-message-actions{display:flex;flex-wrap:wrap;gap:5px;padding:0 3px 4px}
+.ba-panel .ba-miniaction{min-height:33px;padding:5px 7px;font-size:11px;background:#fff;color:#27123f;border:1px solid #d9dedf;border-radius:8px}
+.ba-privacy{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ba-privacy-label{display:flex;align-items:center;gap:8px;color:#18384a;font-size:12px}
+.ba-privacy-label input{height:18px;width:18px;flex:none;accent-color:#8febc8}
+.ba-panel .ba-privacy .ba-control{min-height:35px;font-size:12px}
+.ba-program{padding:5px 4px;max-height:35%;overflow:auto;border-top:1px solid #d9dedf}
+.ba-program summary{min-height:30px;cursor:pointer;font-weight:900;color:#286484}
+.ba-program .ba-settings{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
+.ba-program .ba-settings label{grid-column:1/-1;color:#18384a;font-size:12px}
+.ba-program .ba-settings select,.ba-program .ba-settings input{grid-column:auto}
+.ba-program .ba-settings textarea{grid-column:1/-1;min-height:65px}
+.ba-program .ba-settings button{min-height:38px;font-size:12px}
+@media(max-width:360px){.ba-program .ba-settings{grid-template-columns:1fr}.ba-program .ba-settings>*{grid-column:1!important}}
+
+/* Voice-first Bubbles: the orb is the primary interface, not a chat button. */
+#bubblesAICard .ba-studio-card{border:1px solid #d9dedf;background:#fff;box-shadow:0 8px 28px #18384a20}
+#bubblesAICard .ba-studio-card:not([data-expanded="true"]) .ba-settings,
+#bubblesAICard .ba-studio-card:not([data-expanded="true"]) .ba-connect,
+#bubblesAICard .ba-studio-card:not([data-expanded="true"]) .ba-publish{display:none!important}
+#bubblesAICard .ba-studio-toggle{width:100%;background:#fff;color:#173656;border-color:#8ee6d8}
+.ba-launcher{
+  --ba-energy:0;
+  overflow:visible;isolation:isolate;border:1.5px solid rgba(201,250,255,.92);
+  background:radial-gradient(circle at 28% 18%,rgba(255,255,255,.93),transparent 22%),
+    radial-gradient(circle at 72% 78%,rgba(225,238,245,.6),transparent 51%),
+    radial-gradient(circle at 44% 42%,rgba(255,255,255,.98),rgba(244,249,251,.95) 58%,rgba(220,235,244,.85));
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  box-shadow:inset -5px -6px 13px #21155b66,inset 4px 5px 10px #ecffff89,
+    0 0 13px rgba(126,234,251,.45),0 6px 24px #091a3f7d;
+  transform:translateZ(0);will-change:box-shadow;user-select:none;-webkit-user-select:none;
+}
+.ba-launcher .ba-orb-shine{position:absolute;top:10%;left:17%;width:38%;height:25%;border-radius:50%;
+  transform:rotate(-28deg);background:linear-gradient(140deg,#fffffff2,#ffffff05);filter:blur(1px);pointer-events:none}
+.ba-launcher .ba-orb-center{position:absolute;inset:27%;border-radius:50%;
+ background:radial-gradient(circle at 40% 36%,#ffffffb7,#d5edff30 40%,#6bf8ff12 76%);
+ box-shadow:0 0 15px #c5faff7a;pointer-events:none}
+.ba-launcher::before{content:'';position:absolute;inset:-5px;border:1px solid #d9dedf;border-radius:50%;pointer-events:none;z-index:-1}
+.ba-launcher[data-state="hearing"],.ba-launcher[data-state="speaking"]{
+ box-shadow:0 0 calc(15px + var(--ba-energy)*38px) rgba(88,250,223,.93),
+  0 0 33px #4ee7f499, inset 3px 4px 16px #ffffffc9;
+ animation:ba-breathe .68s ease-in-out infinite alternate}
+.ba-launcher[data-state="thinking"]{box-shadow:0 0 22px #dcb5ff,0 0 39px #9462fc88;animation:ba-think 1.1s linear infinite}
+.ba-launcher[data-state="listening"]{box-shadow:0 0 calc(11px + var(--ba-energy)*22px) #9dfcf1b5,0 0 23px #72c4ff66,inset 4px 5px 11px #e3ffff88}
+.ba-launcher[data-state="idle"]{opacity:.94}
+.ba-panel{background:#fff;border:1px solid #d9dedf;box-shadow:0 8px 28px #18384a20}
+.ba-panel .ba-header{border-bottom:1px solid #d9dedf;padding-bottom:7px}
+.ba-panel .ba-status{font-size:12px;line-height:1.45;color:#526c7a}
+.ba-panel .ba-messages{background:#fff}
+.ba-panel .ba-you{background:#edf6f8;color:#102c35}
+.ba-panel .ba-assistant{background:#f7f7f5;color:#1e2149}
+.ba-panel .ba-mic[aria-pressed="true"]{background:#b5ffdf;color:#10352d;border-color:#6febb7}
+@keyframes ba-breathe{from{transform:scale(.98)}to{transform:scale(1.065)}}
+@keyframes ba-think{to{filter:hue-rotate(70deg)}}
+@media(prefers-reduced-motion:reduce){.ba-launcher[data-state="hearing"],.ba-launcher[data-state="speaking"],.ba-launcher[data-state="thinking"]{animation:none}}
+
+.ba-tool-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0}
+.ba-panel .ba-tool-link{display:flex;align-items:center;justify-content:center;min-height:43px;text-align:center;padding:5px;border:1px solid #d9dedf;border-radius:10px;background:#fff;color:#286484;text-decoration:none;font-size:11px;font-weight:800}
+@media(max-width:340px){.ba-tool-rail{grid-template-columns:1fr}}
+
+/* Oracle Octaves voice companion: warm daylight surfaces; preserve the living
+   glass orb, voice states, existing StarQuest controls and card color meaning. */
+#bubblesAICard,.ba-panel{
+ --ba-oracle-paper:#f7f4f0;--ba-oracle-ink:#312722;--ba-oracle-muted:#736a64;
+ --ba-oracle-line:#e5ddd6;--ba-oracle-red:#b83b32;
+ font-family:system-ui,sans-serif;color:var(--ba-oracle-ink);
+}
+#bubblesAICard{font-size:16px;line-height:1.55}
+#bubblesAICard .ba-studio-card,.ba-panel{
+ background:#fff;color:var(--ba-oracle-ink);
+ border:1px solid var(--ba-oracle-line);border-radius:18px;
+ box-shadow:0 12px 30px rgb(49 39 34 / 9%);
+}
+#bubblesAICard h2,#bubblesAICard label,#bubblesAICard .ba-publish strong,
+.ba-panel .ba-header strong,.ba-panel .ba-privacy-label{
+ color:var(--ba-oracle-ink);
+}
+#bubblesAICard .ba-copy,#bubblesAICard .ba-muted,.ba-panel .ba-muted,
+.ba-panel .ba-status,#bubblesAICard .ba-eyebrow{color:var(--ba-oracle-muted)}
+#bubblesAICard .ba-field,.ba-panel .ba-field{
+ color:var(--ba-oracle-ink);border-color:#cdbfb5;border-radius:10px;
+ font-size:16px;min-height:44px;
+}
+#bubblesAICard .ba-control,.ba-panel button{
+ color:var(--ba-oracle-ink);border-color:var(--ba-oracle-line);border-radius:12px;
+ font-size:14px;min-height:44px;
+}
+#bubblesAICard .ba-primary,.ba-panel .ba-send{
+ background:var(--ba-oracle-red);border-color:var(--ba-oracle-red);color:#fff;
+}
+.ba-panel .ba-miniaction,.ba-panel .ba-remove,.ba-panel .ba-privacy .ba-control,
+.ba-panel .ba-close,.ba-panel .ba-program .ba-settings button,
+.ba-panel .ba-tool-link,.ba-panel .ba-tools summary,.ba-panel .ba-program summary{min-height:44px}
+.ba-panel .ba-miniaction,.ba-panel .ba-remove{font-size:13px}
+.ba-panel .ba-message{font-size:15px;line-height:1.55}
+.ba-panel .ba-assistant{background:var(--ba-oracle-paper);color:var(--ba-oracle-ink)}
+.ba-panel .ba-you{background:#eef8f0;color:#244630}
+.ba-panel .ba-tools,.ba-panel .ba-header{border-color:var(--ba-oracle-line)}
+.ba-panel :focus-visible,#bubblesAICard :focus-visible{outline:3px solid #236b83;outline-offset:3px}
+@media(max-width:390px){
+ #bubblesAICard .ba-settings,.ba-program .ba-settings{grid-template-columns:1fr}
+ #bubblesAICard .ba-settings>*,
+ .ba-program .ba-settings>*{grid-column:1/-1!important}
+ .ba-panel .ba-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ba-panel .ba-actions button{font-size:12px;padding:8px 4px}
+}
+
+
+/* Shared first-party ChatGPT authorization surface. The APK owns its login
+   secrets and emits only a boolean, never a bearer token, into this WebView. */
+.ba-panel .ba-native-provider{
+ display:grid;gap:4px;padding:9px 12px;background:#fffaf3;
+ border:1px solid #e4d9cd;border-radius:16px;margin:6px 0;
+}
+.ba-panel .ba-native-provider .ba-chatgpt-login,
+#bubblesAICard .ba-chatgpt-login{
+ min-height:46px;background:#b83b32;color:#fff;border:1px solid #b83b32;
+ border-radius:999px;font-size:15px;font-weight:800;
+}
+.ba-panel .ba-native-provider .ba-muted{font-size:12px;line-height:1.35}
+.ba-panel .ba-privacy input[type=file]{font-size:13px;max-width:100%;overflow-wrap:anywhere}
+
+
+/* State is evidence-backed by the verified owner wallet, never an AI guess. */
+.ba-panel .ba-owner-status{
+ display:block;margin:2px 8px 6px;padding:7px 12px;
+ border:1px solid #d7c8b8;border-radius:999px;background:#fffaf3;
+ color:#563e31;font:700 12px/1.45 system-ui,sans-serif;
+}
+.ba-panel .ba-owner-status[hidden]{display:none!important}
+
+/* Ephemeral APK-to-website owner pairing. Code is only visible in app memory. */
+.ba-panel .ba-pairing-card{margin:8px 0;padding:13px;background:#fffdf7;
+ border:2px solid #b83b32;border-radius:16px;display:grid;gap:8px}
+.ba-panel .ba-pairing-card[hidden]{display:none!important}
+.ba-panel .ba-pairing-card p{margin:0;font-size:13px;line-height:1.4;color:#382c29}
+.ba-panel .ba-pairing-card .ba-field{width:100%;font-size:13px;letter-spacing:.05em}
+.ba-panel .ba-pairing-card .ba-control{background:#b83b32;color:#fff;font-weight:800;border-radius:22px}
+
+/* Android-native window owns closing the overlay; connected sessions show chat only. */
+.ba-panel .ba-native-provider[hidden],
+.ba-panel .ba-chatgpt-login[hidden],
+.ba-panel .ba-close[hidden]{display:none!important}
+
+/* Keep website chat messages and expanded controls in one scrolling thread. */
+.ba-panel{overflow:hidden;min-height:0;max-height:calc(100dvh - 20px)}
+.ba-panel > .ba-header,.ba-panel > .ba-composer{flex:none}
+.ba-panel > .ba-thread{flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.ba-panel .ba-thread .ba-messages{flex:none;min-height:0;overflow:visible}
+.ba-panel .ba-thread .ba-tools,.ba-panel .ba-thread .ba-notes{max-height:none;overflow:visible}
+.ba-panel .ba-thread .ba-line{flex:none}
+.ba-panel .ba-status{overflow-wrap:anywhere}
+
+/* Shared Cloudflare vision attachment; the Android overlay uses this exact web UI. */
+.ba-panel .ba-photo-upload {display:block;min-width:0}
+.ba-panel .ba-photo-label {display:block;font-size:13px;font-weight:800;margin:2px 0 5px;color:#493756}
+.ba-panel .ba-photo-file {display:block;width:100%;max-width:100%;font-size:14px;padding:7px;min-height:48px;cursor:pointer}
+.ba-panel .ba-photo-file::file-selector-button {border:1px solid #b8a2c5;border-radius:9px;min-height:36px;background:#f4eef9;color:#432357;font-size:14px;font-weight:800;padding:6px 11px}
+.ba-panel .ba-photo-preview {display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:8px;border:1px solid #cab9d0;border-radius:12px;background:#fbf8fd}
+.ba-panel .ba-photo-preview[hidden] {display:none!important}
+.ba-panel .ba-photo-preview img {width:60px;height:60px;object-fit:cover;border-radius:8px}
+.ba-panel .ba-photo-preview span {flex:1;min-width:100px;overflow-wrap:anywhere}
+.ba-panel .ba-photo-preview button {min-height:42px}
+
+/* File control sits beside Send instead of consuming a separate chat row. */
+.ba-panel .ba-actions {grid-template-columns:repeat(4,minmax(0,1fr))}
+.ba-panel .ba-actions .ba-photo-upload {
+  display:flex;position:relative;align-items:center;justify-content:center;
+  min-height:48px;width:100%;max-width:100%;overflow:hidden;border:1px solid #bbaac9;
+  border-radius:12px;background:#f4eff8;touch-action:manipulation
+}
+.ba-panel .ba-actions .ba-photo-label {color:#3f2650;font-size:13px;font-weight:800;white-space:nowrap;pointer-events:none;margin:0}
+.ba-panel .ba-actions .ba-photo-file {
+  position:absolute;inset:0;width:100%;height:100%;min-height:0;max-width:none;
+  opacity:0;cursor:pointer;padding:0;margin:0;z-index:4;touch-action:manipulation
+}
+@media(max-width:390px){.ba-panel .ba-actions{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* DJ Vertigo Macro Zoom · red full-scope navigator, no duplicated settings. */
+#bubblesAICard .ba-macro-zoom{grid-column:1/-1;display:grid;gap:9px;padding:13px;border:2px solid #c75643;border-radius:15px;background:linear-gradient(140deg,#fff9f7,#fff 72%)}
+#bubblesAICard .ba-macro-title{font-size:18px;color:#9f302b}
+#bubblesAICard .ba-macro-zoom .ba-muted{margin:0;font-size:13px;line-height:1.5}
+#bubblesAICard .ba-macro-toggle{background:#a52f2d;color:#fff;font-weight:900}
+#bubblesAICard .ba-macro-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+#bubblesAICard .ba-macro-actions[hidden]{display:none!important}
+#bubblesAICard .ba-macro-action{padding:10px 8px;min-height:48px;white-space:normal;line-height:1.3;touch-action:manipulation}
+#bubblesAICard .ba-macro-actions>.ba-muted{grid-column:1/-1}
+
+#bubblesAICard .ba-macro-role{grid-column:1/-1;min-height:48px;background:#fff;border:2px solid #c75643;color:#301a2d}
+#bubblesAICard .ba-macro-zoom .ba-control:focus-visible{outline:3px solid #873c98;outline-offset:3px}
+
+
+/* Verified, read-only inbox lives inside the same QuantaPhi Bubbles chat. */
+.ba-panel .ba-brain-inbox{margin:9px 0;padding:10px 12px;border:1px solid #c8c0d1;border-radius:14px;background:#f8f7fc;color:#241b31;flex:none}
+.ba-panel .ba-brain-inbox>summary{font-weight:800;cursor:pointer;min-height:38px;display:list-item;align-content:center}
+.ba-panel .ba-brain-inbox-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:7px;font-size:12px;margin:5px 0}
+.ba-panel .ba-brain-state[data-connection="connected"]{color:#126d3d;font-weight:800}
+.ba-panel .ba-brain-state[data-connection="unreachable"]{color:#666;background:#e7e7e7;border-radius:6px;padding:2px 5px}
+.ba-panel .ba-brain-notice-row{display:flex;align-items:center;gap:7px}
+.ba-panel .ba-brain-notice-row .ba-control{min-width:70px;min-height:44px;padding:6px 8px;font-size:12px}
+.ba-panel .ba-brain-notice{flex:1;min-width:0;margin:0;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.ba-panel .ba-brain-notice-row button:disabled{opacity:.45}
+
+/* Actionable decisions remain within the same shared Android / website chat. */
+.ba-panel .ba-owner-approval{padding:14px;border:2px solid #ab8ad4;border-radius:18px;background:#faf6ff;color:#27123f;max-width:100%;font-size:14px;line-height:1.45}
+.ba-owner-approval p{margin:8px 0;overflow-wrap:anywhere}
+.ba-owner-approval-title{font-weight:800}
+.ba-owner-approval-copy{font-weight:600}
+.ba-owner-approval-choice{padding:10px;border-radius:12px;background:#fff;border:1px solid #dfd3ed}
+.ba-owner-approval-details{margin:8px 0}
+.ba-owner-approval-details summary{cursor:pointer;min-height:32px;font-weight:700}
+.ba-owner-approval-details p{white-space:pre-wrap;font-size:12px}
+.ba-owner-approval-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ba-panel .ba-owner-approve{background:#7536b1;color:white;border-color:#7536b1;flex:1 1 160px;font-size:14px;min-height:46px}
+.ba-panel .ba-owner-review{background:#fff;color:#492670;border-color:#bcabd2;flex:1 1 130px;min-height:46px}
+.ba-owner-approval-result{font-size:12px;font-weight:650;line-height:1.45}
+
+/* One-tap owner batch control: always in the Bubbles header, including APK. */
+.ba-panel .ba-run-all{background:#6936ae;color:#fff;border:1px solid #552490;border-radius:25px;min-height:40px;padding:7px 11px;font:800 12px/1.15 system-ui,sans-serif;white-space:nowrap;max-width:180px}
+.ba-panel .ba-run-all[hidden]{display:none!important}
+.ba-panel .ba-run-all:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:390px){.ba-panel .ba-header strong{font-size:17px}.ba-panel .ba-run-all{font-size:11px;max-width:142px;padding:6px 8px}}
+
+.ba-repository-picker { margin:8px; padding:10px; border:1px solid #79739c; border-radius:12px; color:inherit; background:#fff; color:#231c3c; }
+.ba-repository-picker summary { cursor:pointer; font-weight:600; }
+.ba-repository-options { max-height:240px; overflow:auto; margin:8px 0; }
+.ba-repository-picker label { display:flex; align-items:center; gap:10px; min-height:44px; cursor:pointer; }
+.ba-repository-picker input[type=checkbox] { width:20px; height:20px; flex:0 0 20px; accent-color:#7453bf; }
+
+.ba-card-workspace {margin:10px 0;padding:12px;border:1px solid #b7a6cf;border-radius:16px;background:#fff;color:#231c3c;}
+.ba-card-workspace[hidden],.ba-card-workspace iframe[hidden] {display:none!important;}
+.ba-card-workspace h3 {margin:0 0 6px;font-size:18px;}
+.ba-card-workspace iframe {display:block;width:100%;height:440px;max-height:65vh;border:0;border-radius:10px;background:#fff;}
+.ba-card-workspace p {font-size:13px;line-height:1.4;}
+.ba-card-catalog {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:320px;overflow:auto;}
+.ba-card-catalog button {min-height:44px;border:1px solid #c8b7d9;border-radius:10px;background:#f7f2fc;color:#37244b;padding:8px;}
+
+/* Intelligent repository chooser: keep suggestions readable in the Android overlay. */
+.ba-repository-picker .ba-repository-filter{box-sizing:border-box;display:block;width:100%;min-height:44px;margin:10px 0 5px;padding:8px 12px;border:1px solid #a89bc6;border-radius:10px;background:#fff;color:#291d3b;font:inherit;}
+.ba-repository-picker .ba-repository-suggested{border-left:4px solid #7453bf;background:#f4edfd;padding-left:6px;border-radius:6px;}
+.ba-repository-picker .ba-muted{line-height:1.45;overflow-wrap:anywhere;}
+.ba-repository-picker .ba-control{width:100%;margin:6px 0;padding:8px 10px;min-height:42px;}
+
+/* Expanded workspaces share the thread's scroll budget; composer stays reachable. */
+.ba-panel .ba-repository-picker{flex:none;min-height:0;max-width:100%;}
+.ba-panel .ba-repository-options{max-height:min(32dvh,260px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;}
+.ba-panel .ba-back-to-chat,.ba-card-toolbar{position:sticky;top:0;z-index:2;background:#fff;}
+.ba-card-toolbar{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0;}
+.ba-card-workspace{flex:none;min-height:0;max-width:100%;}
+.ba-card-catalog{overscroll-behavior:contain;touch-action:pan-y;}
+.ba-panel > .ba-composer{max-height:45dvh;overflow-y:auto;}
+
+
+/* RecordB: one compact native recording card in the existing Bubbles thread. */
+.ba-panel .ba-recordb-card{flex:none;min-width:0;margin:7px 0;padding:10px;border:1px solid #baa2d2;border-radius:16px;background:#f7f3fb;display:grid;gap:5px}
+.ba-panel .ba-recordb-title{font:800 15px/1.25 system-ui,sans-serif;color:#502778}
+.ba-panel .ba-recordb-state{display:block;color:#342944;font:600 12px/1.45 system-ui,sans-serif;overflow-wrap:anywhere}
+.ba-panel .ba-recordb-hint{display:block;color:#62586c;font:500 11px/1.35 system-ui,sans-serif}
+.ba-panel .ba-recordb-actions{display:flex;gap:6px;flex-wrap:wrap}
+.ba-panel .ba-recordb-actions .ba-control{min-height:42px;flex:1 1 92px;font-size:13px;padding:7px 9px;border-radius:12px}
+.ba-panel .ba-recordb-actions .ba-control[hidden]{display:none!important}
+.ba-panel .ba-recordb-start{background:#653096;color:#fff;border-color:#653096}
+.ba-panel .ba-recordb-stop{border-color:#b8879e;color:#6a2245}
+
+
+/* Keep technical owner decisions out of the chat transcript. One collapsed
+   section is readable on a phone; detail remains available on demand. */
+.ba-panel .ba-owner-decision-drawer{margin:8px 0;padding:9px 10px;border:1px solid #c6b3de;border-radius:12px;background:#f9f5fc}
+.ba-panel .ba-owner-decision-drawer>summary{font-weight:750;font-size:15px;cursor:pointer}
+.ba-panel .ba-owner-decision-drawer>.ba-muted{font-size:14px;line-height:1.5}
+.ba-panel .ba-owner-decision-list{display:grid;gap:8px;max-height:42vh;overflow-y:auto}
+.ba-panel .ba-owner-decision-list .ba-line{width:100%;margin:0}
+.ba-panel .ba-owner-decision-list .ba-owner-approval{padding:10px}
+.ba-panel .ba-owner-decision-list .ba-owner-approval-copy{font-weight:500}
+.ba-panel .ba-owner-decision-drawer[hidden]{display:none!important}
+
+/* Account sign-in is a primary Android touch action, not a tiny utility control. */
+#bubblesAICard .ba-signin-button,.ba-panel .ba-signin-button{
+ display:block;width:100%;max-width:100%;box-sizing:border-box;min-height:56px;
+ margin:10px 0;padding:14px 18px;border-radius:18px;
+ border:2px solid #9c261e;background:#b72d24;color:#fff;
+ font-size:16px;font-weight:800;line-height:1.35;text-align:center;
+ box-shadow:0 3px 10px rgba(90,35,25,.16);touch-action:manipulation;
+}
+#bubblesAICard .ba-signin-button:focus-visible,.ba-panel .ba-signin-button:focus-visible{
+ outline:3px solid #163e72;outline-offset:3px;
+}
+#bubblesAICard .ba-signin-button:disabled,.ba-panel .ba-signin-button:disabled{
+ background:#ece9e6;color:#534f4b;border-color:#a9a19b;box-shadow:none;cursor:not-allowed;
+}
+#bubblesAICard .ba-signin-button[aria-busy="true"],.ba-panel .ba-signin-button[aria-busy="true"]{
+ opacity:.75;cursor:progress;
+}
+
+
+/* 2026 compact Notes bar and full-size viewer. Chat remains the main workspace. */
+.ba-panel .ba-tools{max-height:125px;min-height:48px;overflow:auto;border:1px solid #d7e2e9;background:#f5f9fb;border-radius:14px;padding:5px 9px;margin-top:4px}
+.ba-panel .ba-tools>summary{font-size:14px;color:#164e76;min-height:44px;line-height:1.65;font-weight:850}
+.ba-panel .ba-tools[open]{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ba-panel .ba-tools[open]>summary{flex:1 0 100%;min-height:36px}
+.ba-panel .ba-tools>.ba-owner-security,.ba-panel .ba-tools>.ba-tools-viewer-launch{
+ flex:1 1 132px;min-height:50px;border-radius:13px;border:1px solid #a9c5d5;
+ background:#eaf4fa;color:#174b72;text-align:center;padding:11px 10px;
+ text-decoration:none;font:800 14px/1.4 system-ui,sans-serif;cursor:pointer;
+ display:inline-flex;align-items:center;justify-content:center
+}
+.ba-panel .ba-tools>.ba-owner-security{background:#086aaf;border-color:#086aaf;color:#fff}
+.ba-panel .ba-tools>[hidden]{display:none!important}
+.ba-tools-viewer[hidden]{display:none!important}
+.ba-tools-viewer{
+ position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;
+ background:#f4f8fb;color:#173c55;font:500 15px/1.5 system-ui,sans-serif;
+ padding:0;overscroll-behavior:contain;box-sizing:border-box
+}
+.ba-tools-viewer *{box-sizing:border-box}
+.ba-tools-viewer-header{
+ display:flex;align-items:center;justify-content:space-between;gap:16px;
+ padding:16px max(16px,env(safe-area-inset-left)) 14px;
+ border-bottom:1px solid #d6e3eb;background:#fff;
+ box-shadow:0 3px 12px #143e5811;flex:none
+}
+.ba-tools-viewer-header h2{margin:0;color:#15527b;font:850 clamp(19px,5vw,25px)/1.2 system-ui,sans-serif}
+.ba-tools-viewer-close{
+ width:48px;height:48px;flex:0 0 48px;border:1px solid #c4d7e2;border-radius:14px;
+ background:#f4f8fa;color:#173c55;font:700 30px/1 system-ui;cursor:pointer
+}
+.ba-tools-viewer-content{
+ flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;
+ display:grid;align-content:start;gap:12px;padding:18px 14px max(22px,env(safe-area-inset-bottom));
+ max-width:850px;width:100%;margin:0 auto
+}
+.ba-tools-viewer-content>*{margin:0!important;min-width:0;max-width:100%}
+.ba-tools-viewer-content .ba-tool-rail{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border:0;background:transparent;padding:0
+}
+.ba-tools-viewer-content .ba-tool-rail a{
+ min-height:62px;border-radius:15px;background:#edf6fb;border:1px solid #a7cadf;
+ color:#12557b;font:850 15px/1.35 system-ui;text-decoration:none;display:flex;
+ justify-content:center;align-items:center;text-align:center;padding:10px
+}
+.ba-tools-viewer-content label{font:750 15px/1.45 system-ui;color:#1c485e}
+.ba-tools-viewer-content button,.ba-tools-viewer-content summary,.ba-tools-viewer-content select{
+ font:750 15px/1.45 system-ui;min-height:48px;border:1px solid #b7ccda;
+ border-radius:13px;background:#fff;color:#174b6e;padding:10px 14px
+}
+.ba-tools-viewer-content button:active,.ba-tools-viewer-content a:active{transform:scale(.99)}
+.ba-tools-viewer-content textarea,.ba-tools-viewer-content input:not([type=checkbox]){
+ font:500 16px/1.5 system-ui;border:1px solid #b4c8d5;border-radius:13px;
+ min-height:50px;padding:12px;background:#fff;color:#173c55;max-width:100%
+}
+.ba-tools-viewer-content input[type=checkbox]{
+ appearance:none;-webkit-appearance:none;position:relative;vertical-align:middle;display:inline-grid;
+ place-items:center;width:26px!important;height:26px!important;min-width:26px;min-height:26px;
+ margin-right:10px;border:2px solid #91a9b7;border-radius:7px;background:#fff;cursor:pointer
+}
+.ba-tools-viewer-content input[type=checkbox]:checked{background:#13844e;border-color:#13844e}
+.ba-tools-viewer-content input[type=checkbox]:checked::after{
+ content:"✓";font:900 20px/1 system-ui;color:#fff
+}
+.ba-tools-viewer-content input[type=checkbox]:focus-visible,.ba-tools-viewer :focus-visible{
+ outline:3px solid #e2a92e;outline-offset:3px
+}
+.ba-tools-viewer-content .ba-setting-clear{
+ width:43px;min-height:43px;min-width:43px;margin:4px 0 9px 8px;
+ background:#fff;border:1px solid #bccfd9;border-radius:12px;color:#536a7c;
+ font:800 23px/1 system-ui;cursor:pointer
+}
+.ba-tools-viewer-content .ba-setting-clear[hidden]{display:none!important}
+.ba-tools-viewer-content details,.ba-tools-viewer-content .ba-privacy,.ba-tools-viewer-content .ba-notes,.ba-tools-viewer-content .ba-tool-rail{
+ padding:12px;border:1px solid #d7e2ea;border-radius:14px;background:#fff
+}
+.ba-tools-viewer-content .ba-notes{max-height:45dvh;overflow-y:auto}
+body.ba-viewer-active{overflow:hidden}
+@media(max-width:440px){
+ .ba-tools-viewer-content{padding:12px 10px 26px}
+ .ba-tools-viewer-content .ba-tool-rail a{font-size:13px}
+}
+
+/* Bubbles iteration: small, legible role orbs INSIDE the existing messenger.
+   The color ring is activity status, not a simulation of independent agents. */
+.ba-iteration-bubbles{margin:7px 10px 10px;padding:9px;background:#fff;border:1px solid #d7dcdf;border-radius:13px;color:#263640;min-width:0}
+.ba-iteration-heading{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;font:600 12px/1.4 system-ui,sans-serif;margin-bottom:8px}
+.ba-iteration-heading strong{font-weight:750}.ba-iteration-heading small{font-size:10px;color:#566874}
+.ba-iteration-row{display:flex;gap:5px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:2px 1px 6px}
+.ba-iteration-button{min-width:52px;flex:1 0 52px;display:flex;align-items:center;flex-direction:column;gap:3px;text-align:center;padding:4px 2px 5px;background:#fff;color:#3b4b53;border:1px solid transparent;border-radius:10px;cursor:pointer;font:600 10px/1.25 system-ui,sans-serif}
+.ba-iteration-button[aria-pressed="true"]{background:#f0f5f8;border-color:#b9cbd7}
+.ba-iteration-button:focus-visible{outline:3px solid #23739d;outline-offset:1px}
+.ba-iteration-orb{display:block;width:28px;height:28px;border-radius:50%;border:2px solid #cbd3da;background:radial-gradient(circle at 30% 25%,#fff 2%,#e6eff4 24%,#afbfca 60%,#718aa0 100%);box-shadow:inset -3px -3px 5px #1b344133}
+.ba-iteration-button[data-status="active"] .ba-iteration-orb{border-color:#176e9e;box-shadow:0 0 0 3px #b4ddef,inset -3px -3px 5px #1b344133}
+.ba-iteration-button[data-status="verified"] .ba-iteration-orb{border-color:#26835b;box-shadow:0 0 0 3px #b5dfc8,inset -3px -3px 5px #1b344133}
+.ba-iteration-button[data-status="queued"] .ba-iteration-orb{border-color:#9c782f;box-shadow:0 0 0 3px #efdfa9,inset -3px -3px 5px #1b344133}
+.ba-iteration-button[data-status="review"] .ba-iteration-orb{border-color:#a47745;box-shadow:0 0 0 3px #efd8bb,inset -3px -3px 5px #1b344133}
+.ba-iteration-button[data-status="blocked"] .ba-iteration-orb{border-color:#a54c49;box-shadow:0 0 0 3px #ebc3bf,inset -3px -3px 5px #1b344133}
+.ba-iteration-state{color:#52636d;font:500 9px/1.25 system-ui,sans-serif}
+.ba-iteration-detail{margin:3px 0 0;padding:6px 8px;border-top:1px solid #e4e9ec;font:11px/1.45 system-ui,sans-serif;color:#3c505d;overflow-wrap:anywhere}
+.ba-iteration-detail a{color:#165b80;text-decoration:underline}
+@media(max-width:440px){.ba-iteration-button{min-width:48px;flex-basis:48px}.ba-iteration-bubbles{margin-inline:6px;padding:7px}}
+@media(prefers-reduced-motion:reduce){.ba-iteration-orb{animation:none!important}}
+
+/* Receipt candidates share the existing Bubbles panel. No wallet buttons or mint actions. */
+.ba-iteration-bits{margin-top:8px;padding:8px 10px;border:1px solid #dce4e8;background:#f7fafc;border-radius:10px;display:flex;flex-direction:column;gap:3px}
+.ba-iteration-bits strong{font:750 12px/1.4 system-ui,sans-serif;color:#304454}
+.ba-iteration-bits .ba-bits-count{font:700 12px/1.5 system-ui,sans-serif;color:#263d49}
+.ba-iteration-bits .ba-bits-note{font:11px/1.4 system-ui,sans-serif;color:#52656c}
+.ba-iteration-bits .ba-bits-recent{display:flex;gap:4px;flex-wrap:wrap}
+.ba-iteration-bits .ba-bits-proof{font:10px/1.35 system-ui,sans-serif;background:#fff;border:1px solid #dde5e9;color:#435966;padding:3px 6px;border-radius:7px;overflow-wrap:anywhere}
+
+/* Readable mobile iteration controls: override the generic 16px/48px button reset.
+   Seven real role states remain selectable without horizontal clipping or clipping chat input. */
+body .ba-panel .ba-iteration-bubbles{flex:0 0 auto;max-width:100%;margin:8px 4px 10px;padding:10px}
+body .ba-panel .ba-iteration-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;overflow:visible;padding:2px 0 5px}
+body .ba-panel button.ba-iteration-button{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ min-width:0!important;min-height:64px!important;padding:7px 3px!important;
+ border:1px solid #aebcc7!important;border-radius:10px!important;
+ background:#fff!important;background-image:none!important;
+ color:#21313a!important;-webkit-text-fill-color:#21313a!important;
+ font:700 13px/1.25 system-ui,sans-serif!important;line-height:1.25!important;
+ opacity:1!important;text-align:center!important;white-space:normal!important;
+}
+body .ba-panel button.ba-iteration-button[aria-pressed="true"]{background:#eaf3f9!important;border-color:#317295!important}
+body .ba-panel .ba-iteration-name{font-size:13px!important;font-weight:750;color:#21313a!important;-webkit-text-fill-color:#21313a!important}
+body .ba-panel .ba-iteration-state{font-size:11px!important;color:#43535d!important;-webkit-text-fill-color:#43535d!important}
+body .ba-panel .ba-iteration-detail{font-size:13px;line-height:1.5;color:#263640;margin-top:7px}
+body .ba-panel .ba-iteration-heading{font-size:14px}
+body .ba-panel .ba-iteration-heading small,body .ba-panel .ba-bits-note{font-size:12px;line-height:1.4}
+body .ba-panel .ba-iteration-bits strong,body .ba-panel .ba-bits-count{font-size:13px}
+body .ba-panel .ba-bits-proof{font-size:12px}
+@media(max-width:350px){body .ba-panel .ba-iteration-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+
+/* Notes readability upgrade: keep saved notes untouched; improve only presentation.
+   Comfortable on a 320px Android screen, with no destructive one-tap shortcuts. */
+.ba-panel .ba-tools>summary{font-size:17px;line-height:1.5;letter-spacing:.012em;color:#253f50;min-height:48px}
+.ba-panel .ba-notes{
+ max-height:none;overflow:visible;min-width:0;
+ border:1px solid #d7dee6;border-radius:15px;
+ background:#fafbfc;padding:13px;margin-block:8px;
+}
+.ba-panel .ba-note{
+ border:1px solid #d7dfe6;border-radius:14px;
+ padding:15px;margin-top:10px;min-width:0;
+ background:#fff;box-shadow:0 3px 12px rgba(33,45,58,.06);
+}
+.ba-panel .ba-note p{
+ margin:0 0 9px;font-size:16px;line-height:1.65;
+ letter-spacing:.015em;color:#293a46;white-space:pre-wrap;
+ overflow-wrap:anywhere;word-break:normal;
+}
+.ba-panel .ba-note .ba-remove{
+ min-height:44px;min-width:44px;border:1px solid #bdcad3;
+ border-radius:10px;padding:10px 13px;background:#f5f7f9;
+ color:#344b5a;font-size:14px;font-weight:700;
+}
+.ba-tools-viewer-content .ba-notes{
+ max-height:65dvh;overflow-y:auto;overscroll-behavior:contain;
+ scrollbar-gutter:stable;padding:16px;background:#f7f9fb;
+}
+@media(max-width:440px){
+ .ba-tools-viewer-content .ba-notes{max-height:65dvh;padding:12px}
+ .ba-panel .ba-note{padding:13px}
+ .ba-panel .ba-note p{font-size:16px;line-height:1.7}
+ .ba-panel .ba-note .ba-remove{width:auto;max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){.ba-panel .ba-note{transition:none!important}}
+
+/* Byte orb / training wheels — local optional composer aid, never wallet auth. */
+.ba-byte-assist{padding:5px 8px;border:1px solid #bed4dc;border-radius:12px;background:#f5fbfc;color:#18384a;font:500 14px/1.5 system-ui,sans-serif}
+.ba-byte-assist>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:750;touch-action:manipulation}
+.ba-byte-assist .ba-muted{font-size:13px!important;color:#375160}
+.ba-byte-orb-line{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:5px 0}
+.ba-byte-orb{display:inline-flex;flex:none;align-items:center;justify-content:center;border-radius:50%;
+ background:radial-gradient(circle at 32% 24%,#fff 5%,#d5f7ff 30%,#63d6eb 72%,#2e679f 100%);
+ box-shadow:inset -3px -3px 6px #2a456855,0 1px 5px #274c5b55;color:#173255;
+ min-width:22px;min-height:22px;font:800 16px/1 system-ui,sans-serif;overflow:hidden}
+.ba-byte-orb-status{flex:1;min-width:145px;font-size:13px;overflow-wrap:anywhere}
+.ba-byte-suggestion{font-size:13px;line-height:1.5;margin:5px 0 9px;overflow-wrap:anywhere}
+.ba-byte-assist-controls{display:flex;flex-wrap:wrap;gap:7px}
+.ba-panel .ba-byte-assist button{min-height:44px;font-size:13px;border-color:#86acba;background:#fff;color:#173c50;padding:8px 10px}
+.ba-panel .ba-byte-assist button[hidden]{display:none!important}
+@media(max-width:440px){.ba-byte-assist-controls>*{flex:1 1 44%;min-width:0}}
+@media(prefers-reduced-motion:reduce){.ba-byte-orb{transition:none;animation:none}}

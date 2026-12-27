@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f3fc">
+<title>Radio Clubhouse · QuantaPhi Infinity Viewer</title>
+<meta name="description" content="Read a sourced Antique Radio Forums topic preview in QuantaPhi Radio Clubhouse, with a direct link to the original discussion.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="QuantaPhi">
+<meta property="og:title" content="Radio Clubhouse · QuantaPhi">
+<meta property="og:description" content="Explore a radio discussion on QuantaPhi, then follow the credited original source when you want the full conversation.">
+<meta property="og:image" content="https://quantaphi.org/preview.png?v=20261008-share1">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Radio Clubhouse · QuantaPhi">
+<meta name="twitter:description" content="Radio discussion previews, original source citations and more discoveries at QuantaPhi.">
+<meta name="twitter:image" content="https://quantaphi.org/preview.png?v=20261008-share1">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="/oracle-octaves.css?v=20261014-white1">
+<style>
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--oo-paper);
+  color: var(--oo-ink);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--oo-paper);
+  line-height: 1.65;
+}
+main { width: min(860px, calc(100% - 28px)); margin: 0 auto; padding: clamp(20px, 5vw, 48px) 0; }
+/* Links */
+a { color: var(--oo-link); }
+/* Navigation */
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+</style>
+.brand{font-size:13px;letter-spacing:.14em;font-weight:900;color:var(--oo-accent);text-decoration:none}
+.back{border:1px solid var(--oo-line);border-radius:14px;padding:10px 14px;color:var(--oo-ink);text-decoration:none;font-weight:750}
+/* Reader container */
+.reader{border:1px solid var(--oo-line);border-radius:24px;padding:clamp(20px,5vw,42px);background:var(--oo-paper);box-shadow:0 20px 52px var(--oo-shadow);overflow-wrap:anywhere}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--oo-ink);font-weight:800}
+h1{font-size:clamp(26px,6vw,42px);line-height:1.22;margin:14px 0 12px}
+p{font-size:clamp(16px,3.5vw,19px)}
+.status{border-left:4px solid var(--oo-line);padding:10px 15px;background:var(--oo-paper);color:var(--oo-ink);border-radius:0 12px 12px 0;font-size:15px}
+.excerpt{padding:20px 0;margin:14px 0;border-top:1px solid var(--oo-line);border-bottom:1px solid var(--oo-line);white-space:pre-wrap}
+.sources{border:1px solid var(--oo-line);background:var(--oo-paper);border-radius:16px;padding:16px;margin-top:20px}
+.sources h2{font-size:18px;color:var(--oo-ink);margin:0 0 8px}
+.sources p{font-size:15px;margin:0 0 12px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.button{display:inline-block;border:1px solid var(--oo-line);background:var(--oo-paper);color:var(--oo-ink);padding:12px 16px;border-radius:13px;text-decoration:none;font-size:15px;font-weight:850}
+.button.secondary{background:var(--oo-paper);color:var(--oo-ink);border-color:var(--oo-line)}
+button.button{cursor:pointer;font:inherit;font-weight:850}
+footer{margin-top:26px;color:var(--oo-ink);font-size:12px}
+@media(max-width:460px){.actions>*{width:100%;text-align:center}}
+</style>
+<link rel="stylesheet" href="/oracle-octaves.css?v=20261014-white1"><style>
+/* Keep source text readable after the shared Oracle light theme applies. */
+.oracle-octaves-page .reader .status{background:#f3edf8;color:#44334f;border-color:#9b70c5}
+.oracle-octaves-page .reader .sources{background:#fbf7fe;color:#44334f;border-color:#d9c9e8}
+.oracle-octaves-page .reader .sources h2,.oracle-octaves-page .reader .sources p{color:#44334f}
+</style></head>
+<body class="oracle-octaves-page">
+<main>
+<nav class="nav" aria-label="Reader navigation"><a class="brand" href="/">INFINITY 2026® · QUANTAPHI · ORACLE OCTAVES</a><a class="back" href="/">← QuantaPhi home</a></nav>
+<article class="reader" aria-labelledby="topicTitle">
+<div class="eyebrow">📻 Radio Clubhouse · Infinity Viewer</div>
+<h1 id="topicTitle">Loading Radio Clubhouse discussion…</h1>
+<p class="status" id="topicStatus" role="status" aria-live="polite">Checking the sourced topic preview.</p>
+<p class="excerpt" id="topicExcerpt" hidden></p>
+<section class="sources" aria-label="Source attribution">
+<h2>Original source · Antique Radio Forums</h2>
+<p>QuantaPhi displays a topic preview, not the complete forum discussion. To read the full conversation, replies and attachments, use the original source link. The discussion belongs to its original authors.</p>
+<div class="actions"><a class="button" id="readOriginal" href="https://antiqueradios.com/forums/viewforum.php?f=2" target="_blank" rel="noopener noreferrer">Read full discussion at source ↗</a><a class="button secondary" href="/">Explore QuantaPhi</a></div>
+</section>
+</article>
+<footer>Radio Clubhouse · QuantaPhi research cards · Source-first browsing without taking readers away from your QuantaPhi card.</footer>
+</main>
+<script>
+(()=>{
+'use strict';
+const params=new URLSearchParams(location.search);
+const id=params.get('t')||'';
+const title=document.getElementById('topicTitle');
+const status=document.getElementById('topicStatus');
+const excerpt=document.getElementById('topicExcerpt');
+const source=document.getElementById('readOriginal');
+if(!/^\d{1,12}$/.test(id)){
+ title.textContent='Choose a Radio Clubhouse discussion';
+ status.textContent='This card link is missing a valid topic ID. Return to QuantaPhi for the available topics.';
+ source.textContent='Browse original Radio Clubhouse board ↗';
+ return;
+}
+source.href='https://antiqueradios.com/forums/viewtopic.php?t='+id;
+const hint=(params.get('title')||'').replace(/\s+/g,' ').trim().slice(0,140);
+title.textContent=hint||'Radio Clubhouse topic #'+id;
+document.title=(hint||'Radio Clubhouse topic #'+id)+' · QuantaPhi';
+status.textContent='Checking the current source-attributed QuantaPhi preview…';
+(async()=>{
+ let item=null;
+ for(const endpoint of ['/api/radio-clubhouse','/api/radio-reads']){
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),8000);
+  try{
+   const response=await fetch('https://radio-clubhouse-feed.marvaseater.workers.dev'+endpoint,{
+    headers:{Accept:'application/json'},signal:controller.signal});
+   if(response.ok){
+    const payload=await response.json();
+    if(payload.ok&&Array.isArray(payload.topics)){
+     item=payload.topics.find(t=>String(t.id)===id);
+     if(item)break;
+    }
+   }
+  }catch{}
+  finally{clearTimeout(timeout)}
+ }
+ if(item){
+  title.textContent=String(item.title||title.textContent).slice(0,180);
+  document.title=title.textContent+' · QuantaPhi';
+  const snippet=String(item.snippet||'').trim().slice(0,340);
+  if(snippet){excerpt.textContent=snippet;excerpt.hidden=false}
+  status.textContent=(item.archived?'Archived topic':'Forum topic')+
+   ' · QuantaPhi source-attributed preview. Use the original source for the complete discussion.';
+ }else{
+  status.textContent='This topic is not in the latest available QuantaPhi feed. The original thread link is preserved below; no discussion text has been invented.';
+ }
+})();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+.qp-tools .qp-guide{max-width:760px}
+.qp-guide label{display:block;margin:12px 0;font-weight:600}
+.qp-guide :is(textarea,select,input:not([type=file])){display:block;width:100%;max-width:100%;min-width:0;min-height:46px;font:inherit;border:1px solid #a4bbb7;border-radius:10px;background:white;color:#123e48;padding:9px}
+.qp-guide .row{margin:12px 0}
+.qp-guide :is(video,audio){width:100%;max-height:55dvh;background:#112e38}
+.qp-guide button:disabled{opacity:.6;cursor:default}
+.qp-guide #records>div,.qp-guide #list>div{padding:10px 0;border-bottom:1px solid #b8cec8}
+.qp-guide [role=status]{white-space:pre-line;color:#6b341e}
+.qp-guide.shopping-mall{background:white}
+.shopping-mall #photo{background:#f5f4f1;touch-action:pan-y pinch-zoom}
+.shopping-mall #logo,.shopping-mall #more img{width:44px;height:44px;object-fit:contain;background:white;border-radius:6px}
+.shopping-mall .go{background:#a5222c}
+.shopping-mall #more a{display:flex;align-items:center;gap:10px}

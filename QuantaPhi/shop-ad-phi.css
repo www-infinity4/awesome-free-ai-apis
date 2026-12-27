@@ -1,0 +1,124 @@
+.sap-shell{margin:18px 0;padding:20px;border:1px solid #d9c9e7;border-radius:24px;background:radial-gradient(circle at top right,#f4e4bd88,transparent 55%),#fffdfa;color:#342445;box-shadow:0 8px 26px #49206516;font-family:system-ui,sans-serif}.sap-shell>small{font-size:10px;font-weight:850;letter-spacing:.08em;color:#593375}.sap-shell h2{font-size:26px;margin:10px 0}.sap-shell p{line-height:1.5}.sap-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.sap-shell button,.sap-shell a{display:inline-block;border:1px solid #c5acd9;border-radius:999px;background:#fff;color:#54217d;padding:11px 15px;font:700 13px system-ui;min-height:44px;text-decoration:none;cursor:pointer}.sap-actions>button:first-child{background:#54217d;color:white}.sap-feature{border:1px solid #d9c9e7;background:#fff;border-radius:18px;padding:16px;overflow-wrap:anywhere}.sap-feature img{width:100%;max-height:270px;object-fit:contain;border-radius:12px}.sap-feature h3{font-size:22px;margin:10px 0}.sap-feature small,.sap-shell footer,.sap-form>small{display:block;font-size:12px;color:#65576d}.sap-status{font-size:13px}.sap-form{display:grid;gap:12px;margin-top:16px}.sap-form label{display:grid;gap:6px;font-weight:650;font-size:13px}.sap-form input,.sap-form textarea{box-sizing:border-box;width:100%;border:1px solid #c5acd9;border-radius:12px;padding:12px;font:16px system-ui;background:white;color:#342445}.sap-form textarea{min-height:120px}.sap-list{display:grid;gap:8px}.sap-shell [hidden]{display:none!important}.sap-shell :focus-visible{outline:3px solid #9470bb;outline-offset:3px}
+
+/* Oracle Octaves seller-camera presentation; product evidence is never cropped in storage. */
+.sap-seller-studio{border:1px solid #ccb4dd;background:linear-gradient(150deg,#fffdf8,#f4e8ff);border-radius:18px;padding:14px;color:#3b2851}
+.sap-seller-studio h3{font-size:18px;margin:4px 0 10px}
+.sap-seller-studio .sap-small{font-size:12px;color:#695b77;line-height:1.5}
+.sap-media-tile{min-height:44px;padding:12px;background:#fff7dd;border:1px dashed #ba9ad5;border-radius:14px;font-weight:750;font-size:13px}
+.sap-media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin:12px 0}
+.sap-media-thumb{display:flex;flex-direction:column;gap:4px;min-width:0;border:1px solid #dac4e7;background:white;border-radius:12px;padding:6px}
+.sap-media-thumb img,.sap-media-thumb video{width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:8px;background:#1b1324}
+.sap-media-thumb small{font-size:11px;overflow-wrap:anywhere;color:#56436b}
+.sap-media-thumb button{font-size:11px;padding:5px 9px;min-height:36px}
+.sap-camera-panel{margin:8px 0;border:1px solid #b594ce;border-radius:16px;background:#18101e;padding:9px}
+.sap-camera-panel>video{width:100%;max-height:45vh;object-fit:contain;border-radius:10px;background:black}
+.sap-camera-panel .sap-actions{justify-content:center}
+.sap-shell .sap-review-btn{background:#54217d;color:white;margin:12px 0 5px}
+.sap-review-status{font-size:13px;font-weight:750;color:#624278}
+.sap-shell [hidden]{display:none!important}
+
+#shopAdPhi .sap-shell{background:#fffdf8;border:1px solid #ceb5e6;border-radius:22px;color:#2b1e33;box-shadow:0 8px 25px #3a203315}#shopAdPhi .sap-shell button,#shopAdPhi .sap-shell a{color:#492277;border-color:#ceb5e6}#shopAdPhi .sap-actions>button:first-child,#shopAdPhi .sap-review-btn,#shopAdPhi .sap-form>button[type=submit]{background:#492277;color:#fff}#shopAdPhi .sap-shell button:disabled{opacity:.55;cursor:default}#shopAdPhi .sap-feature{background:#fff;border-color:#ceb5e6}#shopAdPhi .sap-shell h2{font-size:24px}#shopAdPhi .sap-form details{background:#fff7ef;border:1px solid #e3d0c1;border-radius:14px;padding:12px}#shopAdPhi .sap-form summary{min-height:44px;color:#492277;font-weight:800;cursor:pointer}
+
+
+/* Shop Phi Create Post: readable tap targets, real-product hero and provenance. */
+#shopAdPhi .sap-shell{max-width:100%;background:#fffaf2;color:#25202b;border:1px solid #e6d8c7;overflow:hidden}
+#shopAdPhi .sap-shell h2{font-size:clamp(25px,6vw,34px);color:#231628}
+#shopAdPhi .sap-shell .sap-actions{display:flex;flex-wrap:wrap;align-items:stretch;gap:9px}
+#shopAdPhi .sap-shell .sap-actions button,#shopAdPhi .sap-shell .sap-actions a,
+#shopAdPhi .sap-form>button,#shopAdPhi .sap-form details button{
+ display:inline-flex;justify-content:center;align-items:center;text-align:center;
+ min-height:48px;max-width:100%;padding:11px 16px;white-space:normal;
+ overflow-wrap:break-word;line-height:1.25;font-size:14px;font-weight:800;
+ background:#fff!important;color:#46236d!important;border:1.5px solid #926bb2!important;
+ opacity:1;text-shadow:none;box-shadow:none;
+}
+#shopAdPhi .sap-shell .sap-actions>button:first-child,
+#shopAdPhi .sap-shell .sap-form>button[type=submit]{
+ background:#a52428!important;color:#fff!important;border-color:#a52428!important;
+}
+#shopAdPhi .sap-shell button:disabled{
+ background:#e5e0e5!important;color:#524c58!important;border-color:#c9c2c9!important;
+ opacity:1!important;cursor:not-allowed;
+}
+#shopAdPhi .sap-feature{
+ display:flex;flex-direction:column;gap:11px;padding:clamp(14px,3vw,22px);
+ border:1px solid #e3d7cb;background:white;border-radius:20px;
+ box-shadow:0 6px 24px #35243c12;
+}
+#shopAdPhi .sap-feature>img{
+ width:100%;max-height:420px;min-height:170px;aspect-ratio:16/10;
+ object-fit:contain;display:block;background:#f7f4ef;
+ border:1px solid #eee5da;border-radius:15px;
+}
+#shopAdPhi .sap-feature h3{margin:0;font-size:clamp(21px,5vw,29px);line-height:1.18;color:#29172e}
+#shopAdPhi .sap-feature p{margin:0;overflow-wrap:anywhere}
+#shopAdPhi .sap-feature>small:first-child{
+ display:block;align-self:flex-start;letter-spacing:.05em;text-transform:uppercase;
+ color:#683f22;font-size:11px;font-weight:900;
+}
+#shopAdPhi .sap-item-meta{display:flex;gap:8px 15px;flex-wrap:wrap;align-items:center;font-size:13px;color:#595061}
+#shopAdPhi .sap-item-meta strong{font-size:20px;color:#862b2e}
+#shopAdPhi .sap-media-missing{
+ border:1px dashed #bbafa0;border-radius:12px;background:#fcf6ea;
+ color:#5d5360;padding:14px;font-size:13px;
+}
+#shopAdPhi .sap-status{padding:11px 13px;border-left:4px solid #a52428;border-radius:4px;background:#f6efe7;color:#38253d;min-height:48px;font-weight:650;overflow-wrap:anywhere}
+#shopAdPhi .sap-form{min-width:0}
+#shopAdPhi .sap-form input,#shopAdPhi .sap-form textarea{min-width:0;max-width:100%;color:#281f2f;background:#fff}
+@media(max-width:540px){
+ #shopAdPhi .sap-shell{padding:14px}
+ #shopAdPhi .sap-shell .sap-actions button,#shopAdPhi .sap-shell .sap-actions a{flex:1 1 130px}
+ #shopAdPhi .sap-feature>img{min-height:140px;max-height:310px}
+}
+
+/* A genuine mobile-first listing form occupying the full viewport, not a
+   compressed advertisement inside the carousel. */
+body.shopphi-sell-page{background:#f4f6f8;color:#263646}
+body.shopphi-sell-page main{max-width:840px;margin:auto;padding:10px 12px 65px}
+body.shopphi-sell-page header.shopphi-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 2px}
+body.shopphi-sell-page .shopphi-header a{color:#214f73;text-decoration:none;font-weight:900}
+#shopAdPhi .sap-seller-fullscreen{margin:0;max-width:100%;padding:18px 16px 28px;background:#fff;border:1px solid #e1e5e9;border-radius:20px;box-shadow:none}
+#shopAdPhi .sap-seller-fullscreen h2{font-size:clamp(27px,6vw,38px);letter-spacing:-.055em;color:#183c55}
+#shopAdPhi .sap-seller-fullscreen>.sap-actions{display:flex;gap:9px}
+#shopAdPhi .sap-seller-fullscreen>.sap-actions button{border-radius:10px}
+#shopAdPhi .sap-seller-fullscreen .sap-form{display:grid;gap:18px;margin:16px 0;padding:16px;background:#f7f9fb;border:1px solid #e0e6eb;border-radius:17px;order:0}
+#shopAdPhi .sap-seller-fullscreen .sap-form>label{font-size:15px;color:#183b56;gap:7px;font-weight:750}
+#shopAdPhi .sap-seller-fullscreen :is(input,textarea,select){box-sizing:border-box;display:block;width:100%;min-width:0;min-height:50px;border:1px solid #b4c4d0;border-radius:11px;padding:12px 13px;font-size:16px;background:white;color:#142e43}
+#shopAdPhi .sap-seller-fullscreen textarea{min-height:138px;resize:vertical}
+#shopAdPhi .sap-seller-fullscreen .sap-item-specifics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border:1px solid #dbe5ed;border-radius:14px;padding:12px;margin:0;background:#fff}
+#shopAdPhi .sap-item-specifics legend{font-weight:850;font-size:16px;color:#173d59;padding:0 8px}
+#shopAdPhi .sap-item-specifics label{min-width:0;display:grid;gap:6px;font-size:13px;font-weight:700;color:#254d67}
+#shopAdPhi .sap-seller-fullscreen .sap-seller-studio{background:white;border-color:#b7cbd9}
+#shopAdPhi .sap-seller-fullscreen .sap-feature{margin-top:15px;background:white;border:1px solid #bfcfda;border-radius:16px;padding:20px}
+#shopAdPhi .sap-seller-fullscreen .sap-feature img{height:320px;max-height:50vh;object-fit:contain}
+#shopAdPhi .sap-seller-fullscreen .sap-submit-listing{display:block;width:100%;min-height:58px;border:0;background:#145784;color:white;font-size:17px;border-radius:12px}
+#shopAdPhi .sap-seller-fullscreen :is(.sap-actions button,.sap-review-btn){border-radius:12px}
+#shopAdPhi .sap-seller-fullscreen .sap-status{padding:11px 15px;background:#eaf4fb;border-radius:11px;color:#204e67;font-size:13px}
+@media(max-width:440px){
+ #shopAdPhi .sap-seller-fullscreen{padding:14px 9px}
+ #shopAdPhi .sap-seller-fullscreen .sap-form{padding:11px}
+ #shopAdPhi .sap-seller-fullscreen .sap-item-specifics{grid-template-columns:1fr}
+}
+
+
+/* Own-goods seller authorization is a deliberate, readable opt-in; keep native checkbox size. */
+#shopAdPhi .sap-seller-fullscreen .sap-form>label:has(input[type=checkbox]),
+#shopAdPhi .sap-form>label:has(input[type=checkbox]){
+ display:flex;align-items:flex-start;gap:12px;font-size:15px;line-height:1.5;
+ background:#eff6fa;border:1px solid #b4cbda;border-radius:12px;padding:13px;
+ color:#183b56;
+}
+#shopAdPhi .sap-form input[type=checkbox],
+#shopAdPhi .sap-seller-fullscreen .sap-form input[type=checkbox]{
+ display:block;appearance:auto;flex:0 0 23px;width:23px;height:23px;min-height:23px;
+ max-width:23px;padding:0;margin:1px 0 0;accent-color:#12699b;
+}
+#shopAdPhi .sap-form>label:has(input[type=checkbox]) span{flex:1}
+#shopAdPhi .sap-feature .sap-actions button{min-height:48px}
+
+/* Recover actual phone-local ShopPhi drafts without publishing by accident. */
+#shopAdPhi .sap-saved-publish-consent{margin:14px 0;padding:15px;border-radius:13px;border:1px solid #aac5d5;background:#eff7fc;color:#173c55;display:grid;gap:11px}
+#shopAdPhi .sap-saved-publish-consent>strong{font-size:15px}
+#shopAdPhi .sap-saved-publish-consent>label{display:flex;align-items:center;gap:12px;min-height:45px;line-height:1.4;font-size:14px}
+#shopAdPhi .sap-saved-publish-consent input[type=checkbox]{width:23px;height:23px;flex:0 0 23px;accent-color:#15639a}
+#shopAdPhi .sap-saved-publish-consent .sap-publish-saved{min-height:50px;border-radius:11px;background:#145784;color:white;font-size:15px}
