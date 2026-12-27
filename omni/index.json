@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 489,
+      "files": 496,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -259,10 +259,17 @@
     "infrastructure/INFINITY_MODULES.md": "d8a22fc965ffb4c9f1bf9011d893635f012eeb9d524559f3546472f1a85737cd",
     "infrastructure/continuity-doctor/WORK_TICKET.md": "74b3c5a850a444eaab2db309eee637ff55e8d49e11ddcf4fd0248d28ef56644e",
     "infrastructure/ghostbot/WORK_TICKET.md": "2d3bcfe11a7affa3017d3f84ea548a4b79ea56f3bfcce651559fd40d63868576",
+    "infrastructure/ghostbot/module.manifest.json": "f7355626f5afd5e5f2b60ef763a7fc966f45ede23a25767ef747c9e3a0d5319d",
     "infrastructure/guido/WORK_TICKET.md": "d5a4602f2a90b886763446a1f9b3fa157e9c6f746b0ffbbce7b1426a87690527",
     "infrastructure/guido/guido_pq_bootstrap.py": "faf29e76875b54ba30018d4390dbd9e896b9959901bd1ad5bb1681a25ce3fb56",
     "infrastructure/infinity-commerce/WORK_TICKET.md": "4c1ed14f4e761454f911763f5447aa17c4d43464566b8c7eecf4dc2252cc31aa",
     "infrastructure/infinity-commerce/auto-cropper.html": "208e0610abedaad52d027227148d78e544e943d333af673dea87472e2c7383b6",
+    "infrastructure/module-registry/WORK_TICKET.md": "1fdfea4d4a5a6f7ae112e534915bfa04ba63e63c505d96e4c55fc4a0922b8bea",
+    "infrastructure/module-registry/dependency-scanner.py": "a16cffad7ddac4728ead86acdde1f5a1b6c7acae59cdea463d3c2aaffbf5727e",
+    "infrastructure/module-registry/event-contracts.json": "d0b3fbf9c8900b2ee9b24dd27eedd181f2e5c17df25dd68dfd8bfed48edcf262",
+    "infrastructure/module-registry/interface-registry.json": "70bd4cbbeb762094a7477cab2a7700fd3aeeb648e4269d48a5094493d5b17253",
+    "infrastructure/module-registry/manifest.schema.json": "4e01e018155415509d9b35076c6663be399b4493c7300917422abb7b31c97373",
+    "infrastructure/module-registry/tests/test_scanner.py": "3fb6d5964902fe02e1c758b824f799f0c26125e313e92db7750429a02b562f96",
     "infrastructure/visual-indexxer/WORK_TICKET.md": "0bbff9b3f14d57a2873c2c71dcadfecfff8b0ca7d3d39715c999c5b9129aa7a0",
     "invitation AI": "6206dcaa04ad7caa273d5eea79ad59f9457ad60199d6d31c79b7f536c5223792",
     "lazy AI": "b8e7b2fbf3c04f914c80cc657ec06720cd5400086e6d10b12356063b60f3bc33",
