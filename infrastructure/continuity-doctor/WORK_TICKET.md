@@ -1,0 +1,3 @@
+# INF-C01 — Continuity Doctor
+Status: OPEN. Audit intended vs verified state; record commit, path, test receipt, dependency, deployment target and rollback. Inspect Infinity-Vectors- seven-file queue when actual manifest is available. Keep app_portal_html_drop_in_wont_touch_your_existing_index.html isolated from index_Version16.html. Check routing, localStorage namespaces, collisions and existing index preservation. Do not invent missing filenames or deployment receipts. No deployment without review.
+Acceptance: detect missing files, duplicate routes, stale receipts, conflicting storage keys and failed tests. Report evidence and blockers.
