@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "status": "candidate",
+  "envelope": {
+    "required": [
+      "event_id",
+      "event_type",
+      "source_module",
+      "session_id",
+      "payload"
+    ],
+    "trust": "untrusted until validated; deduplicate event_id"
+  },
+  "events": {
+    "SESSION_COMPLETE": {
+      "payload": {
+        "score": "nonnegative integer",
+        "lives": "nonnegative integer"
+      },
+      "financial_authority": false
+    },
+    "ITEM_UNLOCKED": {
+      "payload": {
+        "item_id": "string"
+      },
+      "financial_authority": false
+    }
+  },
+  "catalog_item": {
+    "itemId": "string",
+    "title": "string",
+    "description": "string",
+    "priceInf": "positive integer"
+  },
+  "rules": [
+    "No game event mints tokens or authorizes transfers",
+    "Identity and balances require authoritative validation",
+    "Local storage is cache only for identity and balances"
+  ]
+}
