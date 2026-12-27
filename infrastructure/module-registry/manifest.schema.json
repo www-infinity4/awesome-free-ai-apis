@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "module_id",
+    "layer",
+    "status",
+    "standalone",
+    "dependencies",
+    "optional_interfaces",
+    "events_emitted",
+    "storage",
+    "verification"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "module_id": {
+      "type": "string",
+      "pattern": "^infinity\\.[a-z0-9.-]+$"
+    },
+    "layer": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "candidate",
+        "verified",
+        "retired"
+      ]
+    },
+    "standalone": {
+      "type": "boolean"
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "optional_interfaces": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "events_emitted": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "storage": {
+      "type": "object",
+      "required": [
+        "namespace",
+        "authoritative"
+      ],
+      "properties": {
+        "namespace": {
+          "type": "string"
+        },
+        "authoritative": {
+          "type": "boolean"
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "required": [
+        "tested",
+        "integrated",
+        "deployed"
+      ],
+      "properties": {
+        "tested": {
+          "type": "boolean"
+        },
+        "integrated": {
+          "type": "boolean"
+        },
+        "deployed": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
