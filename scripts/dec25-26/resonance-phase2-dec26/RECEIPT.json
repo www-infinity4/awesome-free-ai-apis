@@ -1,0 +1,64 @@
+{
+  "offline_simulation_only": true,
+  "message": "Bubbles resonance phase two test 0123456789",
+  "symbols": 86,
+  "pcm_samples": 165920,
+  "clean_exact_reconstruction": true,
+  "clean_rejected_bursts": 0,
+  "redundant_channel_checks_all_pass": true,
+  "noise_sigma": {
+    "0.0": {
+      "byte_accuracy": 1.0,
+      "decoded_len": 43,
+      "exact": true
+    },
+    "0.02": {
+      "byte_accuracy": 1.0,
+      "decoded_len": 43,
+      "exact": true
+    },
+    "0.05": {
+      "byte_accuracy": 1.0,
+      "decoded_len": 43,
+      "exact": true
+    },
+    "0.1": {
+      "byte_accuracy": 1.0,
+      "decoded_len": 43,
+      "exact": true
+    },
+    "0.2": {
+      "byte_accuracy": 0.0,
+      "decoded_len": 8,
+      "exact": false
+    }
+  },
+  "false_positive_bytes": 0,
+  "false_positive_trials": 20,
+  "fourier_peak_hz_first_symbol": 330,
+  "first_symbol_true_hz": 329.63,
+  "autocorr_hz_first_symbol": 333.33,
+  "autocorr_strength": 0.974,
+  "toy_cipher_cracks": {
+    "caesar": true,
+    "xor_single": true,
+    "xor_repeating_key_recovered": "KEY",
+    "xor_repeating": true
+  },
+  "hmac_tamper_detected": true,
+  "hmac_valid_accepted": true,
+  "hamming74_all_single_bit_errors_corrected": true,
+  "speed_seconds": {
+    "encode": 0.0677,
+    "decode": 0.3815,
+    "toy_cipher_cracks": 0.0543
+  },
+  "comparison": {
+    "encoding": "Reversible representation (this musical encoder). No secrecy: anyone with the codebook decodes it. No tamper detection.",
+    "encryption": "Secrecy under a key. Toy Caesar/XOR here are deliberately weak and crackable by frequency/brute force on own data. Encryption alone does not prove who sent it or detect edits.",
+    "authentication": "HMAC proves possession of the key and detects any tampering. It hides nothing; data stays readable.",
+    "error_correction": "Hamming(7,4) repairs 1 flipped bit per codeword from noise/damage. It provides no secrecy and no proof of origin; 2-bit errors can miscorrect."
+  },
+  "verified_scope": "Synthetic encoder/decoder + toy ciphers on own generated data only. No physical transmission, no third-party data, no real-cryptography claim.",
+  "cli_message_roundtrip_exact": true
+}
