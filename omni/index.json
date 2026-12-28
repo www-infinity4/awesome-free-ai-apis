@@ -492,7 +492,7 @@
     "scripts/omni289/omni.py": "f48af2e0aa569105fb45e05a1a44aaf0ae8b7eb0c6482dcc2ac280f2700cf1b6",
     "scripts/omni289/run.py": "89c34f1fd21332c97fbfb041f733581e0fc7bd12cf61cb581dfa6530b8c7a374",
     "scripts/omni289/test_omni.py": "e671380b1ead2738e9ac465ec7c17967432594baf3e77ee39350c0eac2f09bd1",
-    "scripts/purposeful_knowledge_bulk.py": "c4216959d3d193c48ba4ce592258b83e23afc990fa42b20f12127f1e24d103de",
+    "scripts/purposeful_knowledge_bulk.py": "6e99ca9dfa584988b798e445c5ae7afc8a37682f6ca361b96827bc5a6e57a502",
     "scripts/purposeful_knowledge_chat.py": "0b252488e198ff9aeb9ea31a6689710fb480358539d8a0690a05dddc82f3eb57",
     "scripts/purposeful_knowledge_intake.py": "dd848eeb72bc3fcb8989d6ae2c94b25e8206be230a9d03f589dac781089ac2f6",
     "scripts/purposeful_knowledge_learn.py": "4cd8d1bdd8dbb3ad4e95cfb6686a913f9b4a31a4b2af32904ca080370d7c01eb",
