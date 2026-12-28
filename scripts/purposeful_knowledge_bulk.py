@@ -5,12 +5,74 @@ Run from ~/BubblesIntake. No external AI, secrets, private queries or paid APIs.
 import argparse, hashlib, html, importlib.util, json, re, sqlite3, time, tempfile
 from pathlib import Path
 from urllib.error import HTTPError
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
+from urllib.request import Request, build_opener
+from urllib.robotparser import RobotFileParser
+from html.parser import HTMLParser
 
 HOME=Path.home()
 ROOT=HOME/".bubbles-purposeful-intake"
 CONTACT="https://quantaphi.org"
 PROVIDERS=("wikipedia","europepmc","crossref","stackexchange")
+OFFICIAL={
+ "data structure":("Python data structures","https://docs.python.org/3/tutorial/datastructures.html"),
+ "python programming":("Python programming tutorial","https://docs.python.org/3/tutorial/index.html"),
+ "sqlite":("Python SQLite database documentation","https://docs.python.org/3/library/sqlite3.html"),
+ "recursion":("Python recursion limits","https://docs.python.org/3/library/sys.html"),
+ "hash function":("Python hash function documentation","https://docs.python.org/3/library/hashlib.html"),
+ "compression":("Python compression documentation","https://docs.python.org/3/library/zlib.html"),
+ "statistics":("Python statistics documentation","https://docs.python.org/3/library/statistics.html"),
+ "formal language":("Python formal language grammar","https://docs.python.org/3/reference/grammar.html"),
+ "syntax":("Python lexical syntax","https://docs.python.org/3/reference/lexical_analysis.html"),
+ "internet protocol":("Internet protocol RFC 791","https://www.rfc-editor.org/rfc/rfc791.txt"),
+ "http":("HTTP semantics RFC 9110","https://www.rfc-editor.org/rfc/rfc9110.txt"),
+ "tcp":("TCP specification RFC 9293","https://www.rfc-editor.org/rfc/rfc9293.txt"),
+ "udp":("UDP specification RFC 768","https://www.rfc-editor.org/rfc/rfc768.txt"),
+ "dns":("DNS concepts RFC 1034","https://www.rfc-editor.org/rfc/rfc1034.txt"),
+}
+class Paragraphs(HTMLParser):
+    def __init__(self):
+        super().__init__();self.depth=0;self.buf=[];self.paras=[]
+    def handle_starttag(self,tag,attrs):
+        if tag=="p":self.depth+=1
+    def handle_endtag(self,tag):
+        if tag=="p" and self.depth:
+            self.depth-=1
+            if not self.depth:self.paras.append(" ".join("".join(self.buf).split()));self.buf=[]
+    def handle_data(self,data):
+        if self.depth:self.buf.append(data)
+
+def official_fetch(intake,topic):
+    title,url=OFFICIAL[topic]
+    agent="BubblesKnowledgeIntake"
+    opener=build_opener(intake.NoRedirect())
+    def read(u,limit):
+        with opener.open(Request(u,headers={"User-Agent":agent+"/1.0 ("+CONTACT+")"}),timeout=20) as r:
+            raw=r.read(limit+1)
+        if len(raw)>limit:raise ValueError("Official resource exceeds size limit")
+        return raw.decode("utf-8",errors="replace")
+    p=urlsplit(url)
+    robots=RobotFileParser()
+    robots_url=p.scheme+"://"+p.netloc+"/robots.txt"
+    try:robots.parse(read(robots_url,128*1024).splitlines())
+    except HTTPError as e:
+        if e.code!=404:raise
+        robots.parse(["User-agent: *","Disallow:"])
+    if not robots.can_fetch(agent,url):raise ValueError("robots.txt disallows resource")
+    delay=max(2,robots.crawl_delay(agent) or 0)
+    if delay>120:raise ValueError("Source crawl delay exceeds batch limit")
+    time.sleep(delay)
+    body=read(url,2*1024*1024)
+    if url.endswith(".txt"):
+        paras=re.split(r"\n\s*\n",body)
+    else:
+        parser=Paragraphs();parser.feed(body);paras=parser.paras
+    wanted=terms(topic)
+    # Limited excerpts, not full web pages. Retain the link and source.
+    relevant_paras=[" ".join(t.split()) for t in paras if wanted & terms(t)]
+    excerpt=" ".join(relevant_paras)[:350]
+    if len(excerpt)>=80:
+        yield ("Official documentation",url,title,excerpt,"Limited excerpt; source terms and license apply")
 # Public educational topics only. Each line is a separate query.
 TOPICS="""logic
 relation
@@ -280,7 +342,7 @@ def seed(db,vocab):
     jobs=[]
     for topic in dict.fromkeys(norm(t) for t in TOPICS):
         priority=sum(int(vocab.get(w,0)) for w in terms(topic))
-        for provider in PROVIDERS:
+        for provider in PROVIDERS+(("official",) if topic in OFFICIAL else ()):
             jobs.append((topic,provider,priority))
     with db:
         db.executemany("INSERT OR IGNORE INTO bulk_jobs(topic,provider,priority) VALUES(?,?,?)",jobs)
@@ -288,7 +350,9 @@ def seed(db,vocab):
 
 def fetch(intake,topic,provider,get=None):
     get=get or intake.request
-    if provider=="wikipedia":
+    if provider=="official":
+        yield from official_fetch(intake,topic)
+    elif provider=="wikipedia":
         r=get("https://en.wikipedia.org/w/api.php",{"action":"query","generator":"search","gsrsearch":topic,
             "gsrnamespace":0,"gsrlimit":3,"prop":"extracts|info|pageprops","exintro":1,"explaintext":1,
             "exlimit":3,"format":"json","formatversion":2},CONTACT)
@@ -310,18 +374,23 @@ def fetch(intake,topic,provider,get=None):
             if p.get("DOI") and relevant(topic,title,""):
                 yield ("metadata",p["DOI"],title,p.get("publisher",""),str(year or ""))
     elif provider=="stackexchange":
-        # Search technical questions with accepted answers. Import the question,
-        # clearly labelled as a question, not as established knowledge.
         r=get("https://api.stackexchange.com/2.3/search/advanced",{"site":"stackoverflow","q":topic,
-            "accepted":"true","min":2,"sort":"votes","order":"desc","pagesize":3,"filter":"withbody"},CONTACT)
+            "accepted":"true","min":2,"sort":"votes","order":"desc","pagesize":3},CONTACT)
         if r.get("backoff"):
             raise RuntimeError("Provider requested backoff: "+str(r["backoff"]))
-        for p in r.get("items",[]):
-            if p.get("link") and p.get("body") and p.get("title"):
-                owner=(p.get("owner") or {}).get("display_name","unknown")
-                yield ("Stack Overflow question",p["link"],html.unescape(p["title"]),
-                    "Technical question (not an answer): "+intake.plain(p["body"]),
-                    str(p.get("content_license","See source license"))+"; author: "+html.unescape(owner))
+        questions={int(p["accepted_answer_id"]):p for p in r.get("items",[]) if p.get("accepted_answer_id") and p.get("title")}
+        if not questions:return
+        time.sleep(2)
+        ids=";".join(str(i) for i in questions)
+        answers=get("https://api.stackexchange.com/2.3/answers/"+ids,{"site":"stackoverflow","filter":"withbody"},CONTACT)
+        if answers.get("backoff"):raise RuntimeError("Provider requested backoff: "+str(answers["backoff"]))
+        for a in answers.get("items",[]):
+            aid=a.get("answer_id")
+            if aid in questions and a.get("body") and a.get("score",0)>=0:
+                owner=(a.get("owner") or {}).get("display_name","unknown")
+                yield ("Stack Overflow accepted answer","https://stackoverflow.com/a/"+str(aid),
+                    html.unescape(questions[aid]["title"]),intake.plain(a["body"]),
+                    str(a.get("content_license","See source license"))+"; author: "+html.unescape(owner))
     else:
         raise ValueError("Unknown provider")
 
@@ -343,8 +412,8 @@ def store_item(db,intake,topic,item):
     with db:
         if db.execute("SELECT 1 FROM documents WHERE digest=?",(digest,)).fetchone():
             db.execute("INSERT OR IGNORE INTO matches VALUES(?,?)",(topic,digest))
-            if provider=="Stack Overflow question":
-                db.execute("UPDATE documents SET status='technical_question_not_evidence' WHERE digest=?",(digest,))
+            if provider=="Stack Overflow accepted answer":
+                db.execute("UPDATE documents SET status='community_answer_unverified' WHERE digest=?",(digest,))
     return 0,int(added)
 
 def size(path):
@@ -388,7 +457,7 @@ def run(db,intake,path,budget,cap,delay):
                     db.execute("UPDATE bulk_jobs SET next_try=max(next_try,?) WHERE provider=? AND state IN ('queued','retry')",(time.time()+cooldown,provider))
             print(topic,provider,"RETRY/FAILED",str(e)[:150],flush=True)
         time.sleep(delay)
-    print("REQUESTS ATTEMPTED:",requests)
+    print("SOURCE JOBS ATTEMPTED:",requests)
     status(db)
 
 def selftest(intake):
