@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Bubbles bulk public research worker, v1. Python stdlib; uses existing intake.py.
+"""Bubbles bulk public research worker, v2 (parallel retrieval). Python stdlib; uses existing intake.py.
 Run from ~/BubblesIntake. No external AI, secrets, private queries or paid APIs.
 """
 import argparse, hashlib, html, importlib.util, json, re, sqlite3, time, tempfile
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
+from functools import lru_cache
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from urllib.error import HTTPError
 from urllib.parse import quote, urlsplit
 from urllib.request import Request, build_opener
@@ -407,7 +411,7 @@ def store_item(db,intake,topic,item):
         return 0,0
     # Existing storage schema and character-group index remain compatible.
     anchor=max(terms(topic)&terms(title+" "+content),key=len)
-    added=intake.store(db,anchor,item)
+    added=fast_store(db,anchor,item)
     digest=hashlib.sha256((title[:500]+"\n"+content.strip()[:12000]).encode()).hexdigest()
     with db:
         if db.execute("SELECT 1 FROM documents WHERE digest=?",(digest,)).fetchone():
@@ -425,39 +429,116 @@ def status(db):
     print("RESEARCH JOBS:",db.execute("SELECT state,count(*) FROM bulk_jobs GROUP BY state").fetchall())
     print("INTEGRITY:",db.execute("PRAGMA quick_check").fetchone()[0])
 
-def run(db,intake,path,budget,cap,delay):
-    requests=0
-    for _ in range(budget):
-        if size(path)>=cap:
-            print("STOP: storage budget reached");break
-        job=db.execute("SELECT topic,provider,attempts FROM bulk_jobs WHERE state IN ('queued','retry') AND next_try<=? ORDER BY attempts,priority DESC,topic,provider LIMIT 1",(time.time(),)).fetchone()
-        if not job:
-            print("No eligible jobs. Retry jobs may be cooling down.");break
-        topic,provider,attempts=job
-        docs=meta=0;requests+=1
+@lru_cache(maxsize=2048)
+def cached_groups(word):
+    return tuple(sorted({word[i:i+n] for n in range(1,min(5,len(word))+1)
+        for i in range(len(word)-n+1)} | {word}))
+
+def fast_store(db,term,item):
+    provider,url,title,content,license_note=item
+    content=content.strip()[:12000]
+    title=title[:500]
+    if len(content)<80 or not re.search(r"\b"+re.escape(term)+r"\b",title+" "+content,re.I):
+        return False
+    digest=hashlib.sha256((title+"\n"+content).encode()).hexdigest()
+    # One atomic transaction per document, batched index rows.
+    with db:
+        new=db.execute("INSERT OR IGNORE INTO documents VALUES(?,?,?,?,?,?,?,?)",
+            (digest,provider,url,title,content,license_note,datetime.now(timezone.utc).isoformat(),"candidate_unverified")).rowcount
+        db.execute("INSERT OR IGNORE INTO matches VALUES(?,?)",(term,digest))
+        if new:
+            tokens=re.findall(r"[A-Za-z0-9]+(?:[-*][A-Za-z0-9]+)*|[^\w\s]",title+"\n"+content,re.UNICODE)[:2500]
+            db.executemany("INSERT INTO tokens VALUES(?,?,?)",
+                ((digest,i,t) for i,t in enumerate(tokens)))
+            rows=[]
+            for i,t in enumerate(tokens):
+                if len(t)<=80:
+                    rows.extend((g,digest,i) for g in cached_groups(t.casefold()))
+                if len(rows)>=8192:
+                    db.executemany("INSERT INTO groups_index VALUES(?,?,?)",rows)
+                    rows.clear()
+            if rows:db.executemany("INSERT INTO groups_index VALUES(?,?,?)",rows)
+    return bool(new)
+
+def retry_job(db,topic,provider,attempts,e):
+    cooldown=min(86400,300*2**min(attempts,8))
+    text=str(e)
+    if isinstance(e,HTTPError):
+        raw=e.headers.get("Retry-After","")
         try:
-            for item in fetch(intake,topic,provider):
-                if size(path)>=cap:break
-                a,b=store_item(db,intake,topic,item);meta+=a;docs+=b
-            if size(path)>=cap:
-                print("STOP: storage budget reached; job remains resumable");break
-            with db:
-                db.execute("UPDATE bulk_jobs SET state='done',attempts=attempts+1,note=? WHERE topic=? AND provider=?",
-                    (f"new_docs={docs} new_metadata={meta}",topic,provider))
-            print(topic,provider,"NEW DOCS",docs,"METADATA",meta,flush=True)
-        except (OSError,ValueError,KeyError,TypeError,RuntimeError) as e:
-            cooldown=min(86400,300*2**min(attempts,8))
-            if isinstance(e,HTTPError) and e.code==429:
-                raw=e.headers.get("Retry-After","")
-                if raw.isdigit():cooldown=max(cooldown,int(raw))
-            with db:
-                db.execute("UPDATE bulk_jobs SET state=?,attempts=attempts+1,next_try=?,note=? WHERE topic=? AND provider=?",
-                    ("failed" if attempts>=4 else "retry",time.time()+cooldown,str(e)[:200],topic,provider))
-                if isinstance(e,HTTPError) and e.code in (429,503) or "backoff" in str(e).lower():
-                    db.execute("UPDATE bulk_jobs SET next_try=max(next_try,?) WHERE provider=? AND state IN ('queued','retry')",(time.time()+cooldown,provider))
-            print(topic,provider,"RETRY/FAILED",str(e)[:150],flush=True)
-        time.sleep(delay)
-    print("SOURCE JOBS ATTEMPTED:",requests)
+            seconds=int(raw) if raw.isdigit() else (parsedate_to_datetime(raw)-datetime.now(timezone.utc)).total_seconds()
+            cooldown=max(cooldown,seconds)
+        except (ValueError,TypeError,OverflowError):pass
+    if "backoff" in text.lower():
+        m=re.search(r"backoff:\s*(\d+)",text,re.I)
+        if m:cooldown=max(cooldown,int(m.group(1)))
+    until=time.time()+cooldown
+    with db:
+        db.execute("UPDATE bulk_jobs SET state=?,attempts=attempts+1,next_try=?,note=? WHERE topic=? AND provider=?",
+            ("failed" if attempts>=4 else "retry",until,text[:200],topic,provider))
+        if (isinstance(e,HTTPError) and e.code in (429,503)) or "backoff" in text.lower():
+            db.execute("UPDATE bulk_jobs SET next_try=max(next_try,?) WHERE provider=? AND state IN ('queued','retry')",(until,provider))
+
+def run(db,intake,path,budget,cap,delay,fetcher=None):
+    # At most one outstanding job per source. Only main thread touches SQLite.
+    # API backoff and a minimum interval per source remain enforced.
+    fetcher=fetcher or fetch
+    providers=PROVIDERS+("official",)
+    busy={}; ready={p:0.0 for p in providers}
+    submitted=finished=0
+    started=time.monotonic(); last_report=started
+    pool=ThreadPoolExecutor(max_workers=len(providers))
+    try:
+        while True:
+            full=size(path)>=cap
+            now=time.monotonic()
+            if not full and submitted<budget:
+                for provider in providers:
+                    if submitted>=budget:break
+                    if provider in {v[1] for v in busy.values()} or now<ready[provider]:continue
+                    job=db.execute("SELECT topic,provider,attempts FROM bulk_jobs WHERE provider=? AND state IN ('queued','retry') AND next_try<=? ORDER BY attempts,priority DESC,topic LIMIT 1",
+                        (provider,time.time())).fetchone()
+                    if not job:continue
+                    topic,provider,attempts=job
+                    future=pool.submit(lambda t,p:list(fetcher(intake,t,p)),topic,provider)
+                    busy[future]=job;submitted+=1
+                    print("FETCH",submitted,topic,provider,flush=True)
+            if not busy:
+                if full or submitted>=budget:break
+                if not db.execute("SELECT 1 FROM bulk_jobs WHERE state IN ('queued','retry') AND next_try<=? LIMIT 1",(time.time(),)).fetchone():break
+                time.sleep(0.2);continue
+            done,_=wait(tuple(busy),timeout=0.5,return_when=FIRST_COMPLETED)
+            for future in done:
+                topic,provider,attempts=busy.pop(future)
+                ready[provider]=time.monotonic()+delay
+                docs=meta=0
+                try:
+                    items=future.result()
+                    if size(path)>=cap:continue
+                    interrupted=False
+                    for item in items:
+                        if size(path)>=cap:interrupted=True;break
+                        a,b=store_item(db,intake,topic,item);meta+=a;docs+=b
+                    if not interrupted:
+                        with db:
+                            db.execute("UPDATE bulk_jobs SET state='done',attempts=attempts+1,note=? WHERE topic=? AND provider=?",
+                                (f"new_docs={docs} new_metadata={meta}",topic,provider))
+                    finished+=1
+                    print("INDEX",finished,topic,provider,"NEW DOCS",docs,"METADATA",meta,flush=True)
+                except (OSError,ValueError,KeyError,TypeError,RuntimeError) as e:
+                    retry_job(db,topic,provider,attempts,e)
+                    finished+=1
+                    print("RETRY/FAILED",topic,provider,str(e)[:150],flush=True)
+            now=time.monotonic()
+            if now-last_report>=10:
+                print("PROGRESS",finished,"finished",len(busy),"fetching",round(now-started,1),"seconds",flush=True)
+                last_report=now
+        if size(path)>=cap:print("STOP: storage target reached; unfinished jobs preserved")
+    except KeyboardInterrupt:
+        print("\nSTOP: committed documents retained; unfinished jobs resumable",flush=True)
+    finally:
+        pool.shutdown(wait=True,cancel_futures=True)
+    print("SOURCE JOBS STARTED:",submitted,"FINISHED:",finished,"SECONDS:",round(time.monotonic()-started,2))
     status(db)
 
 def selftest(intake):
@@ -480,7 +561,16 @@ def selftest(intake):
         assert db.execute("SELECT count(*) FROM groups_index").fetchone()[0]>0
         assert db.execute("PRAGMA quick_check").fetchone()[0]=="ok"
         db.close()
-    print("PASS: 12 offline checks; no live network")
+    # Compare the new batched index against the original implementation.
+    with tempfile.TemporaryDirectory() as d:
+        a=intake.connect(Path(d)/"old.db")
+        b=intake.connect(Path(d)/"new.db")
+        item=("Wikipedia","https://example.org","Binary arithmetic","Binary arithmetic uses digits 0 and 1, symbols + and * and a*b. "*4,"test")
+        assert intake.store(a,"binary",item)==fast_store(b,"binary",item)
+        for table in ("tokens","groups_index","matches"):
+            assert set(a.execute("SELECT * FROM "+table))==set(b.execute("SELECT * FROM "+table))
+        a.close();b.close()
+    print("PASS: original offline checks plus 4 batched-index equivalence checks; no live network")
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
