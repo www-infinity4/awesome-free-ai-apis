@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 506,
+      "files": 507,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -206,6 +206,7 @@
     "dark side AI": "53481936db6e12ddb2368c634b430f9b18a8d03a57ba870c707ba6babf6c5107",
     "data transfer": "e955f7e87e515e4e4e8fe54d005b6f9c161166f08492068e1dbf9c91094083ab",
     "data/Big House AI": "b0b77d2ce441a5955952d60c8efe9273c69ba733e827d91de6195e8eceb2056c",
+    "data/H³": "9b1d3b4d3405b29a7f7e13c478d843f0e3560a9c25036746cfbd5e396d2f9e5f",
     "data/best-picks.json": "a56bde73b91ff7a653c43fcd695ba42fb0c0a3059d7dfdad0e4074afd5472d20",
     "data/changes.json": "5ed2fa989d5b6e2daa9e3f80829d44f20ea9c853813bf922d38a1d24050e71d2",
     "data/coding-tools.json": "e035a75db3434be0d27f97a621921c120d72c84f0fc1f3dd7710626c9b25fb91",
