@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 503,
+      "files": 504,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -165,6 +165,7 @@
     "README.template.md": "a8b467abfb89dc77570ebaa2144d25e9be70b665702d55a9a70ccb86fd53e2dd",
     "ROI": "7e1917c8e89101fa0ff3ee2fb5e030e675747a8cba0a403a0a1f3e8882b8a331",
     "Repo Builder AI": "7dbc03824b1e9eaf7754401278bb873e33d357427f7578e996599e1c68443244",
+    "Robot 3D Printer": "f48a455eca50964f28edc4e0d3da6c71c383bfbb53497a3b2d9749b24b9e8a00",
     "Seven AI": "b7ca667b125437832b23c19415b94e04f45064bb66e440dda849af4f80ebfeab",
     "Shooting Star AI": "5834f25adfc17761147b4caf80c494c447bd80ee4373a928b4ae398f67c86513",
     "ShopLC AI": "330535531952e4d7084cf8fbb0c87b49dc2cb593039ff30944ac4ce3390fe413",
