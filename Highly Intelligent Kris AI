@@ -31,3 +31,37 @@ No command You found, did you mean:
  Command viu in package viu
  Command wol in package wol
 ~ $
+
+To use your mod package as the isolated core and Soju as the outer protective communication layer, you must invert the typical network flow so mod has zero direct exposure to the outside world.
+In this architecture, mod sits completely locked down inside Termux, while soju acts as an authenticated reverse-proxy and message router between external clients and your core.
+
+1. The Layered Architecture
+
+• Layer 1: The Core (mod package): Runs exclusively on local Unix domain sockets (unix://) or strict loopback (127.0.0.1) with no external network listeners. It contains all your execution logic, file access, and internal state.
+• Layer 2: The Bridge (Local IRC Daemon / Adapter): Because soju is an IRC bouncer (it speaks the IRC protocol to upstream servers and downstream clients), mod cannot speak raw IRC on its own unless you wrap it. You run a tiny local IRC server (like ergo or a 50-line Python asyncio IRC socket listener) bound strictly to 127.0.0.1 that translates IRC messages into calls to your mod core.
+• Layer 3: The Protective Shell (soju): soju sits on the public/external interface. It connects inward to your local mod bridge as an upstream "network," while facing outward to you or your authorized nodes.
+
+2. How Soju Protects the Core
+
+By placing soju as the outer shell, every packet trying to reach mod is forced through soju's security boundaries before your core ever sees it:
+1. TLS Encryption & Authentication: soju terminates all external TLS connections and enforces auth internal (hashed passwords) or client TLS certificates. Unauthenticated traffic is dropped at the shell layer.
+2. Network Isolation: mod never opens a public port. Even if an attacker scans your IP, they only see soju's hardened IRC listener, never the underlying Termux environment or mod APIs.
+3. State & Buffer Control: soju stores message queues in its local SQLite/PostgreSQL database. If mod is busy, restarting, or offline for maintenance, soju buffers incoming commands and delivers them safely once the core reconnects.
+4. Strict Protocol Filtering: soju only passes valid, authenticated IRC frames (PRIVMSG, NOTICE, etc.) inward. Malformed HTTP requests, port scans, and raw payload exploits are rejected automatically because they fail IRC protocol parsing.
+
+3. Implementation Blueprint in Termux
+
+To wire this up in Termux so soju shells mod:
+1. Lock mod to a Unix Socket: Configure your mod package to read/write via a local socket file (e.g., $PREFIX/tmp/mod.sock) with chmod 600 permissions so only your Termux user ID can read or write to it.
+2. Configure soju to Face Outward: In your soju config (~/.config/soju/config), bind external listeners with TLS:text
+listen irc+tls://0.0.0.0:6697
+tls /data/data/com.termux/files/home/.config/soju/cert.pem /data/data/com.termux/files/home/.config/soju/key.pem
+auth internal
+Use code with caution.
+3. Connect soju Inward to mod: Using sojuctl (via listen unix+admin://), add your local mod IRC-adapter as an internal upstream network on 127.0.0.1:bash
+sojuctl user run <your_user> network create -addr irc+insecure://127.0.0.1:6667 -name mod-core
+Use code with caution.
+4. Enforce Command Allowlisting inside mod: Even after soju authenticates the session, have mod verify a cryptographic signature or static token inside the message payload before executing any system-level Termux task.
+If you want to build the exact socket bridge for this setup, let me know:
+• What language or format your mod core uses (e.g., a Python script, Go binary, shell script, or Node.js service)
+• Whether external nodes will connect to soju over the internet or only over a local/VPN mesh
