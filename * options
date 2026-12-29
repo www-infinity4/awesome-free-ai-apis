@@ -23,7 +23,17 @@ No command c found, did you mean:
  Command cu in package uucp
  Command X in package xorg-server from the x11-repo repository
 ~/BubblesVault $
-
+o command blh found, did you mean:
+ Command bsh in package beanshell
+~ $ i0pi
+No command i0pi found, did you mean:
+ Command cppi in package cppi
+ Command i2pd in package i2pd
+ Command inxi in package inxi
+ Command ip in package iproute2
+ Command icp in package renameutils
+ Command napi in package turbopack
+~ $
 Command fiwalk in package sleuthkit
 ~ $ x bao
 No command x found, did you mean:
