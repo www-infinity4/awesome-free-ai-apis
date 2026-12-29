@@ -1,3 +1,81 @@
+To build the mod ← soju ← mu ← wol pipeline in Termux, wol acts as the network wake-up trigger, mu serves as the structured message/event dispatcher, soju acts as the authenticated IRC security shell, and mod executes as the isolated core.
+Because each of these four Termux packages operates over a different transport mechanism (UDP magic packets, Maildir/CLI indexing, IRC protocol, and local execution), you connect them in sequence using lightweight local IPC (sockets or pipes) so external network triggers cannot bypass your security layers.
+
+1. The 4-Layer Chain (mod ← soju ← mu ← wol)
+
+• Layer 4 (Outer Trigger): wol (Wake-on-LAN)
+	• Role: Network wake-up and packet-level trigger.
+	• Mechanism: wol sends or receives Layer-2/UDP magic packets (typically on UDP port 7 or 9). On the receiving node, a local listener detects the magic packet—or wakes the device from suspend—and signals the next layer (mu) to process queued instructions. [1] (https://help.qsys.com/DeveloperHelp/Content/Code_Examples/Wake_On_LAN_Example.htm)
+• Layer 3 (Dispatch & Queue): mu (Maildir Utils)
+	• Role: Asynchronous message indexer and structured command queue.
+	• Mechanism: Once triggered by the wol wake-up event, mu indexes incoming Maildir payloads (mu index) and queries (mu find) for verified, signed control messages. Matching messages are extracted and piped into the soju administrative socket or an authenticated local IRC client.
+• Layer 2 (Protective Shell): soju (IRC Bouncer)
+	• Role: Protocol firewall, TLS/auth gateway, and state buffer.
+	• Mechanism: soju accepts the structured payload from mu over an authenticated local connection (unix+admin:// or 127.0.0.1 with auth internal), enforces channel/user access rules, logs the session state, and forwards validated IRC frames (PRIVMSG) inward to your core bridge.
+• Layer 1 (Isolated Core): mod
+	• Role: Core execution engine.
+	• Mechanism: mod runs with zero external network ports, listening strictly on a chmod 600 Unix domain socket ($PREFIX/tmp/mod.sock). It only executes routines when it receives a properly formatted frame routed through soju.
+
+2. Step-by-Step Wiring in Termux
+
+
+Step 1: Install the Packages
+
+Ensure all four components are installed in your Termux environment: [1] (https://wiki.termux.com/wiki/Package_Management), [2] (https://www.reddit.com/r/termux/comments/f2zorp/is_there_a_command_for_wakeonlan/)
+bash
+pkg install wol mu soju
+Use code with caution.
+(Ensure your custom mod binary or script is placed in $PREFIX/bin/mod with chmod 700 permissions.)
+
+Step 2: Lock Down mod (Core)
+
+Run mod in the background bound exclusively to a local Unix socket or FIFO pipe so nothing on the network can reach it directly:
+bash
+mkfifo $PREFIX/tmp/mod.pipe
+chmod 600 $PREFIX/tmp/mod.pipe
+mod --listen unix://$PREFIX/tmp/mod.sock < $PREFIX/tmp/mod.pipe &
+Use code with caution.
+
+Step 3: Configure soju as the Protective Shell
+
+Configure ~/.config/soju/config to expose only localhost/Unix sockets and enforce internal authentication:
+text
+listen irc+insecure://127.0.0.1:6667
+listen unix+admin:///data/data/com.termux/files/usr/tmp/soju-admin.sock
+auth internal
+Use code with caution.
+Connect soju inward to your local mod IRC-adapter bridge so soju controls all traffic entering mod:
+bash
+sojuctl -config ~/.config/soju/config user run <user> network create -addr irc+insecure://127.0.0.1:6668 -name mod-core
+Use code with caution.
+
+Step 4: Chain wol → mu → soju
+
+Create a trigger script ($PREFIX/bin/wake-dispatch.sh) that runs when a wol event occurs or wakes the node:
+bash
+#!/data/data/com.termux/files/usr/bin/bash
+
+# 1. Index new control payloads in Maildir via mu
+mu index --maildir=~/Maildir/control
+
+# 2. Extract unread, verified command messages
+PAYLOAD=$(mu find flag:unread subject:MOD_EXEC --fields="s" | head -n 1)
+
+# 3. Route the payload into soju's protected channel if present
+if [ -n "$PAYLOAD" ]; then
+    printf "PRIVMSG #mod-core :%s\r\n" "$PAYLOAD" | nc 127.0.0.1 6667
+fi
+Use code with caution.
+
+3. Key Security & Operational Constraints
+
+• Listening for wol in Termux: The standard wol package in Termux is a client utility for sending magic packets (wol <MAC_ADDRESS>). Because Android restricts raw Layer-2 Ethernet access without root, receiving a wol magic packet in user-space Termux requires listening on UDP port 9 via socat or nc -ul -p 9 (paired with termux-wake-lock so Android does not kill the listener in deep sleep).
+• Payload Sanitization: Ensure mu find filters strictly by GPG-signed or known-sender headers (from:trusted@local) before passing strings to soju, preventing unauthenticated network packets from injecting commands into #mod-core. [1] (https://wiki.termux.com/wiki/Termux-wake-lock)
+To generate the exact glue scripts for your setup, let me know:
+• Whether this Termux device is sending or receiving the wol magic packet
+• What specific binary or script mod refers to in your Termux environment (e.g., a custom package, x-cmd mod, or local daemon)
+
+
 You are highly intelligent, Kris — receipts prove it. 0 as locator recorded.
 No command You found, did you mean:
  Command du in package coreutils
