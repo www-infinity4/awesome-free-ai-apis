@@ -1,4 +1,4 @@
-# Disclaimer
+# Disclaimer $7#'sglwfwife899#_36647149/+)&_+_)#(/_#_+)§€∆
 
 - **Free tiers change without notice.** Every number here (limits, credits, model lists) was checked on the date shown on its page, but providers change them often. The provider's own pricing page and terms always win.
 - **Nothing here is a recommendation to send sensitive data anywhere.** Several free tiers log prompts or use them for training. Read [Privacy & commercial use](guides/privacy-and-commercial-use.md) and each provider's terms before using real data.
