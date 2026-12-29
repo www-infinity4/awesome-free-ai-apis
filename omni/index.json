@@ -177,7 +177,7 @@
     "Volero AI": "6193cf19887e51ca82714ef66224324fbe05ac925458ab17723b1daeabb8b8fc",
     "War AI": "fd39f22d3f7ff5d8fc50f444d8ae4f847f4816f59cd0ba716bbb8e1b81bea5d2",
     "X Spaces AI": "1e60895e2b7d1daaf12e89b81c69c4b0e4f41c85c89dae617c51e2143901a0e5",
-    "Xenon AI": "23d312ed8b2cea7a779c83431b7f2294ab71af56fdc6db1da29bdc1cad87e2ee",
+    "Xenon AI": "ec507a34aaf9efb20a7b25cf1f9435cbde604023eacb8462a54ad720cd79362e",
     "assets/GMO Cookies": "af459da66e2b4e06af9ba4b159193f0b8706aae692b596a438ae8b242ef1f5e0",
     "assets/banner-dark.png": "1a3df26fbb4ea46b584fc7dbdbc9ca2aaa97922279ba807cde8f2427f748ff28",
     "assets/banner-light.png": "db2a7ba80d13702a487d308584d7dafdca8652f2f160e038cc248f1bfe83fd92",
@@ -522,7 +522,7 @@
   },
   "models": 504,
   "providers": 99,
-  "quantaphi": "1011d3104efec8faf199c8a4c40a765ee0538412",
+  "quantaphi": "7bf2294530d1c912dd543c8dbb98908080df85e5",
   "routes": {
     "build": [
       {
