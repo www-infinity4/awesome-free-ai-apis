@@ -12,6 +12,17 @@ No command c found, did you mean:
  Command tc in package iproute2
  Command k in package kona
  Command mc in package mc
+
+bb
+No command bb found, did you mean:
+ Command ab in package apache2
+ Command bc in package bc
+ Command bk in package bk
+ Command bbc in package flang
+ Command pb in package pb
+ Command ebb in package texlive-bin
+~ $
+
  Command lc in package mono
  Command sc in package n-t-roff-sc
  Command nc in package netcat-openbsd
