@@ -24,7 +24,25 @@ No command c found, did you mean:
  Command X in package xorg-server from the x11-repo repository
 ~/BubblesVault $
 
-
+Command fiwalk in package sleuthkit
+~ $ x bao
+No command x found, did you mean:
+ Command [ in package coreutils
+ Command dx in package dx
+ Command fx in package fx
+ Command hx in package helix
+ Command k in package kona
+ Command lx in package lux-cli
+ Command ex in package neovim-nightly,neovim
+ Command nx in package nxengine from the x11-repo repository
+ Command o in package orbiton
+ Command q in package q-dns-client
+ Command ex in package vim
+ Command ex in package vim-gtk from the x11-repo repository
+ Command xh in package xh
+ Command X in package xorg-server from the x11-repo repository
+ Command xz in package xz-utils
+~ $
 
 
 
