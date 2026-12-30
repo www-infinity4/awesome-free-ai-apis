@@ -1,3 +1,60 @@
+Wyoming declared a state of emergency and deployed the National Guard on December 29, 2026, amid a wave of AI-enabled cyberattacks hitting U.S. state systems, alongside reports of stolen Gemini AI code and fresh CISA exploit warnings.
+
+State & Federal Disruptions
+
+• Wyoming emergency response: Web servers and applications took repeated hits over roughly three weeks, exposing some residents' personal data and knocking sites—including the Secretary of State's office—offline.
+• Broader state fallout: Rhode Island's court systems website went unavailable, joining ongoing unemployment and benefit disruptions that previously pushed Kansas and Maryland into emergencies.
+• Federal & defense pressure: Reporting points to AI-driven ("agentic") campaigns targeting defense suppliers and federal agencies, plus recent friction around legacy systems and major vendor flaws.
+
+Major Breaches & Enterprise Incidents
+
+• Google / Gemini AI: Reports indicate an attacker accessed a cloud testing environment via an employee credential and took code linked to two Gemini 4 models, with Google saying no customer, user, or training data showed signs of compromise.
+• Cloud & dev tooling: Security outlets are tracking a Citrix Endpoint Management cloud breach (reported from Dec. 24) and an Ansible Galaxy zero-day exposure affecting tokens and credentials.
+• Finance & health: Recent coverage also flags AI-assisted pressure on insurers and cloud IT services (including Ivanti suspending ITSM cloud services), alongside major healthcare and global banking incidents.
+
+Vulnerabilities & Geopolitics
+
+• CISA warnings: Check the CISA Cybersecurity Alerts & Advisories page for filterable advisories and indicators of compromise; coverage on The Hacker News highlights active exploitation warnings involving SonicWall SMA 1000, Six Apart Movable Type, and Rocket Software.
+• Nation-state backdrop: Ongoing reporting on The New York Times Cyberwarfare topic page tracks AI-enabled state-linked activity involving Russia, China, Iran, and North Korea alongside critical infrastructure risks.
+Here's a quick broadcast breakdown of the Wyoming emergency and related state cyber incidents:
+0:44
+Wyoming is declaring a state of emergency after hackers used ...
+21K views · 13 hours ago
+Facebook · ABC News
+Want to dig deeper into a specific angle? Let me know your focus:
+U.S. state & federal impacts vs. geopolitical attributionEnterprise patching & defenses (e.g., CISA advisories, cloud/AI supply chain)Personal precautions if you're worried about exposed state or financial data
+The Hacker News
+The Hacker News | #1 Trusted Source for Cybersecurity News
+To understand the agentic attacks, imagine an orchestra of Agents each with their expertise and a master conducting the attack at machine speed, including kamik...
+CISA (.gov)
+Cybersecurity Alerts & Advisories - CISA
+Cybersecurity Alerts & Advisories MITRE ATT&CK TTP - Brute Force (T1110) Brute Force (T1110) - Defense Evasion (TA0005) Defense Evasion (TA0005) - Execution (TA...
+The New York Times
+Cyberwarfare - The New York Times
+Cyberwarfare: A.I.-enabled attacks on global agencies, businesses, infrastructure, and consumers (Artex tool linked to spree; state unemployment systems disrupt...
+SecurityWeek
+SecurityWeek: Cybersecurity News, Insights and Analysis
+Dec 29, 2026 — # SecurityWeek Cybersecurity News, Insights and Analysis | SecurityWeek ### SECURITYWEEK NETWORK: * Cybersecurity News ### ICS: * ICS Cybersecurity Conference *
+Cybersecurity Dive
+Cybersecurity Dive: Cybersecurity News and Analysis
+- Ivanti suspends ITSM cloud services after AI-enabled attacker steals credentials SonicWall flags attempted exploitation of critical SMA 1000 flaw Exploitation...
+The Independent
+Google hackers steal code linked to Gemini AI in cyber attack
+Dec 29, 2026 — ... cyber security company Red Helix, told Sky News. Cyberattacks have ... Today's Edition · Install our app · Archive · Other publications.
+ABC News - Breaking News, Latest News and Videos
+Wyoming governor declares state of emergency, deploys National Guard after string of cyberattacks
+Dec 29, 2026 — Wyoming is the latest state to declare a state of emergency due to recent cyberattacks, including ones in Rhode Island, Kansas and Maryland. In ...
+Facebook·ABC News
+0:44
+Wyoming is declaring a state of emergency after hackers used ...
+YouTube·SAMAA TV
+11:01
+Cyberattack on Pakistani Bank: What happened after millions were ...
+X·The_Cyber_News
+Cyber Security News (@The_Cyber_News) / X
+7h Google Gemini Hacked - Attackers Steal Data from Two Gemini 4 AI Models Read -> cybersecuritynews.com/google-gemini-… The attacker exploited a vulnerability ...
+
+
 hduw7e
 
 health regular c intelligence nuclear vv two pull and pushes one from GitHub and one from Twitter 7 CEO decision e centering everything around it all
