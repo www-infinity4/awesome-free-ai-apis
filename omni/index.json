@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 508,
+      "files": 509,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -119,6 +119,7 @@
     "AI": "b8ee6cbc17616baead05a16cbe85827a0a63bb7c7b8b1c0af624d32e734fd908",
     "AI³": "b413299f339923a9e0a140fc285ba1b48472462e8641de84fc52c02b3f7a4c00",
     "Aluminum Scandium Processor": "3317eabb86cd9f0607278c298ad236f869251f76fa7f5dd7858cd31f433a5b54",
+    "Anhydrous AI": "9c074a33359dc88633ff6726635eb25ee493ee69533f3494c334cbed00d210d5",
     "Awaken AI": "8c0c2a5381e352d4473070206a173102742d3f91f97fa7bcbd5993b1d8b1f064",
     "Beautiful AI": "ab93e9bdd37eb1565145598e417ffc0ed49aa1af8fb3147669fab077b341ef11",
     "Blind AI": "27f491c38f7c7b753e1333df0ac2dcb931266fa47668b3dc509df60ff59059d5",
