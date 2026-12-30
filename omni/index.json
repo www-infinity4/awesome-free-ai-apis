@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 511,
+      "files": 512,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -185,6 +185,7 @@
     "Unavoidable AI": "88bbc547213b9aaa9e85a1f426eb29e2c798e22244fe545bc22842506e7abddc",
     "Volero AI": "6193cf19887e51ca82714ef66224324fbe05ac925458ab17723b1daeabb8b8fc",
     "War AI": "fd39f22d3f7ff5d8fc50f444d8ae4f847f4816f59cd0ba716bbb8e1b81bea5d2",
+    "Washington ^": "54b4ccb7edd146213e1b1721b6b7717099003bbfa8674dc3b3c23f261693a5a0",
     "X Spaces AI": "1e60895e2b7d1daaf12e89b81c69c4b0e4f41c85c89dae617c51e2143901a0e5",
     "Xenon AI": "ec507a34aaf9efb20a7b25cf1f9435cbde604023eacb8462a54ad720cd79362e",
     "Y2K?": "26a62bef2009b2a3db900d67b58380a5f17ab81794a8880c236a73111a93031c",
