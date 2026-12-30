@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 510,
+      "files": 511,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -122,6 +122,7 @@
     "Anhydrous AI": "9c074a33359dc88633ff6726635eb25ee493ee69533f3494c334cbed00d210d5",
     "Awaken AI": "8c0c2a5381e352d4473070206a173102742d3f91f97fa7bcbd5993b1d8b1f064",
     "Beautiful AI": "ab93e9bdd37eb1565145598e417ffc0ed49aa1af8fb3147669fab077b341ef11",
+    "Bernie's Bomb Shelter": "dadc4d60b68f0232f7c85a8c8a1cb82933624cbe451d9e7075539742dbeccdad",
     "Blind AI": "27f491c38f7c7b753e1333df0ac2dcb931266fa47668b3dc509df60ff59059d5",
     "Blizzard head AI": "97be6e364a2af879b92d532a8724e0d89905b24626bf5146ff16dde724c3f164",
     "Bubbles AI": "45b28074885a0de5ab83b3e86de6b436ec4b209d4d4bba0ce6e763cc66106da2",
