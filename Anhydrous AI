@@ -1,0 +1,98 @@
+Anhydrous AI is a local-first, low-power personal AI architecture designed to run dry—without constant cloud connectivity, streaming APIs, or bloated dependencies—that activates and expands ("hydrates") when supplied with fresh data, user input, or external compute.
+
+Core Architecture Concept
+
+Instead of relying on continuous server power and real-time internet access, Anhydrous AI operates in two distinct states:
+
+State	Operational Mode	Resource Footprint	Capabilities
+Anhydrous (Dormant / Dry)	Offline, local-only, event-driven	Minimal CPU/RAM; zero network I/O	Indexed SQLite search, rule-based routing, cached responses, local queue capture
+Hydrated (Active / Fueled)	Triggered by "water" (new data, power, sync window, or user prompt)	High burst compute; temporary network or local LLM execution	Batch inference, memory consolidation, index rebuilding, task execution
+
+Core Architecture ConceptExport to Sheets
+
+System Blueprint & Build Plans
+
+
+1. The Desiccated Core (Local Storage & State)
+
+• Engine: SQLite with full-text search (FTS5) and vector extensions (sqlite-vec) to keep knowledge compact and queryable without a running server.
+• Payload Format: Plain-text Markdown files and compressed JSON/SQLite snapshots that require zero background daemons.
+• Queue System: An append-only intake.db table that captures user requests, sensor notes, or voice memos while offline ("parched").
+
+2. The "Water" Triggers (Hydration Layer)
+
+Define clear input channels that wake the system up and feed it what it needs to compute:
+• Data Hydration: Dropping new files, scraped pages, or logs into an intake folder triggers a one-shot indexing script.
+• Power/Network Hydration: When the device connects to charging power or Wi-Fi, a scheduler drains the offline queue and runs heavier local models (e.g., via llama.cpp or Ollama).
+• User Prompt Hydration: Interactive terminal or lightweight UI queries spin up the inference runner for a single turn, then immediately unload weights from memory to return to a dry state.
+
+3. Execution Pipeline (Termux / Android / Linux Friendly)
+
+1. Capture (Dry): User logs a query or note via a shell alias or shortcut; script writes to SQLite and exits in milliseconds.
+2. Check Hydration State: A lightweight watcher checks battery level, thermal state, and pending queue size.
+3. Rehydrate & Process: If conditions are met, the runner loads a quantized GGUF model, processes the queued tasks in a single batch, updates the knowledge index, and writes results to an outbox directory.
+4. Desiccate: All model processes terminate cleanly, freeing RAM and battery until the next hydration event.
+
+Minimal Starter Implementation (Python + SQLite)
+
+python
+import sqlite3
+import subprocess
+import sys
+from datetime import datetime
+
+DB_PATH = "anhydrous_core.db"
+
+def init_db():
+    with sqlite3.connect(DB_PATH) as conn:
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS queue (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                prompt TEXT NOT NULL,
+                status TEXT DEFAULT 'parched',
+                response TEXT,
+                created_at TEXT
+            )
+        """)
+
+def capture_dry(prompt: str):
+    with sqlite3.connect(DB_PATH) as conn:
+        conn.execute(
+            "INSERT INTO queue (prompt, created_at) VALUES (?, ?)",
+            (prompt, datetime.utcnow().isoformat())
+        )
+    print("Stored in dry queue. Waiting for hydration.")
+
+def hydrate(model_cmd: str):
+    with sqlite3.connect(DB_PATH) as conn:
+        rows = conn.execute("SELECT id, prompt FROM queue WHERE status = 'parched'").fetchall()
+        for row_id, prompt in rows:
+            result = subprocess.run(
+                [model_cmd, prompt],
+                capture_output=True,
+                text=True
+            )
+            conn.execute(
+                "UPDATE queue SET status = 'hydrated', response = ? WHERE id = ?",
+                (result.stdout.strip(), row_id)
+            )
+    print(f"Hydrated {len(rows)} items and returned to dormant state.")
+
+if __name__ == "__main__":
+    init_db()
+    if len(sys.argv) > 1 and sys.argv[1] == "--hydrate":
+        hydrate("echo")
+    elif len(sys.argv) > 1:
+        capture_dry(" ".join(sys.argv[1:]))
+Use code with caution.
+
+Practical Safeguards
+
+• Thermal & Battery Throttling: Prevent hydration runs when battery drops below a set threshold (e.g., 25%) so the device stays responsive.
+• Atomic Commits: Always write batch outputs to a temporary file before swapping into the main index to avoid corruption if power cuts mid-hydration.
+• Deduplication: Hash incoming prompts before queuing so repeated offline entries don't waste compute when hydrated.
+To tailor the build plans further, let me know:
+• Target hardware (Android via Termux, Raspberry Pi, or desktop Linux)
+• Primary "water" source (local GGUF models, sensor feeds, web scrapes, or manual notes)
+• Preferred interface (CLI script, background daemon, or mobile shortcut)
+I can generate the exact directory layout, runner scripts, and automation triggers for your setup.
