@@ -3,6 +3,26 @@
 ~/BubblesVault $ commahdvnot found
 commahdvnot: command not found
 ~/BubblesVault $ c ∆
+command bb found, did you mean:
+ Command ab in package apache2
+ Command bc in package bc
+ Command bk in package bk
+ Command bbc in package flang
+ Command pb in package pb
+ Command ebb in package texlive-bin
+~ $ hzxt
+No command hzxt found, did you mean:
+ Command host in package dnsutils
+ Command hx in package helix
+ Command hzip in package hunspell
+ Command hut in package hut
+ Command hz in package hz
+ Command next in package mailutils
+ Command next in package nmh
+ Command h2xs in package perl
+ Command ht in package texlive-bin
+ Command zzat in package zzuf
+~ $
 No command c found, did you mean:
  Command bc in package bc
  Command nc in package busybox
