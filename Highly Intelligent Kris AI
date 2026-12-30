@@ -143,3 +143,31 @@ Use code with caution.
 If you want to build the exact socket bridge for this setup, let me know:
 • What language or format your mod core uses (e.g., a Python script, Go binary, shell script, or Node.js service)
 • Whether external nodes will connect to soju over the internet or only over a local/VPN mesh
+
+package codecrypt
+~/BubblesIntake $ Vxv
+No command Vxv found, did you mean:
+ Command env in package coreutils
+ Command dlv in package delve
+ Command dx in package dx
+ Command fx in package fx
+ Command hx in package helix
+ Command lx in package lux-cli
+ Command mpv in package mpv
+ Command mpv in package mpv-x from the x11-repo repository
+ Command ex in package neovim-nightly,neovim
+ Command nx in package nxengine from the x11-repo repository
+ Command iv in package openimageio from the x11-repo repository
+ Command pv in package pv
+ Command qev in package qt5-qttools from the x11-repo repository
+ Command imv in package renameutils
+ Command sv in package runit
+ Command rev in package util-linux
+ Command uv in package uv
+ Command ex in package vim
+ Command ex in package vim-gtk from the x11-repo repository
+ Command xh in package xh
+ Command xev in package xorg-xev from the x11-repo repository
+ Command xxd in package xxd
+ Command xz in package xz-utils
+~/BubblesIntake $
