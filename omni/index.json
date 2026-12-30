@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 509,
+      "files": 510,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -177,6 +177,7 @@
     "Snitches AI": "1865f9a52b6e14264f89b79d201936800b7cbdf04caeeb2870baaf12deb200fa",
     "Speed Hero AI": "10656a12b2fae122f70615364d9edde28d0aeffad8436e90749db8be1bc9e0dd",
     "Tech AI": "334359b90efed75da5f0ada1d5e6b256f4a6bd0aee7eb39c0f90182a021ffc8b",
+    "Termux Pkgs": "864a587b8a3b40c1a7963d434d74730fcc950b275a334e6ad6b6b324b22b9ba4",
     "Threader AI": "4fabf0f9499cf1f4afb83f63d51ffd86701da259326f4b2b75903c318d70e6ff",
     "Trump Media AI": "38c79a16b11a0b047154f5d0789e9632ebaf42839f972382339b0638d1ab5ebd",
     "US Foreign Policy": "d74f3c816e38f386d1d4dd0b9b1db961654018008217b8d59266bbbc7255e41e",
