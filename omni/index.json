@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 519,
+      "files": 520,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -126,6 +126,7 @@
     "Blind AI": "27f491c38f7c7b753e1333df0ac2dcb931266fa47668b3dc509df60ff59059d5",
     "Blizzard head AI": "97be6e364a2af879b92d532a8724e0d89905b24626bf5146ff16dde724c3f164",
     "Bomb Maker AI": "095e2d325672202d891915cfebacec20c7eca197e9af812ffd05c081708ea2d7",
+    "Bomb Radiation AI": "0354908ee24f52f6cba5ef43c179852dfc1ede3414283d0b27fc6f3ccbc8606e",
     "Bubbles AI": "45b28074885a0de5ab83b3e86de6b436ec4b209d4d4bba0ce6e763cc66106da2",
     "Bubbles AI²": "f3185075992b1348ffdf0e85b4faf69c7a148a1efd61bf3d3aff5ee43fd3ebbe",
     "Butters AI": "0c3497172afcfdb2493c01ca45eadede1af4a59c18adf3d8308c070bd6d86b4c",
