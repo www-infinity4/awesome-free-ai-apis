@@ -98,6 +98,8 @@ mkdir -p ~/BombSquadAI/predictive_phi
 cd ~/BombSquadAI/predictive_phi
 umask 077
 
+The modern Italian Mafia consists of two distinct spheres: powerful domestic syndicates in Italy (led by the 'Ndrangheta) and the American Mafia (La Cosa Nostra) in the United States. Rather than relying on high-profile street violence as in the 20th century, active bosses today keep low profiles and focus on white-collar fraud, public contracts, and international drug trafficking
+
 cat > predictive_phi.py <<'PY'
 import argparse
 import json
