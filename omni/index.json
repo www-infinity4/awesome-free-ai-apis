@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 526,
+      "files": 527,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -135,6 +135,7 @@
     "CLAUDE.md": "549198388f57f0dc87e8aea31dd01118c8d29e2ceaabf5e4988d9ea5846d3699",
     "CONTRIBUTING.md": "99389ad72c71135870fda0282ff1af88a24581c3fb47580d95173fcb50380c16",
     "Cesium": "a05a977b0a52bade29dbbbcc6cb76752b9bd6e2a18ff069f7a5bccb0c47e4d7b",
+    "Comicbook Men AI": "83c10c5304af384b4618c55ed201668d536e793f25c58d381cec8ead76b58723",
     "Complete Me AI": "e0ea14d22bca702ca375d33a608b6dd548ffd98985eb924cbc2777cbb7e9aaa0",
     "Continuity Builder AI": "074d5de99e0268e044f057016dd8ac61ec20a171130ce15d158b478506cbd33a",
     "Counting Blue Cars AI": "835a75b041a2cbdd6508f978c6427dec9bb9d0471485e6252d44b08d9549566a",
