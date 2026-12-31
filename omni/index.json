@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 531,
+      "files": 532,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -288,6 +288,7 @@
     "guides/privacy-and-commercial-use.md": "ab11b5342cc4d7803f7508754b45667aaf98da474253d6503ba0541d73f6e4ff",
     "guides/quickstart.md": "5c0e1e900d5ee16b0adfcce940380bf5f2861db8273768fed2267566811f42a8",
     "infrastructure/INFINITY_MODULES.md": "d8a22fc965ffb4c9f1bf9011d893635f012eeb9d524559f3546472f1a85737cd",
+    "infrastructure/continuity-doctor/Issue Debt AI": "4d8e39e2a4a36c1e88384bc0f8a258e11a45310a7387d5adca68e93da8ecb2bd",
     "infrastructure/continuity-doctor/WORK_TICKET.md": "74b3c5a850a444eaab2db309eee637ff55e8d49e11ddcf4fd0248d28ef56644e",
     "infrastructure/ghostbot/WORK_TICKET.md": "2d3bcfe11a7affa3017d3f84ea548a4b79ea56f3bfcce651559fd40d63868576",
     "infrastructure/ghostbot/module.manifest.json": "f7355626f5afd5e5f2b60ef763a7fc966f45ede23a25767ef747c9e3a0d5319d",
