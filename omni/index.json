@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 515,
+      "files": 516,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -180,6 +180,7 @@
     "Slipknot AI": "5121b115d23dffacbd94e36e9cb0eb9b67f0da8f8c712b11ecb792d12cfbe5fb",
     "Snitches AI": "1865f9a52b6e14264f89b79d201936800b7cbdf04caeeb2870baaf12deb200fa",
     "Speed Hero AI": "10656a12b2fae122f70615364d9edde28d0aeffad8436e90749db8be1bc9e0dd",
+    "Starvation AI": "fcd485ae571f399e74aef8005c8ea3f94ddeee0f2c9d6e46dded200725c34eaa",
     "Tech AI": "334359b90efed75da5f0ada1d5e6b256f4a6bd0aee7eb39c0f90182a021ffc8b",
     "Termux Pkgs": "864a587b8a3b40c1a7963d434d74730fcc950b275a334e6ad6b6b324b22b9ba4",
     "Threader AI": "4fabf0f9499cf1f4afb83f63d51ffd86701da259326f4b2b75903c318d70e6ff",
