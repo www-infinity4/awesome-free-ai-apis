@@ -1,0 +1,7 @@
+Fork inventory done, Kris: **529 repos, 164 forks already in-house.** Wiring job is choosing, not hunting.
+
+Map: Brain/AI 73, Omni/Code 61, Photos/Vision 26, Radio 25, StarQuest 24, Home/Android 22, Mall 12, Robot weak — no Unitree fork yet.
+
+Wire-first shortlist: **mem0** memory, **flexsearch** Quick Cards search, **sherpa-onnx + Kokoro** offline voice, **lite-youtube-embed** radio, **medusa** mall, **open_clip/sam2** Photos, **langgraph or crewAI** builder loop, **Babylon/three.js** StarQuest.
+
+Which do I wire first, and may I fork Unitree SDK repos for Robot?
