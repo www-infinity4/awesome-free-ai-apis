@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 527,
+      "files": 528,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -199,6 +199,7 @@
     "US Foreign Policy": "d74f3c816e38f386d1d4dd0b9b1db961654018008217b8d59266bbbc7255e41e",
     "Unavoidable AI": "88bbc547213b9aaa9e85a1f426eb29e2c798e22244fe545bc22842506e7abddc",
     "Volero AI": "7fc5d5a89ace8351db54d6b49d235c561f0f93045ac21cc75a6004aad6ff0524",
+    "Walkthrough AI": "93170d17b0b6d326815ac62cd430642888566be6aa89d57baa53f069a08f9f5e",
     "War AI": "fd39f22d3f7ff5d8fc50f444d8ae4f847f4816f59cd0ba716bbb8e1b81bea5d2",
     "Washington ^": "54b4ccb7edd146213e1b1721b6b7717099003bbfa8674dc3b3c23f261693a5a0",
     "X Spaces AI": "1e60895e2b7d1daaf12e89b81c69c4b0e4f41c85c89dae617c51e2143901a0e5",
