@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 516,
+      "files": 517,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -157,6 +157,7 @@
     "ISP 101": "b0bd7551dcc86e240601040e59296e0a0d310aec8305abc29682ccd3969de57f",
     "Keep Running AI": "045f205f5f9e6d9f1eecc4810622471b54d4be11d66f5d291e00f5ca845bd5e4",
     "LICENSE": "520a9a972d9d653788f06570b0dba8ef2245582f346b1100dbfb0e732397e311",
+    "Mafia AI": "d12eea90614b5c1ef87d5d2125cef2f7b7555e0231221a43d1a9d8daa32c8ae9",
     "Mind AI": "63ef140138ba7c92be918edb15cdef30f50d45c751db1673b917acf2953e0c13",
     "Moving Along AI": "c742609f5fd8288dc911939fb65206179152bdb1c9728e596dda5882e3990308",
     "Never AI": "32c1f1946e676e4d26464161f7041051bacea9de5ddcd8e77787a51474490d37",
