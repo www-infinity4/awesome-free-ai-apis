@@ -2,7 +2,7 @@
   "bindings": [
     {
       "adapter": "git tracked-file index and repository checks",
-      "files": 535,
+      "files": 536,
       "skill": "GitHub projects and builds",
       "task": "build"
     },
@@ -438,6 +438,7 @@
     "scripts/8290": "cc68dadee821b68555d12b9687200456d82f38b54f5369e37b07848588e9c5e3",
     "scripts/Cyber AI": "df29e4812dd3850c03d46265d0c8040a91c3990ae023870132873bdf8945d675",
     "scripts/Jumpstart AI": "ad62926187f7ef451c937189713d74995ad560bac4a4c5142fb3e95e6501a376",
+    "scripts/Magnus Robots AI": "d0d048918fe72dda661aeb2fbe23a95217bf30f09659e9e8b0d7010f7626d20c",
     "scripts/Pancreas AI": "c325ce556176bf2425c4770a91a179ab67df5af6941ba026b666d691838908c5",
     "scripts/Peaches AI ": "d859d619568920c6f73cc85b759660840386e0b178d537bac010981c8112deea",
     "scripts/SoCal AI": "abe4da150f530c337c1f6b7e6f8df9840c3455c3e31ee061e1d3f9f1385f6313",
