@@ -1,0 +1,31 @@
+~/storage/downloads/make_photochem100_dec31.sh
+files=100                                          absorbance.md      latent.md
+absorption.md      lattice.md                      actinic.md         luminance.md
+albedo.md          matrix.md                       amplitude.md       membrane.md
+anode.md           microwave.md
+aperture.md        monomer.md
+bandgap.md         negative.md                     beam.md            opacity.md
+bond.md            orbital.md
+catalyst.md        phase.md
+cathode.md         phosphorescence.md
+chirality.md       photolysis.md                   chromatography.md  photon.md                       chromophore.md     photovoltaic.md                 coherence.md       plasma.md                       contrast.md        polarization.md                 crystal.md         polymer.md                      density.md         positive.md                     developer.md       precipitate.md
+diffraction.md     prism.md
+diffusion.md       pulse.md
+electrolyte.md     quantum.md
+electron.md        quench.md
+emission.md        radical.md
+emulsion.md        reaction.md
+enantiomer.md      reagent.md
+enthalpy.md        refraction.md
+entropy.md         resonance.md
+equilibrium.md     scattering.md
+excitation.md      semiconductor.md
+exciton.md         sensitizer.md
+exposure.md        silver.md                       fixer.md           singlet.md
+fluorescence.md    solute.md
+flux.md            solvent.md                      frequency.md       spectroscopy.md
+gamma.md           spectrum.md                     gradient.md        substrate.md                    grain.md           synthesis.md                    halide.md          threshold.md
+harmonic.md        titration.md
+infrared.md        transmittance.md                interference.md    triplet.md                      ion.md             ultraviolet.md
+irradiance.md      valence.md                      isomer.md          visible.md
+isotope.md         wavelength.md                   kinetics.md        xray.md                         laser.md           yield.md                        VERDICT PASS photochem100 - 100 files * imported, paste whole output                                  ~ $
