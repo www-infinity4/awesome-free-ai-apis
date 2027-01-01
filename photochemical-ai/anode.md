@@ -2,7 +2,7 @@
 
 * imported
 
-Story: I'm trying to give you the part about the phosphorus bcs I do t personally know the tree I'm talking about but imagine it exists.
+Story: I'm trying to give you the part about the phosphorus bcs I dont personally know the tree I'm talking about but imagine it exists.
 
 Like how electricity leads to refinement uf that electricity into radio TV etc and refinement + elements that it's refined through to get the product
 
