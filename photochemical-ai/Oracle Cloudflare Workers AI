@@ -1,0 +1,12 @@
+s6e62
+No command s6e62 found, did you mean:
+ Command sim65 in package cc65                      Command seq in package coreutils
+ Command stest in package dmenu from the x11-repo repository                                           Command speak in package espeak                    Command send in package mailutils
+ Command sgen in package mono                       Command send in package nmh
+ Command sem in package parallel                    Command smem in package secure-delete
+ Command sed in package sed
+ Command sfeed in package sfeed                     Command spek in package spek from the x11-repo repository
+ Command step in package step-cli                   Command wget2 in package wget2
+~ $
+
+sgen core ← sem ← speak ← sed ← smem ← wget2 ←step ←spek←sfeed←send←stest←sim65←seq
