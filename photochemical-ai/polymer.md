@@ -176,3 +176,32 @@ w. RE c a. 9 a
 r
 rr
 e. r r qd qe q eq qe c wdv qdqdqdwrvwrvwr
+
+Jerry Garcia (https://www.google.com/search?kgmid=%2Fm%2F0k1bs&q=Jerry+Garcia+relations+jerry+garcia) (1942–1995) had a closely knit immediate family—parents, a brother, and four daughters—alongside several marriages and long-running romantic and creative partnerships. [1] (https://www.facebook.com/groups/399084600143893/posts/7502356343149981/)
+
+Parents & Sibling
+
+Jose Ramon Garcia (https://www.google.com/search?kgmid=%2Fm%2F04hf2_g&q=Jerry+Garcia+relations+jose+ramon+garcia) (father) — A retired professional musician from a Spanish-immigrant family; he drowned in a fly-fishing accident in Northern California in 1947.
+Ruth Marie Garcia (https://www.google.com/search?kgmid=%2Fm%2F04hf2_n&q=Jerry+Garcia+relations+ruth+marie+garcia) (née Clifford, mother) — Of Irish and Swedish ancestry; she died in September 1970 following a car crash in San Francisco.
+Clifford Ramon Garcia (https://www.google.com/search?kgmid=%2Fm%2F04hf2_w&q=Jerry+Garcia+relations+clifford+ramon+garcia) (older brother, nicknamed "Tiff," b. 1937) — Garcia's only sibling. [1] (https://www.facebook.com/groups/399084600143893/posts/7502356343149981/)
+
+Children
+
+Heather Garcia (https://www.google.com/search?kgmid=%2Fm%2F04hf31s&q=Jerry+Garcia+relations+heather+garcia) (b. 1963) — With first wife Sara Ruppenthal.
+Annabelle Walker Garcia (https://www.google.com/search?kgmid=%2Fm%2F04hf31d&q=Jerry+Garcia+relations+annabelle+walker+garcia) (b. 1970) — With Carolyn "Mountain Girl" Adams.
+Theresa Adams Garcia (https://www.google.com/search?kgmid=%2Fm%2F04hf31l&q=Jerry+Garcia+relations+theresa+adams+garcia) ("Trixie," b. 1974) — With Carolyn "Mountain Girl" Adams.
+Keelin Noel Garcia (https://www.google.com/search?kgmid=%2Fm%2F0j_m1hb&q=Jerry+Garcia+relations+keelin+noel+garcia) (b. 1987) — With Manasha Matheson. [1] (https://over-the-counter-culture.fandom.com/wiki/Jerry_Garcia), [2] (https://www.facebook.com/groups/399084600143893/posts/7502356343149981/)
+
+Marriages & Major Partners
+
+• Sara Ruppenthal (https://www.google.com/search?kgmid=%2Fm%2F04hf30k&q=Jerry+Garcia+relations+sara+ruppenthal) — Married in April 1963; divorced in 1967.
+• Carolyn Garcia (https://www.google.com/search?kgmid=%2Fm%2F05x73t&q=Jerry+Garcia+relations+carolyn+garcia) (Carolyn Adams / "Mountain Girl") — Lived together starting in 1966; legally married December 31, 1981 (largely cited as tax-related during a long separation), divorced in 1994.
+• Manasha Matheson — Longtime friend who became a partner in 1987; joined in a non-legal spiritual ceremony in 1990.
+• Deborah Koons (Deborah Koons Garcia) — On-and-off partner beginning in the 1970s; married February 14, 1994, and remained his wife until his death in August 1995.
+• Barbara "Brigid" Meier — Early-1960s girlfriend with whom he briefly reconnected and became engaged in 1993. [1] (https://www.sfgate.com/news/article/Garcia-quoted-I-love-Mountain-Girl-3142393.php), [2] (https://www.youtube.com/watch?v=hX3DMQRBcOI), [3] (https://www.youtube.com/watch?v=DLTDJ74R7HQ), [4] (https://www.facebook.com/groups/399084600143893/posts/7502356343149981/), [5] (https://over-the-counter-culture.fandom.com/wiki/Jerry_Garcia)
+
+Key Creative Collaborators
+
+Beyond family, much of his life revolved around his Grateful Dead and side-project circles—most notably lyricist Robert Hunter (https://www.google.com/search?kgmid=%2Fm%2F01b71y&q=Jerry+Garcia+relations+robert+hunter), Phil Lesh (https://www.google.com/search?kgmid=%2Fm%2F01hvnw&q=Jerry+Garcia+relations+phil+lesh), Bob Weir (https://www.google.com/search?kgmid=%2Fm%2F02v1vq&q=Jerry+Garcia+relations+bob+weir), David Nelson (https://www.google.com/search?kgmid=%2Fm%2F096szb&q=Jerry+Garcia+relations+david+nelson), Merl Saunders (https://www.google.com/search?kgmid=%2Fm%2F01pj395&q=Jerry+Garcia+relations+merl+saunders), and David Grisman (https://www.google.com/search?kgmid=%2Fm%2F03193l&q=Jerry+Garcia+relations+david+grisman) (see the Jerry Garcia biography on Wikipedia for early band origins). [1] (https://en.wikipedia.org/wiki/Jerry_Garcia), [2] (https://www.facebook.com/groups/399084600143893/posts/7502356343149981/)
+Are you looking to trace estate and legal disputes after his death, stepchildren and extended household ties (such as Sunshine Kesey), or specific musical partnerships?
+
