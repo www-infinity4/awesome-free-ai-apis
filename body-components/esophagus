@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+One-way ticket
+Make a three-slot queue between mouth and stomach. Give every reading an arrival number. When all slots are occupied, return “busy” to the sender and preserve the waiting order.
+
+Pause the receiver and submit A, B, C, D. Release one slot, retry D and check that the receiver sees A through D exactly once. Count retries separately.

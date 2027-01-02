@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+A slow message for the whole body
+Broadcast a mode card with a name, start tick and expiry tick. A “quiet observation” card dims the display and reduces routine logging while the local fault recorder keeps running.
+
+Deliver the card late to one segment and twice to another. Both should return to normal at the same original expiry. Repeating a message must never stretch its lifetime.

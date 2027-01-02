@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+The touch atlas
+Print a numbered grid on a cloth fingertip cover. Let a helper tap squares in a hidden order while another person marks the square the detector reported. Include untouched intervals.
+
+Keep a table of intended and reported squares, including “unknown”. If errors follow a seam after the sleeve rotates, check the cover before moving the sensor.

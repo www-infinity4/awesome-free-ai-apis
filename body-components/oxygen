@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+The breathing margin
+Use this name for a software measure of spare time per control cycle. Give a simulated cycle 20 ms. If its work takes 14 ms, show 6 ms of margin. If it takes 23 ms, show a 3 ms overrun.
+
+Replay a short burst of slow cycles. Record the worst overrun alongside the average so one missed beat stays visible. This gauge has no connection to actual oxygen concentration.

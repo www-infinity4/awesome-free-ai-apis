@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+A cradle for the trial build
+Make a removable cardboard fixture that holds a new paper finger at the wrist datum. Give it a grid behind the fingertip and a clear space for the full sweep. Keep it separate from the assembled hand.
+
+Run the parent and candidate in the same cradle. Remove and remount the parent between trials to estimate mounting error. A gain smaller than that variation deserves another run.

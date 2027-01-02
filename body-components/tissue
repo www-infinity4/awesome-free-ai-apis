@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+A patch bigger than one scale
+Arrange nine scale cards in a square. Mark the active squares during a broad press and during one pointed tap. Report both the number of active squares and the shape of each connected patch.
+
+Try two opposite corners and then two neighbors. Both cases light two squares. Only the neighbors form one patch when connections are limited to shared edges.

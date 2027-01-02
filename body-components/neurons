@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+The patient listener
+Score a channel once per tick. In this software sketch, add one point for an above-threshold reading and subtract one otherwise, with a floor of zero. Flash at three points and reset.
+
+Feed high, low, high, high, high. The first flash belongs at tick five. Now try a single sharp tap. If the listener misses it, reserve this filter for sustained signals and keep a separate tap detector.

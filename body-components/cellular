@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+Pass the ripple
+Arrange five scale cards in a line. On each tick a card may copy a new pulse to its nearest neighbors. Give the pulse an origin and a sequence number. Each card forwards that pair just once.
+
+Start in the middle. Both ends should hear it after two ticks. Join the ends into a ring and check that the pulse dies out. A second sequence number must still travel.

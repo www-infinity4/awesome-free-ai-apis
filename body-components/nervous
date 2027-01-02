@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+Two messages from one touch
+Let a tap create a short local event for the display and a longer record for the brain. Give both the same event ID so the two paths can be compared later.
+
+Pause the long record queue for five ticks. The local flash should still occur on time. When recording resumes, match the IDs and report any gap. Do not replay old flashes as fresh touches.

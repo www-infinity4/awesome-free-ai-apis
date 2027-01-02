@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+The black line down the back
+Draw a pencil track on a removable paper strip across a model joint. Mark two fixed contact points. With the strip disconnected from any power supply, measure resistance flat, bent around a cup and flat again.
+
+Try a second strip that stays flat while its leads move. If the two traces drift together, fix the contacts before calling this a bend sensor. Keep a photo of any cracks.

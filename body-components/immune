@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+A local quarantine
+Give each sensor a health flag and a separate value. A scale that repeats an old timestamp enters observation. Its neighbors can still report, and the display marks the missing patch.
+
+Replay one frozen sensor while the rest move. Then send fresh readings through the same slot. Count how many valid samples it takes to recover and whether any healthy neighbor was silenced.

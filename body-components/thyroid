@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+Choose the pace
+Try three playback speeds for the same recorded wave. Keep the original timestamps and give the display its own playback clock. The trace should stretch on screen without changing the recorded event count.
+
+At half speed, a two-second sweep takes four seconds to view. Check that the reported physical duration still reads two seconds and the energy estimate stays unchanged.

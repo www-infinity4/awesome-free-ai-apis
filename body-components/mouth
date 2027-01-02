@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+The first question
+Give the eel an intake card with source, observation time, quantity, value and unit. A builder can add a freehand note in a separate box. A new idea stays readable even when it has no measurements yet.
+
+Submit “wrist angle, 0 degrees” with a source and time. Then submit “wrist feels sticky”. The first enters the sample queue. The second opens a notebook entry without turning into a fake zero.

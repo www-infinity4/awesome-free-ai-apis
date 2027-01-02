@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+The intake trail
+Give each incoming observation a ticket at mouth. Follow it through esophagus, stomach and intestines until it becomes a usable reading or a rejected record with a reason.
+
+Feed in one good angle, one missing unit and one duplicate. At the end, account for all three by ticket. A rejected observation still belongs in the count.

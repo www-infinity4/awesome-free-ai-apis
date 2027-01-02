@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+The reversible color card
+Use a two-sided token to represent a proposed carrier. One face means charged, the other spent. At the hand, flip it and log the requested work. At the reservoir, require an energy entry before flipping it back.
+
+Start with three charged tokens. Request four discharges without a recharge. The fourth must wait. This tests accounting only. Any real chemistry needs its own reaction, losses, containment and measured cycle life.

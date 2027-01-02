@@ -1,1 +1,11 @@
 *
+
+--- GPT design sketch (untested) ---
+
+A flash that fades
+
+Borrow the timing of a muscle signal for a software experiment. Give every fingertip a virtual calcium level from 0 to 1. A touch event from brain adds 0.5, capped at 1. Between events the level halves every 200 milliseconds. These are adjustable display settings.
+
+One tap lights half a scale. After 200 ms the scale is at 0.25. A second tap then takes it to 0.75. After another 400 ms it should read 0.1875. Use elapsed time so changing the display frame rate leaves the rhythm alone.
+
+Show an offline mark if the sensor drops out. A dark scale means the flash faded. It says nothing about grip pressure. This is a light effect with no calcium chemistry or actuator command.

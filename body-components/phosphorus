@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+The third mark
+Draw three circles on the energy token from chemical. Fill the last circle when the reservoir records a recharge and erase it when the hand spends the token. Give each transition a receipt number.
+
+Offer the same receipt twice. The second attempt must leave the balance unchanged. The dots borrow the ATP image for bookkeeping. They do not specify a molecule or a synthesis process.

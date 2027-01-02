@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+A wave with a direction
+Give three paper joints the same sequence of poses, each delayed by one beat. A starts, then B, then C. Reverse the order while keeping the pose sequence unchanged.
+
+Film both runs against a grid. A viewer who cannot see the cue sheet should be able to point to the end where the wave began. Also try moving all joints together as a control.

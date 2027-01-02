@@ -1,1 +1,13 @@
 *
+
+--- GPT design sketch (untested) ---
+
+The missing beat
+
+Teach the eel what its own movement sounds like. Record A, B and C from bones on one clock alongside the bend command. Save several untouched sweeps in each direction at the same speed. Use the median trace at each point in the sweep as the expected rhythm for that direction.
+
+On a new sweep, subtract the expected rhythm. A short extra pulse at C is a candidate touch. If all three traces shift together, flag a timing mismatch. A missing sensor means unknown. A quiet quartz sensor cannot tell us whether the hand is still holding a cup.
+
+Blind check — Set the detection threshold on practice sweeps and freeze it. Shuffle ten untouched sweeps and ten with a gentle fingertip tap at varying times. Keep the labels hidden until scoring. Count detected taps, missed taps and false alarms. Repeat in reverse. If reversing the bend flips the answer, revisit the timing model.
+
+For the first trial the only response is a light on an independently powered display. No automatic squeeze or heat.
