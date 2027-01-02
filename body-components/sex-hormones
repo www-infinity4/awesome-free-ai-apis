@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+A reversible change of form
+Use this entry as a metaphor for switching between body configurations. A short-finger profile and a long-finger profile each carry their own angle map and clearance limits. Select by measured geometry.
+
+Mount a long paper finger while the short profile is selected. The mismatch should block the simulated sweep until the right map is loaded. Swap back and check that the original calibration returns.

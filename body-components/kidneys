@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+The split stream
+Start with a tray of reading cards. Pass fresh, complete observations to the working set. Put stale records, unknown units and duplicates into separate review pockets. Retain the original ID on every card.
+
+Run the same batch through twice. The working set should gain nothing on the second pass. Check the pockets for a valid zero that accidentally got treated as missing.

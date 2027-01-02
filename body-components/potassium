@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+Ready for the next beat
+Give a simulated sensor a two-tick recovery after it fires. Show its ready flag next to the calcium flash so a quiet interval has an explanation.
+
+Send pulses at ticks 1, 2, 3 and 4. With ticks 2 and 3 reserved for recovery, accept 1 and 4 and count two suppressed events. Compare with no recovery to see which real taps the rule could hide.

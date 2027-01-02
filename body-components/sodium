@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+The first edge
+Use a rising threshold to mark a possible touch and a lower threshold to rearm it. In a paper trace, fire at 7 or above and rearm at 4 or below. Start ready.
+
+Try 3, 7, 6, 7, 4, 8. Expect events at positions two and six. Compare with potassium to see how a time delay and a level reset treat the same bounce.

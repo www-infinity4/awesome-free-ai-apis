@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+Permission to spend a joule
+Reserve enough modeled energy for a return trip before allowing an outward stroke in the simulator. A request carries its estimated outward cost, return cost and an uncertainty allowance.
+
+With 1 J available, try 0.5 J out, 0.5 J back and 0.1 J allowance. The request should wait. Repeat with 1.2 J and log the unused allowance separately when the trip ends.

@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+The recipe for a replaceable finger
+Write a small versioned recipe with joint order, travel limits, sensor IDs, units and the calibration revision. Keep live readings on a different sheet so a busy finger cannot rewrite its own recipe.
+
+Hand the recipe to a second builder with a paper kit. Compare the direction of curl and the order of the fingertip channels. A mirror-image build exposes a missing orientation mark.

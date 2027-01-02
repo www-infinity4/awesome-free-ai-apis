@@ -28,3 +28,10 @@ duc at core dx at core dtc at core
 
 arrange the others as filters and accessible components in programming 
 
+
+--- GPT design sketch (untested) ---
+
+The short sprint
+A startled eel gets one burst of attention. When the fingertip reports an unexpected tap, save the previous second of readings and sample more often for the next two seconds. Keep actuator limits unchanged. Leave duc, dx and dtc as candidate tool names until their jobs are defined.
+
+Play ten taps in a row. The recorder should return to its normal rate after the original two seconds, even if a tap gets stuck on. Count missed taps and extra bytes.

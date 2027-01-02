@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+Keep the useful part
+Take a window of five angle readings. Preserve the minimum, maximum, median, valid count and source ticket range. Keep a reference to the original samples when a spike appears.
+
+Try 2, 2, 19, 2, 2 degrees. The summary should show a normal center of 2 and a peak of 19. A reader should be able to find the exact ticket that caused the peak.

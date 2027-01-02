@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+A part that can answer for itself
+Give a component four questions. What comes in? What goes out? What does a fault look like? How can another builder repeat the check?
+
+For heart, the input is a counted wheel turn, the output is water in the trough and one fault is an empty scoop. Hand a second builder the card and compare collected volume over ten turns. Save both readings.

@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+A cooling patch with a water budget
+Set two matching tiles on a dry tray away from electronics. Cover each with equal cloth. Wet one cloth with a measured amount of room-temperature water. Use the same airflow and record both surface temperatures and cloth masses over time.
+
+Swap positions with fresh cloth and repeat. Report temperature difference together with water lost. If the sensors disagree on two dry tiles, record that offset first.

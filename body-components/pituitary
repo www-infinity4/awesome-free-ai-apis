@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+A conductor with a clock
+Give the whole model one cue sheet. Each line names a mode, a start tick, an expiry and a revision. Send it to the segments before the trial begins.
+
+Have one segment miss the second revision. Ask every segment to read back its current revision before the next sweep. Mark the mismatch on the recording so the run cannot quietly enter a comparison.

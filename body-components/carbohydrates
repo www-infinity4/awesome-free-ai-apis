@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+Lunch for a single stroke
+Let the hand request a small energy allowance before each movement. For a recorded stroke, sum voltage × current × elapsed seconds over its samples. Charge the return stroke to the same request.
+
+Replay a simulated 5 V, 0.2 A load for 0.5 s each way. The complete trip costs 1 J. A ledger showing half that has forgotten the trip home. Send the balance to pancreas.

@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+The neighborhood desk
+Group scale reports by nearby joint and time window. One bent wrist can produce a cluster of reports. Keep the list of scale IDs underneath a single incident heading.
+
+Feed in three wrist alerts and one tail alert at the same tick. Expect two headings and four source records. Reopen either heading to see the original order.

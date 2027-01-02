@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+One internal language
+Let the same joint report a quarter turn as 90 degrees or as π/2 radians. Convert both to a common unit while preserving the original number, source, unit and conversion version.
+
+Send both observations through twice. They should still agree after the second pass. A bare number with no unit goes to kidneys for review.

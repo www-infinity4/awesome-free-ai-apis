@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+A scout with a second opinion
+When a fingertip goes quiet, send a diagnostic card through the log. Ask whether the neighboring scales moved, whether the lead reported fresh times and whether the camera saw contact. Save the answers with the incident.
+
+Replay two quiet intervals, one with no touch and one with a frozen lead. The scout should distinguish a healthy quiet channel from stale data. When the camera record is missing, leave contact unresolved.

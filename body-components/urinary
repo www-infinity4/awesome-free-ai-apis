@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+Close the water ledger
+For a detached tabletop run, weigh the water added, water collected, water still in the parts and water caught by the spill tray. Use empty container masses as the zero points.
+
+With 100 g added, 87 g collected, 8 g retained and 3 g in the tray, 2 g remains unexplained. Report that residual alongside scale resolution. Do not silently call the difference evaporation.

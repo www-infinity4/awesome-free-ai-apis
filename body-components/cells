@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+A scale with a name
+Give each snap-on scale a permanent ID, a replaceable sensor and a visible orientation mark. Log the slot separately from the scale. A tiny paper passport can hold the last flat reading and the date.
+
+Exchange two scales. A scratch should follow the scale ID, while a tight bend should stay with the slot. If both records move together, the map has confused location with identity.

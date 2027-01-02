@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+A mixing bowl for time
+Collect observations into one-second windows by their recorded event time. Keep arrival time too. Use windows that include the starting instant and exclude the ending instant.
+
+Deliver a sample stamped 1.00 s before one stamped 0.99 s. They belong in different windows. If a late reading revises a summary, keep the old summary and label the revision.

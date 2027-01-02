@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+Which fingertip spoke?
+Label each sensor lead at both ends with a scale ID and a dot pattern. Record its physical slot in a separate table. At startup, touch each paper finger in a known order while a helper records the displayed IDs.
+
+Exchange two simulated leads and repeat. The mismatch should identify the swapped pair. A silent channel gets its own missing mark so all later fingers keep their positions.

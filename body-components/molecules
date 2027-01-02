@@ -1,1 +1,8 @@
 *
+
+--- GPT design sketch (untested) ---
+
+The handshake between parts
+Pick two connection maps from atoms. A joint can meet a sensor when the mounting pattern, signal direction and units all agree. Draw the combined shape and mark which ports remain free.
+
+Try two outputs facing each other, then an angle output facing a temperature input. The checker should explain both failures even if the plugs look identical.
